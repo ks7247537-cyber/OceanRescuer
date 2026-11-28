@@ -80,6 +80,14 @@ public class CharacterMover : MonoBehaviour
         if (flowManager == null) flowManager = FindObjectOfType<FlowManager>();
         if (gridManager  == null) gridManager  = FindObjectOfType<GridManager>();
 
+        int worldIndex = SaveManager.GetSelectedWorld();
+        int levelIndex = SaveManager.GetSelectedLevel();
+        LevelData ld = GameplayBootstrapper.CurrentLevelData ?? LevelData.LoadLevel(worldIndex, levelIndex);
+        if (ld != null)
+        {
+            startCell = ld.sourceCell;
+        }
+
         _currentCell = startCell;
         SetCreature(CreatureType.Clownfish);
         if (gridManager != null)
@@ -125,6 +133,18 @@ public class CharacterMover : MonoBehaviour
         if (gridManager == null) gridManager = FindObjectOfType<GridManager>();
 
         _path = flowManager != null ? flowManager.CurrentPath : null;
+
+        // If path is missing or empty, calculate directly from active LevelData
+        if (_path == null || _path.Count == 0)
+        {
+            int worldIndex = SaveManager.GetSelectedWorld();
+            int levelIndex = SaveManager.GetSelectedLevel();
+            LevelData ld = GameplayBootstrapper.CurrentLevelData ?? LevelData.LoadLevel(worldIndex, levelIndex);
+            if (ld != null)
+            {
+                _path = PuzzleSolutionHelper.CalculateSolutionPath(ld);
+            }
+        }
 
         if (_path == null || _path.Count == 0)
         {

@@ -14,7 +14,7 @@ public static class SaveManager
     private const string KEY_COINS       = "Coins";
     private const string KEY_GEMS        = "Gems";
     private const string KEY_INITIALIZED = "SaveInitialized";
-    private const string KEY_SAVE_VERSION = "SaveVersion_v3_ProgressionClean";
+    private const string KEY_SAVE_VERSION = "SaveVersion_v5_StrictCampaignProgress";
 
     // ── Energy Keys ─────────────────────────────────────────────────────────
     private const string KEY_ENERGY_CURRENT       = "Energy_Current";
@@ -29,7 +29,8 @@ public static class SaveManager
 
     /// <summary>
     /// Guarantees that progress data is initialized cleanly on start.
-    /// Wipes legacy dirty test keys once so only Level 1 is unlocked initially.
+    /// Strictly unlocks ONLY World 0 (Coral Reef) Level 1.
+    /// Deep Ocean and Lost City and all other levels are locked by default.
     /// </summary>
     public static void EnsureInitialized()
     {
@@ -38,11 +39,8 @@ public static class SaveManager
             ResetLevelProgress(false);
             PlayerPrefs.SetInt(KEY_SAVE_VERSION, 1);
             PlayerPrefs.Save();
-            Debug.Log("[SaveManager] Progression initialized fresh: Old test PlayerPrefs wiped. Only World 1, Level 1 unlocked.");
+            Debug.Log("[SaveManager] Progression initialized fresh: Only Coral Reef Level 1 unlocked. Deep Ocean and Lost City locked.");
         }
-
-        // Complete Deep Ocean Level 6 and unlock subsequent levels so testing is never blocked
-        UnlockTestingLevels();
     }
 
     /// <summary>
@@ -103,7 +101,6 @@ public static class SaveManager
     {
         if (!IsWorldUnlocked(worldIndex)) return false;
         if (worldIndex == 0 && levelIndex == 0) return true;
-        if (levelIndex == 0) return true;
         return PlayerPrefs.GetInt(LevelUnlockKey(worldIndex, levelIndex), 0) == 1;
     }
 
@@ -268,15 +265,17 @@ public static class SaveManager
             PlayerPrefs.SetInt(KEY_GEMS,  0);
         }
 
-        // Only World 0, Level 0 is unlocked
-        PlayerPrefs.SetInt(LevelUnlockKey(0, 0), 1);
+        // Only World 0 (Coral Reef), Level 0 (Level 1) is unlocked
         PlayerPrefs.SetInt("World_Unlocked_0", 1);
+        PlayerPrefs.SetInt("World_Unlocked_1", 0);
+        PlayerPrefs.SetInt("World_Unlocked_2", 0);
+        PlayerPrefs.SetInt(LevelUnlockKey(0, 0), 1);
         PlayerPrefs.SetInt("SelectedWorld", 0);
         PlayerPrefs.SetInt("SelectedLevel", 0);
         PlayerPrefs.SetInt(KEY_INITIALIZED, 1);
         PlayerPrefs.SetInt(KEY_SAVE_VERSION, 1);
         PlayerPrefs.Save();
-        Debug.Log("[SaveManager] Level progress reset: only Level 1 is unlocked.");
+        Debug.Log("[SaveManager] Level progress reset: only Coral Reef Level 1 is unlocked. Deep Ocean and Lost City locked.");
     }
 
     /// <summary>

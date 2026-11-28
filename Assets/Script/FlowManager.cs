@@ -50,6 +50,11 @@ public class FlowManager : MonoBehaviour
         _instance = this;
     }
 
+    private void OnDestroy()
+    {
+        if (_instance == this) _instance = null;
+    }
+
     // ─────────────────────────────────────────────────────────────────────────
 
     private static readonly int[] DX = {  0, 1,  0, -1 };   // Up, Right, Down, Left
@@ -123,6 +128,16 @@ public class FlowManager : MonoBehaviour
     {
         if (gridManager == null) gridManager = FindObjectOfType<GridManager>();
         if (gridManager == null || gridManager.Grid == null) return false;
+
+        // Dynamically ensure sourceCell & sinkCell match the active level
+        int worldIndex = SaveManager.GetSelectedWorld();
+        int levelIndex = SaveManager.GetSelectedLevel();
+        LevelData ld = GameplayBootstrapper.CurrentLevelData ?? LevelData.LoadLevel(worldIndex, levelIndex);
+        if (ld != null)
+        {
+            sourceCell = ld.sourceCell;
+            sinkCell = ld.sinkCell;
+        }
 
         PipeTile[,] grid = gridManager.Grid;
         int cols = gridManager.Cols;

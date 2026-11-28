@@ -48,9 +48,12 @@ public class GridManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        // Grid array allocate karo — Bootstrapper Awake() ke baad bhi sahi rahega
-        // kyunki Bootstrapper ka ExecutionOrder -100 hai (pehle chalta hai).
-        Grid = new PipeTile[Cols, Rows];
+        // Bootstrapper (ExecutionOrder -100) already allocates and populates Grid.
+        // Only allocate if not already allocated.
+        if (Grid == null || Grid.GetLength(0) != Cols || Grid.GetLength(1) != Rows)
+        {
+            Grid = new PipeTile[Cols, Rows];
+        }
     }
 
     private void OnDestroy()

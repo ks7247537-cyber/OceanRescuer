@@ -8,7 +8,19 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     // Singleton pattern
-    public static GameManager Instance { get; private set; }
+    private static GameManager _instance;
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindObjectOfType<GameManager>();
+            }
+            return _instance;
+        }
+        private set => _instance = value;
+    }
 
     [Header("References")]
     public FlowManager    flowManager;
@@ -81,12 +93,19 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         // Singleton setup
-        if (Instance != null && Instance != this)
+        if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
             return;
         }
-        Instance = this;
+        _instance = this;
+        _hasWon = false;
+        _isFailed = false;
+    }
+
+    private void OnDestroy()
+    {
+        if (_instance == this) _instance = null;
     }
 
     private void Start()
@@ -137,6 +156,10 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
 
+        if (flowManager == null) flowManager = FindObjectOfType<FlowManager>();
+        if (characterMover == null) characterMover = FindObjectOfType<CharacterMover>();
+        if (hud == null) hud = FindObjectOfType<GameplayHUD>();
+
         bool won = flowManager != null && flowManager.RunFlow();
 
         if (won)
@@ -171,6 +194,9 @@ public class GameManager : MonoBehaviour
 
         // Lock all tiles during victory sequence
         LockAllTiles();
+
+        if (flowManager == null) flowManager = FindObjectOfType<FlowManager>();
+        if (characterMover == null) characterMover = FindObjectOfType<CharacterMover>();
 
         // 1. Play sequential water animation through all pipes
         if (flowManager != null)
