@@ -15,15 +15,15 @@ MonoBehaviour:
   levelNumber: 11
   levelName: Seismic Fracture
   worldName: Deep Ocean
-  difficulty: Hard
+  difficulty: Very Hard
   activeCreature: 3
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 1}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 26
-  targetMovesFor3Stars: 14
+  maxMoves: 9
+  targetMovesFor3Stars: 8
   pipeTypes:
   - -1
   - -1
@@ -36,29 +36,29 @@ MonoBehaviour:
   - -1
   - 0
   - 0
-  - 0
-  - 1
-  - 0
-  - 1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - -1
-  - -1
-  - 1
-  - 0
+  - 2
+  - 2
+  - 2
+  - 2
   - 1
   - -1
   - -1
+  - -1
+  - -1
+  - 2
+  - 3
+  - 3
+  - 3
+  - 3
+  - 0
+  - 0
+  - -1
+  - -1
+  - 1
+  - 2
+  - 2
+  - 2
+  - 1
   - -1
   - -1
   - -1
@@ -83,28 +83,28 @@ MonoBehaviour:
   - 0
   - 1
   - 1
-  - 2
   - 1
   - 2
+  - 1
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
   - 0
   - 0
   - 0
   - 2
+  - 2
   - 1
+  - 2
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
   - 3
-  - 0
-  - 0
+  - 3
+  - 1
+  - 2
   - 0
   - 0
   - 0
@@ -129,24 +129,27 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
   - 1
   - 0
+  - 0
+  - 0
+  - 0
   - 1
   - 0
   - 0
   - 0
   - 0
   - 0
-  - 3
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
   - 3
+  - 2
+  - 2
+  - 2
   - 0
   - 0
   - 0
@@ -159,25 +162,25 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  valves: []
-  gates: []
+  valves:
+  []
+  gates:
+  []
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
+  oxygenLeaks:
+  []
   routeDiversions: []
   abyssalTremors:
-  - gridPos: {x: 5, y: 2}
-    cycleInterval: 9.0
-    warningDuration: 2
-    tremorDuration: 3
-    pressureSurge: 8
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
-  ancientRunes: []
-  energyRelics: []
-  ancientSeals: []
+  abyssalBeacons:
+  []
+  ancientRunes:
+  []
+  energyRelics:
+  []
+  ancientSeals:
+  []
   requiresSonar: false
   ambientPressure: 0

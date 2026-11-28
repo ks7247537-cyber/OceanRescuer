@@ -15,15 +15,15 @@ MonoBehaviour:
   levelNumber: 4
   levelName: Electric Trench
   worldName: Deep Ocean
-  difficulty: Easy
+  difficulty: Moderate
   activeCreature: 3
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 1}
   sinkCell: {x: 8, y: 3}
-  maxMoves: 28
-  targetMovesFor3Stars: 16
+  maxMoves: 14
+  targetMovesFor3Stars: 13
   pipeTypes:
   - -1
   - -1
@@ -35,18 +35,8 @@ MonoBehaviour:
   - -1
   - -1
   - 0
-  - 0
-  - 1
-  - 0
-  - 1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - 1
-  - 0
+  - 2
+  - 2
   - 0
   - 0
   - 1
@@ -55,10 +45,20 @@ MonoBehaviour:
   - -1
   - -1
   - 1
+  - 2
+  - 2
   - 0
-  - 1
+  - 2
+  - -1
+  - -1
+  - -1
+  - -1
+  - -1
   - -1
   - 1
+  - 0
+  - 2
+  - 0
   - 0
   - 0
   - -1
@@ -81,30 +81,30 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 1
-  - 2
-  - 1
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 1
-  - 1
   - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
   - 1
-  - 3
+  - 1
+  - 1
   - 0
-  - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
+  - 3
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 0
+  - 1
   - 1
   - 0
   - 0
@@ -128,16 +128,6 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 1
-  - 0
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
   - 0
   - 0
   - 0
@@ -147,7 +137,7 @@ MonoBehaviour:
   - 0
   - 0
   - 3
-  - 0
+  - 2
   - 0
   - 0
   - 3
@@ -157,12 +147,23 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 3
+  - 0
+  - 2
   - 0
   - 0
   - 0
   - 0
   - 0
-  valves: []
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  valves:
+  []
   gates:
   - gridPos: {x: 5, y: 2}
     gateType: PressureGate
@@ -172,13 +173,19 @@ MonoBehaviour:
     requiredRuneId: 0
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
+  oxygenLeaks:
+  []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
-  ancientRunes: []
-  energyRelics: []
-  ancientSeals: []
+  abyssalBeacons:
+  []
+  ancientRunes:
+  []
+  energyRelics:
+  []
+  ancientSeals:
+  []
   requiresSonar: false
   ambientPressure: 0

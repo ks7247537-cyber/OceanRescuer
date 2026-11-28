@@ -15,67 +15,72 @@ MonoBehaviour:
   levelNumber: 11
   levelName: Celestial Aqueduct
   worldName: Lost City
-  difficulty: Hard
+  difficulty: Very Hard
   activeCreature: 3
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 0}
   sinkCell: {x: 8, y: 4}
-  maxMoves: 44
-  targetMovesFor3Stars: 32
+  maxMoves: 20
+  targetMovesFor3Stars: 18
   pipeTypes:
   - 0
   - 2
   - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 1
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - -1
-  - -1
-  - 0
-  - 0
-  - -1
-  - -1
-  - 1
   - 2
   - 0
   - 0
   - 0
   - 1
-  - 0
-  - -1
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - -1
-  - -1
-  - 0
-  - -1
   - -1
   - -1
   - 1
   - 0
+  - 2
+  - -1
+  - -1
+  - -1
+  - 0
+  - -1
+  - -1
+  - -1
+  - -1
+  - 1
+  - 2
+  - 2
+  - 0
+  - 2
+  - -1
+  - -1
+  - -1
+  - -1
+  - -1
   - 0
   - 0
+  - -1
+  - 0
+  - -1
+  - -1
+  - -1
+  - -1
+  - -1
+  - 1
+  - 2
   - 0
   - 2
   - 0
   initialRotations:
   - 0
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
   - 3
-  - 1
-  - 1
-  - 1
+  - 0
+  - 0
   - 1
   - 1
   - 2
@@ -87,33 +92,28 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 3
-  - 0
-  - 0
-  - 1
-  - 3
-  - 1
-  - 1
-  - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 2
   - 1
   - 2
   - 3
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 1
   - 0
   - 0
   solutionRotations:
@@ -127,13 +127,19 @@ MonoBehaviour:
   - 1
   - 0
   - 0
+  - 3
+  - 0
+  - 3
+  - 0
+  - 0
+  - 0
   - 1
   - 0
   - 0
   - 0
   - 0
-  - 1
-  - 1
+  - 3
+  - 0
   - 0
   - 0
   - 3
@@ -143,26 +149,21 @@ MonoBehaviour:
   - 0
   - 0
   - 1
-  - 0
-  - 0
+  - 1
   - 0
   - 1
   - 0
   - 0
-  - 0
-  - 0
-  - 1
   - 0
   - 0
   - 0
   - 3
-  - 0
-  - 0
-  - 0
+  - 2
   - 0
   - 2
   - 0
-  valves: []
+  valves:
+  []
   gates:
   - gridPos: {x: 4, y: 0}
     gateType: StoneBridge
@@ -178,12 +179,14 @@ MonoBehaviour:
     requiredRuneId: 1
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
-  currentBoosters: []
+  oxygenLeaks:
+  []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
+  abyssalBeacons:
+  []
   ancientRunes:
   - gridPos: {x: 3, y: 2}
     runeId: 0
@@ -195,6 +198,7 @@ MonoBehaviour:
   - gridPos: {x: 5, y: 2}
     relicName: Upper Relic
     bonusMoves: 3
-  ancientSeals: []
+  ancientSeals:
+  []
   requiresSonar: false
   ambientPressure: 0

@@ -20,7 +20,7 @@ public static class PipePrefabScaleFixer
     private static readonly System.Collections.Generic.Dictionary<string, float> CALIBRATED_SCALES = new System.Collections.Generic.Dictionary<string, float>
     {
         ["Pipe_Straight"] = 1.0f,
-        ["Pipe_Elbow"]    = 0.73f,
+        ["Pipe_Elbow"]    = 0.85f,
         ["Pipe_T"]        = 0.97f,
         ["Pipe_Cross"]    = 1.0f,
     };

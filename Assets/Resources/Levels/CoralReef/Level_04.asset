@@ -15,15 +15,15 @@ MonoBehaviour:
   levelNumber: 4
   levelName: Anemone Path
   worldName: Coral Reef
-  difficulty: Easy
+  difficulty: Moderate
   activeCreature: 1
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 2}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 32
-  targetMovesFor3Stars: 20
+  maxMoves: 11
+  targetMovesFor3Stars: 10
   pipeTypes:
   - -1
   - -1
@@ -36,29 +36,29 @@ MonoBehaviour:
   - -1
   - -1
   - -1
-  - -1
-  - -1
   - 1
   - 0
-  - 1
-  - -1
-  - -1
-  - 0
-  - 0
-  - 1
-  - 0
-  - 0
-  - 0
-  - 1
-  - 0
-  - 0
-  - -1
-  - -1
-  - 1
+  - 2
   - 0
   - 1
   - -1
   - -1
+  - 0
+  - 2
+  - 2
+  - 0
+  - 2
+  - 0
+  - 3
+  - 0
+  - 0
+  - -1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   - -1
   - -1
   - -1
@@ -82,29 +82,29 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 1
+  - 1
+  - 1
+  - 1
   - 0
   - 0
+  - 0
+  - 0
+  - 1
   - 3
+  - 1
+  - 1
   - 1
   - 2
-  - 0
-  - 0
-  - 0
   - 1
-  - 3
-  - 1
+  - 0
   - 0
   - 1
   - 1
   - 1
-  - 0
-  - 0
-  - 0
+  - 1
+  - 1
   - 2
-  - 1
-  - 3
-  - 0
-  - 0
   - 0
   - 0
   - 0
@@ -128,25 +128,25 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
   - 0
   - 0
   - 2
   - 0
-  - 1
+  - 2
   - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 0
-  - 1
-  - 0
-  - 3
   - 0
   - 0
   - 0
   - 0
   - 3
+  - 0
   - 0
   - 0
   - 0
@@ -166,17 +166,24 @@ MonoBehaviour:
   - gridPos: {x: 4, y: 2}
     valveType: Directional
     isInitiallyOpen: true
-    allowedDirection: 2
-  gates: []
+    allowedDirection: 1
+  gates:
+  []
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
+  oxygenLeaks:
+  []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
-  ancientRunes: []
-  energyRelics: []
-  ancientSeals: []
+  abyssalBeacons:
+  []
+  ancientRunes:
+  []
+  energyRelics:
+  []
+  ancientSeals:
+  []
   requiresSonar: false
   ambientPressure: 0

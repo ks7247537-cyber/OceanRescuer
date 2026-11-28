@@ -22,103 +22,104 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 4}
   sinkCell: {x: 8, y: 0}
-  maxMoves: 38
-  targetMovesFor3Stars: 26
+  maxMoves: 19
+  targetMovesFor3Stars: 17
   pipeTypes:
   - -1
   - -1
+  - -1
+  - 1
+  - 2
+  - 2
+  - 0
+  - 2
+  - 0
+  - -1
+  - -1
+  - -1
+  - 0
+  - 0
+  - 0
+  - -1
+  - 0
+  - -1
+  - -1
+  - -1
+  - -1
+  - 0
+  - 0
+  - 0
+  - -1
+  - 0
+  - -1
+  - -1
   - 1
   - 0
+  - 2
+  - 2
+  - 0
+  - -1
+  - 0
+  - -1
   - 0
   - 2
   - 0
-  - 0
-  - 0
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
   - 2
   - 0
-  - 0
   - 2
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - -1
-  - 0
-  - 0
-  - 2
-  - 0
   - 0
   - 1
-  - -1
-  - -1
   - -1
   initialRotations:
   - 0
   - 0
   - 0
   - 3
-  - 2
   - 1
   - 3
-  - 3
-  - 0
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 3
-  - 2
+  - 1
   - 2
   - 0
   - 0
   - 0
   - 0
   - 0
-  - 3
   - 0
   - 0
-  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0
   - 0
   - 1
   - 1
-  - 1
   - 3
-  - 2
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 1
+  - 0
+  - 1
+  - 1
   - 0
   solutionRotations:
   - 0
   - 0
+  - 0
   - 2
   - 0
   - 0
@@ -129,40 +130,40 @@ MonoBehaviour:
   - 0
   - 0
   - 1
-  - 0
+  - 1
+  - 1
   - 0
   - 1
   - 0
   - 0
   - 0
   - 0
+  - 1
+  - 1
+  - 1
   - 0
   - 1
   - 0
+  - 0
+  - 2
   - 0
   - 3
-  - 0
-  - 0
-  - 0
-  - 0
+  - 1
+  - 1
   - 0
   - 1
   - 0
   - 0
-  - 1
+  - 2
   - 0
-  - 0
-  - 0
-  - 0
+  - 2
   - 0
   - 2
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  valves: []
+  valves:
+  []
   gates:
   - gridPos: {x: 7, y: 0}
     gateType: TempleDoor
@@ -172,13 +173,16 @@ MonoBehaviour:
     requiredRuneId: -1
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
-  currentBoosters: []
+  oxygenLeaks:
+  []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
-  ancientRunes: []
+  abyssalBeacons:
+  []
+  ancientRunes:
+  []
   energyRelics:
   - gridPos: {x: 4, y: 4}
     relicName: Sacred Chalice

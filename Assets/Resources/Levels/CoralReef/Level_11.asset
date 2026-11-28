@@ -15,15 +15,15 @@ MonoBehaviour:
   levelNumber: 11
   levelName: Triton's Reef
   worldName: Coral Reef
-  difficulty: Hard
+  difficulty: Very Hard
   activeCreature: 3
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 1}
   sinkCell: {x: 8, y: 3}
-  maxMoves: 26
-  targetMovesFor3Stars: 14
+  maxMoves: 21
+  targetMovesFor3Stars: 19
   pipeTypes:
   - -1
   - -1
@@ -36,29 +36,29 @@ MonoBehaviour:
   - -1
   - 0
   - 0
-  - 0
-  - 0
+  - 2
+  - 2
+  - 2
+  - 2
   - 1
-  - 0
-  - 0
   - -1
   - -1
   - -1
   - -1
-  - 0
-  - -1
-  - 0
-  - -1
-  - 0
+  - 2
+  - 3
+  - 3
+  - 3
+  - 2
   - -1
   - -1
   - -1
   - -1
   - 1
-  - 0
-  - 1
-  - 0
-  - 0
+  - 2
+  - 2
+  - 2
+  - 2
   - 0
   - 0
   - -1
@@ -86,25 +86,25 @@ MonoBehaviour:
   - 1
   - 2
   - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
   - 0
   - 0
   - 2
-  - 1
   - 2
   - 1
+  - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
+  - 3
   - 1
+  - 0
   - 1
   - 0
   - 0
@@ -130,27 +130,27 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 1
   - 0
-  - 1
+  - 0
+  - 0
   - 0
   - 1
-  - 0
   - 0
   - 0
   - 0
   - 3
   - 0
+  - 0
+  - 0
+  - 0
   - 3
-  - 0
-  - 0
+  - 2
+  - 2
+  - 2
+  - 2
   - 0
   - 0
   - 0
@@ -165,11 +165,11 @@ MonoBehaviour:
   valves:
   - gridPos: {x: 3, y: 3}
     valveType: OnOff
-    isInitiallyOpen: false
+    isInitiallyOpen: true
     allowedDirection: 1
   - gridPos: {x: 5, y: 1}
     valveType: OnOff
-    isInitiallyOpen: false
+    isInitiallyOpen: true
     allowedDirection: 1
   gates:
   - gridPos: {x: 4, y: 2}
@@ -186,13 +186,19 @@ MonoBehaviour:
     requiredRuneId: 0
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
+  oxygenLeaks:
+  []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
-  ancientRunes: []
-  energyRelics: []
-  ancientSeals: []
+  abyssalBeacons:
+  []
+  ancientRunes:
+  []
+  energyRelics:
+  []
+  ancientSeals:
+  []
   requiresSonar: false
   ambientPressure: 0

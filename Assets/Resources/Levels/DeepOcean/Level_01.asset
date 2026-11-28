@@ -22,8 +22,8 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 1}
-  maxMoves: 28
-  targetMovesFor3Stars: 16
+  maxMoves: 15
+  targetMovesFor3Stars: 14
   pipeTypes:
   - -1
   - -1
@@ -39,23 +39,23 @@ MonoBehaviour:
   - -1
   - 1
   - 0
+  - 2
   - 0
-  - 1
   - 0
   - 0
   - -1
+  - 1
+  - 2
+  - 2
+  - 0
+  - 2
   - -1
-  - 1
-  - 1
-  - 0
-  - 0
-  - 1
   - -1
   - -1
   - 0
+  - 2
+  - 2
   - 0
-  - 0
-  - 1
   - 0
   - 1
   - -1
@@ -83,27 +83,27 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 3
-  - 1
-  - 1
-  - 3
-  - 1
   - 0
-  - 0
-  - 0
-  - 2
-  - 0
-  - 1
   - 1
   - 2
-  - 0
+  - 1
+  - 1
   - 0
   - 0
   - 1
+  - 2
+  - 3
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
   - 1
   - 3
   - 1
-  - 3
+  - 1
+  - 2
   - 0
   - 0
   - 0
@@ -132,21 +132,21 @@ MonoBehaviour:
   - 2
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 2
   - 0
+  - 2
+  - 0
+  - 3
   - 0
   - 0
   - 0
   - 0
   - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 2
   - 0
   - 0
   - 0
@@ -165,18 +165,25 @@ MonoBehaviour:
   valves:
   - gridPos: {x: 4, y: 2}
     valveType: OnOff
-    isInitiallyOpen: false
+    isInitiallyOpen: true
     allowedDirection: 1
-  gates: []
+  gates:
+  []
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
+  oxygenLeaks:
+  []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
-  ancientRunes: []
-  energyRelics: []
-  ancientSeals: []
+  abyssalBeacons:
+  []
+  ancientRunes:
+  []
+  energyRelics:
+  []
+  ancientSeals:
+  []
   requiresSonar: false
   ambientPressure: 0

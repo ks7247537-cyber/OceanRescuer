@@ -15,50 +15,50 @@ MonoBehaviour:
   levelNumber: 10
   levelName: Temple of the Ancients
   worldName: Lost City
-  difficulty: Hard
+  difficulty: Very Hard
   activeCreature: 2
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 0}
-  maxMoves: 42
-  targetMovesFor3Stars: 30
+  maxMoves: 14
+  targetMovesFor3Stars: 13
   pipeTypes:
   - -1
   - -1
   - -1
-  - 1
-  - 0
-  - 1
   - -1
   - 1
-  - 0
-  - -1
-  - -1
-  - 1
-  - 2
-  - 0
-  - 2
-  - 1
-  - 0
-  - -1
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - -1
-  - 0
-  - 0
-  - -1
   - 0
   - 0
   - 2
   - 0
+  - -1
+  - -1
+  - -1
+  - -1
+  - 2
+  - 2
+  - 0
+  - 2
+  - -1
+  - -1
+  - -1
+  - 1
+  - 2
+  - 1
+  - 0
+  - -1
+  - 0
+  - -1
   - 0
   - 0
   - 2
+  - 2
+  - 0
+  - 2
+  - 0
   - 1
   - -1
   - -1
@@ -74,38 +74,38 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 3
-  - 1
-  - 3
   - 0
   - 3
-  - 0
-  - 0
-  - 0
-  - 1
   - 1
   - 1
   - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 1
   - 2
   - 3
   - 0
   - 0
   - 0
-  - 2
   - 0
-  - 0
-  - 0
-  - 2
-  - 2
-  - 0
-  - 0
-  - 2
   - 0
   - 1
-  - 2
+  - 0
+  - 0
+  - 1
+  - 1
   - 1
   - 3
-  - 1
   - 0
   - 0
   - 0
@@ -120,35 +120,34 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 2
-  - 0
-  - 1
   - 0
   - 2
   - 0
   - 0
   - 0
-  - 2
-  - 2
   - 0
-  - 2
-  - 1
-  - 1
+  - 0
   - 0
   - 0
   - 0
   - 1
   - 0
   - 0
-  - 0
-  - 1
-  - 1
+  - 3
   - 0
   - 0
   - 0
   - 2
   - 0
   - 0
+  - 1
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 2
+  - 2
   - 0
   - 2
   - 0
@@ -162,7 +161,9 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  valves: []
+  - 0
+  valves:
+  []
   gates:
   - gridPos: {x: 4, y: 3}
     gateType: TempleDoor
@@ -178,12 +179,14 @@ MonoBehaviour:
     requiredRuneId: -1
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
-  currentBoosters: []
+  oxygenLeaks:
+  []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  []
   abyssalDarknessZones: []
-  abyssalBeacons: []
+  abyssalBeacons:
+  []
   ancientRunes:
   - gridPos: {x: 4, y: 1}
     runeId: 0

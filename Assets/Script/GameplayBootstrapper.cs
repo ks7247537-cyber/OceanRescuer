@@ -27,10 +27,10 @@ public class GameplayBootstrapper : MonoBehaviour
     /// </summary>
     public static LevelData CurrentLevelData { get; private set; }
 
-    // Per-type scale calibrated to tileSize=1.0
-    private static readonly float[] PIPE_SCALE = { 1.0f, 0.73f, 0.97f, 1.0f };
+    // Per-type scale calibrated to tileSize=1.0 (Elbow calibrated to 0.85f so flanges meet seamlessly with zero gaps)
+    private static readonly float[] PIPE_SCALE = { 1.0f, 0.85f, 0.97f, 1.0f };
 
-    private static readonly int[] DEFAULT_MAX_MOVES = { 16, 20, 18, 20, 22, 31, 22, 24, 26, 28, 28, 32 };
+    private static readonly int[] DEFAULT_MAX_MOVES = { 15, 25, 15, 11, 10, 13, 12, 10, 20, 12, 21, 22 };
 
     public static int GetDefaultMaxMoves(int levelIndex)
     {
@@ -562,7 +562,7 @@ public class GameplayBootstrapper : MonoBehaviour
 
         int maxMoves = levelData != null && levelData.maxMoves > 0 
             ? levelData.maxMoves 
-            : (worldIndex == 0 ? GetDefaultMaxMoves(levelIndex) : 18);
+            : (worldIndex == 0 ? GetDefaultMaxMoves(levelIndex) : 15);
 
         MoveManager.Instance.ResetForLevel(levelIndex);
         MoveManager.Instance.SetMaxMoves(maxMoves);

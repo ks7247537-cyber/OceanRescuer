@@ -15,22 +15,21 @@ MonoBehaviour:
   levelNumber: 10
   levelName: Twisting Abyss
   worldName: Deep Ocean
-  difficulty: Hard
+  difficulty: Very Hard
   activeCreature: 3
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 24
-  targetMovesFor3Stars: 12
+  maxMoves: 17
+  targetMovesFor3Stars: 15
   pipeTypes:
   - -1
   - -1
   - -1
-  - -1
-  - -1
-  - -1
+  - 1
+  - 1
   - -1
   - -1
   - -1
@@ -38,26 +37,27 @@ MonoBehaviour:
   - -1
   - -1
   - 1
-  - 0
+  - 2
+  - 3
+  - 2
   - 1
   - -1
   - -1
   - -1
   - -1
-  - -1
-  - 1
+  - 2
   - 0
-  - 0
-  - 0
-  - 1
-  - 0
-  - 0
-  - 0
+  - 2
+  - 3
+  - 3
   - 0
   - 0
   - 0
   - 0
+  - 2
   - 0
+  - 0
+  - 2
   - 1
   - -1
   - -1
@@ -75,7 +75,7 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
+  - 3
   - 0
   - 0
   - 0
@@ -85,26 +85,26 @@ MonoBehaviour:
   - 0
   - 3
   - 1
+  - 3
+  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 3
   - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 1
-  - 0
   - 1
   - 0
   - 0
   - 1
+  - 0
   - 1
   - 1
-  - 1
-  - 1
-  - 3
+  - 0
+  - 2
   - 0
   - 0
   - 0
@@ -120,27 +120,35 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 2
-  - 0
   - 1
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 0
+  - 2
+  - 2
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
   - 2
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - 0
+  - 0
   - 2
   - 0
   - 0
@@ -154,15 +162,8 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  valves: []
+  valves:
+  []
   gates:
   - gridPos: {x: 4, y: 2}
     gateType: PressureGate
@@ -172,7 +173,8 @@ MonoBehaviour:
     requiredRuneId: 0
   obstacles: []
   pressureLocks: []
-  oxygenLeaks: []
+  oxygenLeaks:
+  []
   routeDiversions: []
   abyssalTremors:
   - gridPos: {x: 5, y: 2}
@@ -184,8 +186,11 @@ MonoBehaviour:
   abyssalBeacons:
   - gridPos: {x: 3, y: 3}
     lightRadius: 3.0
-  ancientRunes: []
-  energyRelics: []
-  ancientSeals: []
-  requiresSonar: true
+  ancientRunes:
+  []
+  energyRelics:
+  []
+  ancientSeals:
+  []
+  requiresSonar: false
   ambientPressure: 0
