@@ -20,10 +20,10 @@ MonoBehaviour:
   abilityUses: 2
   cols: 9
   rows: 5
-  sourceCell: {x: 0, y: 2}
+  sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 38
-  targetMovesFor3Stars: 26
+  maxMoves: 24
+  targetMovesFor3Stars: 12
   pipeTypes:
   - -1
   - -1
@@ -37,26 +37,26 @@ MonoBehaviour:
   - -1
   - -1
   - -1
-  - -1
   - 1
   - 0
   - 1
   - -1
   - -1
-  - 0
-  - 0
-  - 2
-  - 0
-  - 3
-  - 0
-  - 3
-  - 0
-  - 0
+  - -1
   - -1
   - -1
   - 1
   - 0
-  - 2
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 0
   - 1
   - -1
@@ -83,28 +83,28 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 1
   - 3
+  - 1
   - 2
   - 0
   - 0
-  - 0
-  - 2
-  - 2
-  - 3
-  - 1
-  - 3
-  - 3
-  - 1
   - 0
   - 0
   - 0
   - 0
   - 1
+  - 1
+  - 1
+  - 0
+  - 1
+  - 0
+  - 0
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   - 3
-  - 3
-  - 2
   - 0
   - 0
   - 0
@@ -129,7 +129,6 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
   - 2
   - 0
   - 1
@@ -138,15 +137,9 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 2
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
   - 0
   - 2
   - 0
@@ -162,30 +155,31 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  valves:
-  - gridPos: {x: 5, y: 1}
-    valveType: PressureRelease
-    isInitiallyOpen: true
-    allowedDirection: 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  valves: []
   gates:
-  - gridPos: {x: 3, y: 2}
-    gateType: ElectricGate
+  - gridPos: {x: 4, y: 2}
+    gateType: PressureGate
     isOpen: false
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
-    requiredRuneId: 0
-  - gridPos: {x: 6, y: 2}
-    gateType: PressureLockGate
-    isOpen: false
-    linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 45
+    requiredPressure: 8
     requiredRuneId: 0
   obstacles: []
   pressureLocks: []
   oxygenLeaks: []
-  currentBoosters: []
   routeDiversions: []
-  abyssalTremors: []
+  abyssalTremors:
+  - gridPos: {x: 5, y: 2}
+    cycleInterval: 10.0
+    warningDuration: 2
+    tremorDuration: 3
+    pressureSurge: 8
   abyssalDarknessZones: []
   abyssalBeacons:
   - gridPos: {x: 3, y: 3}

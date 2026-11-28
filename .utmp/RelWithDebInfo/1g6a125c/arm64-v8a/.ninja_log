@@ -1,0 +1,12 @@
+# ninja log v5
+97	699	8175917537609845	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	a5048c04f8a9d99c
+700	983	8175917540280201	D:/UnityFolder/OceanRescuer/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1g6a125c/obj/arm64-v8a/libswappywrapper.so	4cbdf01f4a04733f
+29	2206	8175917551705249	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	580fdb4bc5e000a9
+38	2259	8175917552511806	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	8eae4e857a75774
+1	2380	8175917553565130	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	b06cbbd81a4c7283
+76	2439	8175917553952633	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	59d376dbdadaa629
+11	2537	8175917555064840	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	b8e59034201111d0
+61	3038	8175917560361147	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	d87c8cf24dc9d25c
+50	3107	8175917561612527	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	656faef16322e54f
+21	3774	8175917568113025	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	61021d6516d173c5
+3774	4202	8175917571965987	D:/UnityFolder/OceanRescuer/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1g6a125c/obj/arm64-v8a/libgame.so	d05d03a62a08b246

@@ -22,8 +22,8 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 2}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 32
-  targetMovesFor3Stars: 22
+  maxMoves: 26
+  targetMovesFor3Stars: 14
   pipeTypes:
   - -1
   - -1
@@ -45,11 +45,11 @@ MonoBehaviour:
   - -1
   - 0
   - 0
-  - 3
+  - 1
   - 0
   - 0
   - 0
-  - 3
+  - 1
   - 0
   - 0
   - -1
@@ -82,29 +82,29 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 1
-  - 3
-  - 2
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
   - 3
   - 1
   - 1
+  - 1
   - 2
-  - 2
+  - 0
+  - 0
+  - 0
+  - 1
   - 3
+  - 1
+  - 1
+  - 1
+  - 0
+  - 1
   - 0
   - 0
   - 0
-  - 0
-  - 3
-  - 3
   - 2
-  - 2
+  - 1
+  - 1
+  - 1
+  - 3
   - 0
   - 0
   - 0
@@ -137,11 +137,11 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 1
   - 0
   - 0
   - 0
-  - 0
-  - 0
+  - 2
   - 0
   - 0
   - 0
@@ -173,15 +173,14 @@ MonoBehaviour:
     allowedDirection: 1
   gates:
   - gridPos: {x: 4, y: 2}
-    gateType: LockedGate
+    gateType: BreakableRock
     isOpen: false
-    linkedValvePos: {x: 4, y: 3}
+    linkedValvePos: {x: -1, y: -1}
     requiredPressure: 0
     requiredRuneId: 0
   obstacles: []
   pressureLocks: []
   oxygenLeaks: []
-  currentBoosters: []
   routeDiversions: []
   abyssalTremors: []
   abyssalDarknessZones: []

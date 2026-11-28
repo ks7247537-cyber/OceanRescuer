@@ -126,9 +126,10 @@ public class TempleDoor : GateComponent
             }
         }
         if (sealGlyph.sprite == null)
-            sealGlyph.sprite = Resources.Load<Sprite>("Sprites/icon_locked_gold_shield");
+            sealGlyph.sprite = Resources.Load<Sprite>("Sprites/temple_door") 
+                            ?? Resources.Load<Sprite>("Sprites/icon_locked_gold_shield");
         sealGlyph.color = Color.white;
-        sealGlyph.sortingOrder = 8;
+        sealGlyph.sortingOrder = 9;
 
         // 4. Status Text
         if (statusText == null)
@@ -156,6 +157,12 @@ public class TempleDoor : GateComponent
     private void Update()
     {
         HandleInput();
+
+        if (sealGlyph != null && !isOpen)
+        {
+            float pulse = 1.0f + 0.025f * Mathf.Sin(Time.time * 2.0f);
+            sealGlyph.transform.localScale = Vector3.one * pulse;
+        }
     }
 
     private void HandleInput()
@@ -271,10 +278,9 @@ public class TempleDoor : GateComponent
             doorRightSlab.transform.localPosition = targetRight;
             if (sealGlyph != null)
             {
-                sealGlyph.sprite = Resources.Load<Sprite>(open ? "Sprites/icon_unlocked" : "Sprites/icon_locked_gold_shield");
-                sealGlyph.color  = open ? new Color(0.2f, 1.0f, 0.45f, 1.0f) : Color.white;
-                sealGlyph.sortingOrder = 10;
-                sealGlyph.transform.localScale = open ? Vector3.one * 1.15f : Vector3.one;
+                sealGlyph.color = open ? new Color(1f, 1f, 1f, 0.25f) : Color.white;
+                sealGlyph.sortingOrder = 9;
+                sealGlyph.transform.localScale = open ? Vector3.one * 1.1f : Vector3.one;
             }
             yield break;
         }
@@ -283,13 +289,6 @@ public class TempleDoor : GateComponent
         Vector3 startRight = doorRightSlab.transform.localPosition;
         float elapsed = 0f;
         float dur = 0.45f;
-
-        if (sealGlyph != null)
-        {
-            sealGlyph.sprite = Resources.Load<Sprite>(open ? "Sprites/icon_unlocked" : "Sprites/icon_locked_gold_shield");
-            sealGlyph.sortingOrder = 10;
-            sealGlyph.transform.localScale = open ? Vector3.one * 1.15f : Vector3.one;
-        }
 
         while (elapsed < dur)
         {
@@ -300,7 +299,7 @@ public class TempleDoor : GateComponent
 
             if (sealGlyph != null)
             {
-                sealGlyph.color = Color.Lerp(Color.white, open ? new Color(0.2f, 1.0f, 0.45f, 1.0f) : Color.white, t);
+                sealGlyph.color = Color.Lerp(Color.white, open ? new Color(1f, 1f, 1f, 0.25f) : Color.white, t);
             }
 
             yield return null;

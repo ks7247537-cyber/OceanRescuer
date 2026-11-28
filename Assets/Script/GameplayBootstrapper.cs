@@ -688,7 +688,7 @@ public class GameplayBootstrapper : MonoBehaviour
         }
 
         // Spawn interactive Water Valves & Directional Valves (strictly isolated by level data and world)
-        List<ValveConfig> valveList = (levelData != null)
+        List<ValveConfig> valveList = (levelData != null && levelData.valves != null && levelData.valves.Count > 0)
             ? levelData.valves
             : (worldIndex == 0 ? GetFallbackValves(levelIndex) : new List<ValveConfig>());
 
@@ -722,7 +722,7 @@ public class GameplayBootstrapper : MonoBehaviour
         }
 
         // Spawn Gates & Obstacles (strictly isolated by level data and world)
-        List<GateConfig> gateList = (levelData != null)
+        List<GateConfig> gateList = (levelData != null && levelData.gates != null && levelData.gates.Count > 0)
             ? levelData.gates
             : (worldIndex == 0 ? GetFallbackGates(levelIndex) : new List<GateConfig>());
 

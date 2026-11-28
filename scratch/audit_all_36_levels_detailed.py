@@ -27,7 +27,12 @@ def parse_asset(path):
         m = re.search(rf'^\s*{key}:\n(.*?)(?=\n  [a-zA-Z]|\Z)', txt, re.M | re.S)
         if not m:
             return []
-        return [int(l.replace('-', '', 1).strip()) for l in m.group(1).strip().splitlines() if l.strip()]
+        items = []
+        for l in m.group(1).strip().splitlines():
+            l = l.strip()
+            if l.startswith('-'):
+                items.append(int(l[1:].strip()))
+        return items
 
     cols = get_val('cols', int)
     rows = get_val('rows', int)

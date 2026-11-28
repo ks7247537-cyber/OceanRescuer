@@ -173,8 +173,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 15
-  m_Sprite: {fileID: 21300000, guid: 4205fc88adc1c1176a98c0ba65044779, type: 3}
-  m_Color: {r: 0.78, g: 0.62, b: 0.22, a: 0.95}
+  m_Sprite: {fileID: 4750531130566789370, guid: 457e2a0a800404a4480c6b0d99feeed5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -200,7 +200,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &9600000022
 Transform:
   m_ObjectHideFlags: 0

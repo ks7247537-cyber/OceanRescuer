@@ -34,7 +34,7 @@ public class OxygenLeak : MonoBehaviour
     public int tapsToRepair = 1;
 
     [Header("Visual Colors (Inspector Editable)")]
-    public Color crackColor         = new Color(0.25f, 0.20f, 0.15f, 0.95f); // Fractured pipe fissure
+    public Color crackColor         = Color.white; // Fractured pipe fissure
     public Color bubbleTint         = new Color(0.60f, 0.95f, 1.0f, 0.90f);  // Oceanic oxygen bubbles
     public Color warningGlowColor   = new Color(0.10f, 0.90f, 1.0f, 0.75f);  // Cyan/amber warning aura
     public Color repairPatchColor   = new Color(0.95f, 0.85f, 0.35f, 1.0f);  // Gleaming brass clamp
@@ -133,9 +133,10 @@ public class OxygenLeak : MonoBehaviour
             }
         }
         if (damageOverlay.sprite == null)
-            damageOverlay.sprite = Resources.Load<Sprite>("Sprites/obstacle") 
+            damageOverlay.sprite = Resources.Load<Sprite>("Sprites/oxygen_leak")
+                                ?? Resources.Load<Sprite>("Sprites/obstacle") 
                                 ?? Resources.Load<Sprite>("Sprites/red_obstacle");
-        damageOverlay.color = crackColor;
+        damageOverlay.color = Color.white;
         damageOverlay.sortingOrder = 8;
 
         // 2. LeakBubbles (Animated escaping bubbles)
@@ -290,6 +291,9 @@ public class OxygenLeak : MonoBehaviour
             return;
         }
 
+        // Tap impact punch scale feedback
+        StartCoroutine(PunchTapFeedback());
+
         _currentTaps++;
         if (_currentTaps >= tapsToRepair)
         {
@@ -300,6 +304,16 @@ public class OxygenLeak : MonoBehaviour
             AudioManager.Instance?.PlayButtonClick();
             ShowFloatingFeedback($"<color=#38BDF8>🔧 {_currentTaps}/{tapsToRepair}</color>");
         }
+    }
+
+    private IEnumerator PunchTapFeedback()
+    {
+        Vector3 baseScale = new Vector3(0.42f, 0.42f, 1f);
+        transform.localScale = baseScale * 0.88f;
+        yield return new WaitForSeconds(0.06f);
+        transform.localScale = baseScale * 1.08f;
+        yield return new WaitForSeconds(0.06f);
+        transform.localScale = baseScale;
     }
 
     public void PerformRepair()

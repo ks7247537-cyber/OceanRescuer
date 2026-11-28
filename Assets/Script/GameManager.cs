@@ -92,12 +92,6 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        // Singleton setup
-        if (_instance != null && _instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
         _instance = this;
         _hasWon = false;
         _isFailed = false;
@@ -206,6 +200,7 @@ public class GameManager : MonoBehaviour
                 // 2. Once water fills the pipeline, clownfish swims to the destination!
                 if (characterMover != null)
                 {
+                    characterMover.OnDestinationReached -= HandleDestinationReached;
                     characterMover.OnDestinationReached += HandleDestinationReached;
                     characterMover.StartJourney();
                     Invoke(nameof(HandleDestinationReached), 8.0f); // Safety timeout
@@ -218,6 +213,7 @@ public class GameManager : MonoBehaviour
         }
         else if (characterMover != null)
         {
+            characterMover.OnDestinationReached -= HandleDestinationReached;
             characterMover.OnDestinationReached += HandleDestinationReached;
             characterMover.StartJourney();
             Invoke(nameof(HandleDestinationReached), 8.0f);

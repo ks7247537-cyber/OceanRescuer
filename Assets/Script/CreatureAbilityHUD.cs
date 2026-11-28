@@ -139,11 +139,6 @@ public class CreatureAbilityHUD : MonoBehaviour
             return;
         }
 
-        if (_instance != null && _instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
         _instance = this;
 
         if (mainCanvasGroup == null) mainCanvasGroup = GetComponent<CanvasGroup>();

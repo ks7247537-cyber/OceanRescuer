@@ -19,12 +19,15 @@ public class ResponsiveGameplayCamera : MonoBehaviour
     [Tooltip("Target reference aspect ratio (16:9 = ~1.7778)")]
     [SerializeField] private float referenceAspect = 16f / 9f;
 
-    [Tooltip("Target reference orthographic size calibrated at 16:9 (covers 9x5 grid)")]
-    [SerializeField] private float referenceOrthoSize = 3.2f;
+    [Tooltip("Target reference orthographic size calibrated at 16:9 (covers 9x5 grid with full HUD clearance)")]
+    [SerializeField] private float referenceOrthoSize = 3.90f;
+
+    [Tooltip("Target vertical camera offset to frame grid cleanly between TopBar and Bottom HUD")]
+    [SerializeField] private float referenceVerticalOffset = -0.32f;
 
     [Header("Grid Fit Safeguards")]
     [Tooltip("Minimum horizontal half-width in world units needed to fit 9-column grid")]
-    [SerializeField] private float minHorizontalHalfWidth = 5.68889f;
+    [SerializeField] private float minHorizontalHalfWidth = 6.933333f;
 
     private Camera _cam;
     private float _lastAspect = 0f;
@@ -54,6 +57,13 @@ public class ResponsiveGameplayCamera : MonoBehaviour
     {
         if (_cam == null) _cam = GetComponent<Camera>();
         if (_cam == null || !_cam.orthographic) return;
+
+        // Apply vertical framing offset so grid stays safely positioned between TopBar and Bottom HUD
+        Vector3 pos = _cam.transform.position;
+        if (!Mathf.Approximately(pos.y, referenceVerticalOffset))
+        {
+            _cam.transform.position = new Vector3(pos.x, referenceVerticalOffset, pos.z);
+        }
 
         float currentAspect = _cam.aspect;
         if (currentAspect <= 0f)

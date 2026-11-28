@@ -74,6 +74,21 @@ public class CharacterMover : MonoBehaviour
     private static readonly int[] DY = {  1, 0, -1,  0 };
     private static readonly int[] Opposite = { 2, 3, 0, 1 };
 
+    private void Awake()
+    {
+        _state = State.Idle;
+        _pathIndex = 0;
+        _path = null;
+    }
+
+    private void OnDisable()
+    {
+        _state = State.Idle;
+        _pathIndex = 0;
+        _path = null;
+        OnDestinationReached = null;
+    }
+
     // ─────────────────────────────────────────────────────
     private void Start()
     {
@@ -127,14 +142,23 @@ public class CharacterMover : MonoBehaviour
     /// </summary>
     public void StartJourney()
     {
-        if (_state == State.Moving) return;
+        _state = State.Idle;
 
         if (flowManager == null) flowManager = FindObjectOfType<FlowManager>();
         if (gridManager == null) gridManager = FindObjectOfType<GridManager>();
 
         _path = flowManager != null ? flowManager.CurrentPath : null;
 
-        // If path is missing or empty, calculate directly from active LevelData
+        // If path is missing or empty, calculate directly from live FlowManager or active LevelData
+        if (_path == null || _path.Count == 0)
+        {
+            if (flowManager != null)
+            {
+                flowManager.RunFlow();
+                _path = flowManager.CurrentPath;
+            }
+        }
+
         if (_path == null || _path.Count == 0)
         {
             int worldIndex = SaveManager.GetSelectedWorld();

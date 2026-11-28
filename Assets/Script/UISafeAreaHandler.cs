@@ -1,15 +1,14 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>
-/// Professional, non-destructive Safe Area handler for Ocean Rescuers.
+/// Professional, robust Safe Area handler for Ocean Rescuers.
 /// Automatically adapts UI elements to mobile notches, camera punch-holes,
-/// home indicator bars, and rounded screen corners on Android and iOS
-/// WITHOUT changing any child element's position, size, text, or Inspector styling.
+/// home indicator bars, and rounded screen corners on Android and iOS.
 /// 
-/// Runs in both Editor (with Device Simulator) and Play Mode.
+/// Can be attached to:
+/// 1. A dedicated 'SafeAreaContainer' parent under a Canvas.
+/// 2. Directly to edge-sensitive UI components (TopBar, BackButton, CoinPanel, etc.)
 /// </summary>
-[ExecuteAlways]
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform))]
 public class UISafeAreaHandler : MonoBehaviour
@@ -33,7 +32,6 @@ public class UISafeAreaHandler : MonoBehaviour
     [SerializeField] private float simulatedRightCutout = 80f;
 
     private RectTransform _rectTransform;
-    private CanvasScaler _canvasScaler;
     private Rect _lastSafeArea = Rect.zero;
     private Vector2Int _lastScreenSize = Vector2Int.zero;
     private ScreenOrientation _lastOrientation = ScreenOrientation.AutoRotation;
@@ -41,22 +39,23 @@ public class UISafeAreaHandler : MonoBehaviour
     private void Awake()
     {
         _rectTransform = GetComponent<RectTransform>();
-        _canvasScaler = GetComponentInParent<CanvasScaler>();
-        ApplySafeArea();
+        if (Application.isPlaying) ApplySafeArea();
     }
 
     private void Start()
     {
-        ApplySafeArea();
+        if (Application.isPlaying) ApplySafeArea();
     }
 
     private void OnEnable()
     {
-        ApplySafeArea();
+        if (Application.isPlaying) ApplySafeArea();
     }
 
     private void Update()
     {
+        if (!Application.isPlaying) return;
+
         // Detect safe area, screen dimension or orientation changes
         if (HasGeometryChanged())
         {
@@ -97,32 +96,27 @@ public class UISafeAreaHandler : MonoBehaviour
         return safeArea;
     }
 
+    [Header("Behavior")]
+    [Tooltip("If true, shifts edge-anchored elements. Default false to preserve Scene/Inspector placed layout.")]
+    [SerializeField] private bool allowPositionOverride = false;
+
     /// <summary>
-    /// Computes and applies safe area bounds to this container RectTransform.
-    /// Preserves all child elements' original positions, sizes, and fonts 100%.
+    /// Computes and applies safe area bounds to this RectTransform.
+    /// Preserves internal UI layout while protecting edges from cutouts.
     /// </summary>
     public void ApplySafeArea()
     {
         if (_rectTransform == null) _rectTransform = GetComponent<RectTransform>();
         if (_rectTransform == null) return;
 
+        Rect safeArea = GetEffectiveSafeArea();
         float screenW = Screen.width;
         float screenH = Screen.height;
+
         if (screenW <= 0 || screenH <= 0) return;
 
-        // Automatically tune CanvasScaler for optimal aspect handling
-        if (_canvasScaler == null) _canvasScaler = GetComponentInParent<CanvasScaler>();
-        if (_canvasScaler != null)
-        {
-            float aspect = screenW / screenH;
-            // For tablets & 4:3 devices (< 16:9), match Width (0) so horizontal layout is never compressed
-            // For standard & wide phones (>= 16:9), match Height (1) so vertical layout is never compressed
-            _canvasScaler.matchWidthOrHeight = aspect < 1.777f ? 0f : 1f;
-        }
-
-        Rect safeArea = GetEffectiveSafeArea();
         _lastSafeArea = safeArea;
-        _lastScreenSize = new Vector2Int((int)screenW, (int)screenH);
+        _lastScreenSize = new Vector2Int(Screen.width, Screen.height);
         _lastOrientation = Screen.orientation;
 
         // Check if this RectTransform is a full-stretch container
@@ -146,6 +140,23 @@ public class UISafeAreaHandler : MonoBehaviour
             _rectTransform.anchorMax = anchorMax;
             _rectTransform.offsetMin = Vector2.zero;
             _rectTransform.offsetMax = Vector2.zero;
+        }
+        else if (allowPositionOverride)
+        {
+            // Only modify edge-anchored position if explicitly enabled
+            float insetLeft   = applyLeft   ? safeArea.xMin : 0f;
+            float insetRight  = applyRight  ? (screenW - safeArea.xMax) : 0f;
+
+            if (_rectTransform.anchorMin.x < 0.2f && insetLeft > 0f)
+            {
+                var curPos = _rectTransform.anchoredPosition;
+                _rectTransform.anchoredPosition = new Vector2(insetLeft, curPos.y);
+            }
+            else if (_rectTransform.anchorMax.x > 0.8f && insetRight > 0f)
+            {
+                var curPos = _rectTransform.anchoredPosition;
+                _rectTransform.anchoredPosition = new Vector2(-insetRight, curPos.y);
+            }
         }
     }
 }

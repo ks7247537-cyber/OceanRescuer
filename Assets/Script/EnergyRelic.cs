@@ -74,8 +74,9 @@ public class EnergyRelic : MonoBehaviour
             }
         }
         if (altarBase.sprite == null)
-            altarBase.sprite = Resources.Load<Sprite>("Sprites/obstacle");
-        altarBase.color = new Color(0.75f, 0.65f, 0.40f, 0.95f);
+            altarBase.sprite = Resources.Load<Sprite>("Sprites/energy_relic")
+                            ?? Resources.Load<Sprite>("Sprites/obstacle");
+        altarBase.color = Color.white;
         altarBase.sortingOrder = 7;
 
         // 2. RelicIcon
@@ -157,12 +158,13 @@ public class EnergyRelic : MonoBehaviour
             EvaluateWaterFlow();
         }
 
-        // Idle pulsation
-        if (relicIcon != null)
+        // Gentle mystical floating hovering animation on the energy relic
+        if (altarBase != null)
         {
-            float speed = _isCharged ? 5f : 1.6f;
-            float pulse = 0.9f + 0.1f * Mathf.Sin(Time.time * speed);
-            relicIcon.transform.localScale = Vector3.one * pulse;
+            float hover = Mathf.Sin(Time.time * 2.5f) * 0.04f;
+            altarBase.transform.localPosition = new Vector3(0f, hover, 0f);
+            float pulse = _isCharged ? (1.05f + 0.04f * Mathf.Sin(Time.time * 6f)) : 1.0f;
+            altarBase.transform.localScale = Vector3.one * pulse;
         }
     }
 

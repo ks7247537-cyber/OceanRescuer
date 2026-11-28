@@ -33,7 +33,7 @@ public class CurrentBooster : MonoBehaviour
     public float pressureRelief = 15f;
 
     [Header("Visual Colors (Inspector Editable)")]
-    public Color basePlateColor        = new Color(0.12f, 0.40f, 0.65f, 0.90f);
+    public Color basePlateColor        = Color.white;
     public Color indicatorIdleColor    = new Color(0.20f, 0.80f, 1.0f, 0.70f);
     public Color indicatorActiveColor  = new Color(0.0f, 1.0f, 1.0f, 1.0f);
     public Color flowEffectColor       = new Color(0.15f, 1.0f, 0.95f, 0.85f);
@@ -122,10 +122,11 @@ public class CurrentBooster : MonoBehaviour
             }
         }
         if (boosterBase.sprite == null)
-            boosterBase.sprite = Resources.Load<Sprite>("Sprites/icon_locked_gold_shield") 
+            boosterBase.sprite = Resources.Load<Sprite>("Sprites/current_booster")
+                              ?? Resources.Load<Sprite>("Sprites/icon_locked_gold_shield") 
                               ?? Resources.Load<Sprite>("Sprites/red_valve");
-        boosterBase.color = basePlateColor;
-        boosterBase.sortingOrder = 4; // Sits just below pipe graphics
+        boosterBase.color = Color.white;
+        boosterBase.sortingOrder = 5;
 
         // 2. CurrentDirectionIndicator (Directional Arrow)
         if (directionIndicator == null)
@@ -209,11 +210,19 @@ public class CurrentBooster : MonoBehaviour
         // Tap/click interaction for informative feedback
         HandleInputInteraction();
 
-        // Idle animation
-        if (!_isBoosting && directionIndicator != null)
+        // Idle & active flow hydrodynamic animations on the main booster turbine
+        if (boosterBase != null)
         {
-            float pulse = 0.9f + 0.1f * Mathf.Sin(Time.time * 2.5f);
-            directionIndicator.transform.localScale = new Vector3(pulse, pulse, 1f);
+            if (!_isBoosting)
+            {
+                float pulse = 1.0f + 0.035f * Mathf.Sin(Time.time * 2.5f);
+                boosterBase.transform.localScale = new Vector3(pulse, pulse, 1f);
+            }
+            else
+            {
+                float pulse = 1.05f + 0.05f * Mathf.Sin(Time.time * 12.0f);
+                boosterBase.transform.localScale = new Vector3(pulse, pulse, 1f);
+            }
         }
     }
 
@@ -330,9 +339,8 @@ public class CurrentBooster : MonoBehaviour
 
         if (boosterBase != null)
         {
-            boosterBase.color = _isBoosting 
-                ? new Color(0.18f, 0.65f, 0.90f, 0.95f) 
-                : basePlateColor;
+            boosterBase.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+            boosterBase.color = Color.white;
         }
 
         if (flowEffect != null)
@@ -344,21 +352,17 @@ public class CurrentBooster : MonoBehaviour
 
     private IEnumerator ActiveFlowRoutine()
     {
-        if (flowEffect == null) yield break;
-        flowEffect.gameObject.SetActive(true);
-
-        Vector3 minScale = new Vector3(0.7f, 0.7f, 1f);
-        Vector3 maxScale = new Vector3(1.15f, 1.15f, 1f);
-
         while (_isBoosting)
         {
-            float t = (Mathf.Sin(Time.time * 6f) + 1f) * 0.5f;
-            flowEffect.transform.localScale = Vector3.Lerp(minScale, maxScale, t);
-            flowEffect.color = new Color(flowEffectColor.r, flowEffectColor.g, flowEffectColor.b, 0.4f + 0.6f * t);
+            if (boosterBase != null)
+            {
+                float t = (Mathf.Sin(Time.time * 8f) + 1f) * 0.5f;
+                boosterBase.color = Color.Lerp(Color.white, new Color(0.7f, 1f, 1f, 1f), t);
+            }
             yield return null;
         }
 
-        flowEffect.gameObject.SetActive(false);
+        if (boosterBase != null) boosterBase.color = Color.white;
     }
 
     public void ShowFloatingFeedback(string message)

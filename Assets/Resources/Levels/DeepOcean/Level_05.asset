@@ -20,10 +20,10 @@ MonoBehaviour:
   abilityUses: 2
   cols: 9
   rows: 5
-  sourceCell: {x: 0, y: 2}
-  sinkCell: {x: 8, y: 2}
-  maxMoves: 30
-  targetMovesFor3Stars: 18
+  sourceCell: {x: 0, y: 3}
+  sinkCell: {x: 8, y: 1}
+  maxMoves: 28
+  targetMovesFor3Stars: 16
   pipeTypes:
   - -1
   - -1
@@ -38,27 +38,27 @@ MonoBehaviour:
   - -1
   - 1
   - 0
+  - 1
+  - -1
+  - 1
   - 0
+  - 0
+  - -1
+  - -1
+  - 0
+  - -1
+  - 1
   - 0
   - 1
   - -1
   - -1
   - 0
   - 0
-  - 3
-  - 0
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - -1
-  - -1
-  - 1
-  - 0
   - 0
   - 0
   - 1
+  - 1
+  - -1
   - -1
   - -1
   - -1
@@ -82,29 +82,29 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 1
-  - 2
   - 3
   - 1
   - 2
   - 0
-  - 0
-  - 0
   - 3
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   - 2
-  - 3
+  - 0
+  - 0
+  - 0
   - 1
   - 1
   - 1
   - 3
-  - 0
-  - 0
-  - 0
-  - 2
-  - 2
   - 3
-  - 2
-  - 2
+  - 0
   - 0
   - 0
   - 0
@@ -130,23 +130,19 @@ MonoBehaviour:
   - 0
   - 2
   - 0
+  - 1
+  - 0
+  - 2
+  - 0
+  - 0
   - 0
   - 0
   - 1
   - 0
+  - 2
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
   - 0
   - 0
   - 0
@@ -162,24 +158,18 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  valves:
-  - gridPos: {x: 4, y: 1}
-    valveType: PressureRelease
-    isInitiallyOpen: true
-    allowedDirection: 1
-  gates:
-  - gridPos: {x: 4, y: 2}
-    gateType: PressureLockGate
-    isOpen: false
-    linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 45
-    requiredRuneId: 0
+  - 0
+  - 0
+  - 0
+  - 0
+  valves: []
+  gates: []
   obstacles: []
   pressureLocks: []
   oxygenLeaks:
-  - gridPos: {x: 4, y: 3}
-    leakRate: 1
-  currentBoosters: []
+  - gridPos: {x: 2, y: 2}
+    pressureLoss: 15.0
+    tapsToRepair: 1
   routeDiversions: []
   abyssalTremors: []
   abyssalDarknessZones: []

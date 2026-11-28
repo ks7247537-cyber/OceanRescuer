@@ -72,8 +72,9 @@ public class AncientSeal : MonoBehaviour
             }
         }
         if (pedestalBase.sprite == null)
-            pedestalBase.sprite = Resources.Load<Sprite>("Sprites/obstacle");
-        pedestalBase.color = new Color(0.85f, 0.70f, 0.40f, 0.95f);
+            pedestalBase.sprite = Resources.Load<Sprite>("Sprites/ancient_seal")
+                               ?? Resources.Load<Sprite>("Sprites/obstacle");
+        pedestalBase.color = Color.white;
         pedestalBase.sortingOrder = 7;
 
         // 2. SealCrest
@@ -152,12 +153,12 @@ public class AncientSeal : MonoBehaviour
             EvaluateWaterFlow();
         }
 
-        // Idle emblem pulse
-        if (sealCrest != null)
+        // Idle mystical rune breathing on ancient seal medallion
+        if (pedestalBase != null)
         {
-            float speed = _isUnlocked ? 4f : 1.5f;
-            float pulse = 0.9f + 0.1f * Mathf.Sin(Time.time * speed);
-            sealCrest.transform.localScale = Vector3.one * pulse;
+            float speed = _isUnlocked ? 3.5f : 1.8f;
+            float pulse = _isUnlocked ? (1.06f + 0.04f * Mathf.Sin(Time.time * speed)) : (1.0f + 0.03f * Mathf.Sin(Time.time * speed));
+            pedestalBase.transform.localScale = Vector3.one * pulse;
         }
     }
 
@@ -293,7 +294,7 @@ public class AncientSeal : MonoBehaviour
         }
         if (pedestalBase != null)
         {
-            pedestalBase.color = _isUnlocked ? new Color(0.3f, 1.0f, 0.7f, 0.7f) : new Color(0.85f, 0.70f, 0.40f, 0.95f);
+            pedestalBase.color = _isUnlocked ? new Color(0.8f, 1.0f, 0.9f, 1f) : Color.white;
         }
         if (auraGlow != null)
         {

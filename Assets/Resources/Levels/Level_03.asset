@@ -22,8 +22,8 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 1}
   sinkCell: {x: 8, y: 3}
-  maxMoves: 24
-  targetMovesFor3Stars: 12
+  maxMoves: 28
+  targetMovesFor3Stars: 16
   pipeTypes:
   - -1
   - -1
@@ -38,8 +38,8 @@ MonoBehaviour:
   - 0
   - 0
   - 1
-  - -1
-  - -1
+  - 0
+  - 1
   - -1
   - -1
   - -1
@@ -55,8 +55,8 @@ MonoBehaviour:
   - -1
   - -1
   - -1
-  - -1
-  - -1
+  - 1
+  - 0
   - 1
   - 0
   - 0
@@ -81,31 +81,31 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 3
   - 1
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 1
   - 2
+  - 1
+  - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - 1
+  - 2
+  - 1
+  - 1
   - 0
   - 0
   - 0
@@ -131,7 +131,7 @@ MonoBehaviour:
   - 0
   - 1
   - 0
-  - 0
+  - 1
   - 0
   - 0
   - 0
@@ -147,7 +147,7 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
+  - 3
   - 0
   - 3
   - 0
@@ -171,7 +171,6 @@ MonoBehaviour:
   obstacles: []
   pressureLocks: []
   oxygenLeaks: []
-  currentBoosters: []
   routeDiversions: []
   abyssalTremors: []
   abyssalDarknessZones: []

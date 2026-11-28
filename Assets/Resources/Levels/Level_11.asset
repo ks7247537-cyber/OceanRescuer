@@ -20,10 +20,10 @@ MonoBehaviour:
   abilityUses: 2
   cols: 9
   rows: 5
-  sourceCell: {x: 0, y: 2}
-  sinkCell: {x: 8, y: 2}
-  maxMoves: 40
-  targetMovesFor3Stars: 28
+  sourceCell: {x: 0, y: 1}
+  sinkCell: {x: 8, y: 3}
+  maxMoves: 26
+  targetMovesFor3Stars: 14
   pipeTypes:
   - -1
   - -1
@@ -34,33 +34,33 @@ MonoBehaviour:
   - -1
   - -1
   - -1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - -1
+  - -1
+  - -1
+  - -1
+  - 0
+  - -1
+  - 0
+  - -1
+  - 0
+  - -1
   - -1
   - -1
   - -1
   - 1
   - 0
-  - 0
-  - 1
-  - -1
-  - -1
-  - 0
-  - 2
-  - 0
-  - 2
-  - 2
-  - 0
-  - 3
-  - 0
-  - 0
-  - -1
   - 1
   - 0
   - 0
-  - 2
   - 0
-  - 1
-  - -1
-  - -1
+  - 0
   - -1
   - -1
   - -1
@@ -81,31 +81,31 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
   - 1
-  - 3
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
-  - 2
-  - 3
-  - 3
-  - 2
+  - 1
   - 1
   - 2
+  - 1
+  - 1
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2
   - 1
   - 2
-  - 3
   - 1
-  - 3
-  - 2
-  - 0
+  - 1
+  - 1
   - 0
   - 0
   - 0
@@ -129,8 +129,6 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 2
-  - 0
   - 0
   - 1
   - 0
@@ -138,17 +136,19 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 2
   - 0
+  - 1
   - 0
+  - 1
+  - 0
+  - 1
   - 0
   - 0
   - 0
   - 0
   - 3
   - 0
-  - 0
-  - 2
+  - 3
   - 0
   - 0
   - 0
@@ -163,7 +163,7 @@ MonoBehaviour:
   - 0
   - 0
   valves:
-  - gridPos: {x: 2, y: 3}
+  - gridPos: {x: 3, y: 3}
     valveType: OnOff
     isInitiallyOpen: false
     allowedDirection: 1
@@ -172,22 +172,21 @@ MonoBehaviour:
     isInitiallyOpen: false
     allowedDirection: 1
   gates:
-  - gridPos: {x: 3, y: 2}
-    gateType: LockedGate
+  - gridPos: {x: 4, y: 2}
+    gateType: BreakableRock
     isOpen: false
-    linkedValvePos: {x: 2, y: 3}
+    linkedValvePos: {x: -1, y: -1}
     requiredPressure: 0
     requiredRuneId: 0
-  - gridPos: {x: 5, y: 2}
-    gateType: LockedGate
+  - gridPos: {x: 6, y: 3}
+    gateType: ElectricGate
     isOpen: false
-    linkedValvePos: {x: 5, y: 1}
+    linkedValvePos: {x: -1, y: -1}
     requiredPressure: 0
     requiredRuneId: 0
   obstacles: []
   pressureLocks: []
   oxygenLeaks: []
-  currentBoosters: []
   routeDiversions: []
   abyssalTremors: []
   abyssalDarknessZones: []

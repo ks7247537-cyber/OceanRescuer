@@ -22,8 +22,8 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 2}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 26
-  targetMovesFor3Stars: 14
+  maxMoves: 32
+  targetMovesFor3Stars: 20
   pipeTypes:
   - -1
   - -1
@@ -46,9 +46,9 @@ MonoBehaviour:
   - 0
   - 0
   - 1
-  - -1
   - 0
-  - -1
+  - 0
+  - 0
   - 1
   - 0
   - 0
@@ -84,19 +84,19 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 3
+  - 1
+  - 2
+  - 0
+  - 0
   - 0
   - 1
   - 3
+  - 1
   - 0
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 3
-  - 0
-  - 2
-  - 3
+  - 1
+  - 1
+  - 1
   - 0
   - 0
   - 0
@@ -164,14 +164,13 @@ MonoBehaviour:
   - 0
   valves:
   - gridPos: {x: 4, y: 2}
-    valveType: OnOff
-    isInitiallyOpen: false
-    allowedDirection: 1
+    valveType: Directional
+    isInitiallyOpen: true
+    allowedDirection: 2
   gates: []
   obstacles: []
   pressureLocks: []
   oxygenLeaks: []
-  currentBoosters: []
   routeDiversions: []
   abyssalTremors: []
   abyssalDarknessZones: []

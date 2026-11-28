@@ -83,8 +83,10 @@ public class StoneBridge : GateComponent
             }
         }
         if (bridgeSpan.sprite == null)
-            bridgeSpan.sprite = Resources.Load<Sprite>("Sprites/obstacle") ?? Resources.Load<Sprite>("Sprites/rocks_blue");
-        bridgeSpan.color = new Color(0.80f, 0.70f, 0.45f, 0.95f);
+            bridgeSpan.sprite = Resources.Load<Sprite>("Sprites/stone_bridge")
+                             ?? Resources.Load<Sprite>("Sprites/obstacle") 
+                             ?? Resources.Load<Sprite>("Sprites/rocks_blue");
+        bridgeSpan.color = Color.white;
         bridgeSpan.sortingOrder = 7;
 
         // 2. WaterRivulet (Flowing Aqueduct Trench)
