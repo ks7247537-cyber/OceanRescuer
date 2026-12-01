@@ -17,48 +17,45 @@ MonoBehaviour:
   worldName: Lost City
   difficulty: Very Hard
   activeCreature: 2
-  abilityUses: 2
+  abilityUses: 1
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 0}
-  maxMoves: 14
-  targetMovesFor3Stars: 13
+  maxMoves: 36
+  targetMovesFor3Stars: 34
   pipeTypes:
   - -1
   - -1
-  - -1
-  - -1
-  - 1
-  - 0
-  - 0
   - 2
-  - 0
-  - -1
-  - -1
-  - -1
-  - -1
-  - 2
-  - 2
-  - 0
-  - 2
-  - -1
   - -1
   - -1
   - 1
   - 2
+  - 0
+  - 0
+  - -1
+  - 2
+  - 0
+  - -1
+  - -1
+  - 0
+  - 0
+  - 2
+  - -1
+  - -1
+  - 0
   - 1
   - 0
+  - 2
+  - 2
+  - 2
+  - 1
   - -1
   - 0
-  - -1
-  - 0
-  - 0
-  - 2
   - 2
   - 0
   - 2
-  - 0
   - 1
   - -1
   - -1
@@ -67,58 +64,62 @@ MonoBehaviour:
   - -1
   - -1
   - -1
+  - 1
+  - 0
+  - 2
   - -1
   - -1
   - -1
   initialRotations:
   - 0
   - 0
+  - 2
   - 0
   - 0
   - 3
+  - 0
   - 1
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
   - 1
   - 3
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
   - 1
   - 1
   - 1
   - 0
   - 0
+  - 3
   - 0
+  - 0
+  - 3
+  - 0
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   - 1
   - 2
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 0
-  - 0
-  - 1
-  - 1
-  - 1
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
   solutionRotations:
   - 0
   - 0
+  - 3
   - 0
   - 0
   - 2
@@ -126,29 +127,24 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
+  - 1
+  - 1
   - 0
   - 0
   - 1
+  - 1
+  - 3
   - 0
+  - 0
+  - 1
+  - 3
+  - 0
+  - 0
+  - 2
   - 0
   - 3
   - 0
   - 0
-  - 0
-  - 2
-  - 0
-  - 0
-  - 1
-  - 0
-  - 1
-  - 0
-  - 0
-  - 0
-  - 2
-  - 2
-  - 0
   - 2
   - 0
   - 0
@@ -159,45 +155,94 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 0
+  - 3
+  - 0
+  - 2
   - 0
   - 0
   - 0
   valves:
-  []
+  - gridPos: {x: 2, y: 3}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 3
+  - gridPos: {x: 2, y: 2}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
+  - gridPos: {x: 5, y: 1}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
+  - gridPos: {x: 6, y: 0}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 3
   gates:
-  - gridPos: {x: 4, y: 3}
-    gateType: TempleDoor
-    isOpen: false
+  - gridPos: {x: 3, y: 3}
+    gateType: 6
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: 0
-  - gridPos: {x: 7, y: 1}
-    gateType: TempleDoor
-    isOpen: false
+  - gridPos: {x: 4, y: 2}
+    gateType: 7
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 1
+  - gridPos: {x: 7, y: 0}
+    gateType: 6
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: -1
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
+  - gridPos: {x: 6, y: 2}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 0}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters: []
+  oxygenLeaks: []
+  abyssalDarkness: 0
+  tremors: []
+  diversions: []
+  beacons: []
   ancientRunes:
-  - gridPos: {x: 4, y: 1}
+  - gridPos: {x: 0, y: 1}
+    runeName: Guardian Outer Rune
     runeId: 0
-    runeName: Guardian Rune
+  - gridPos: {x: 6, y: 4}
+    runeName: Sanctum Bridge Rune
+    runeId: 1
   energyRelics:
-  - gridPos: {x: 4, y: 0}
+  - gridPos: {x: 2, y: 1}
     relicName: Orb of Tides
     bonusMoves: 3
   ancientSeals:
-  - gridPos: {x: 5, y: 0}
-    linkedDoorPos: {x: 7, y: 1}
-    sealName: Sanctum Seal
-  requiresSonar: false
-  ambientPressure: 0
+  - gridPos: {x: 3, y: 0}
+    linkedDoorPos: {x: 7, y: 0}
+    sealName: Inner Sanctum Seal

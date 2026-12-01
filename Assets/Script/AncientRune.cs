@@ -229,7 +229,7 @@ public class AncientRune : MonoBehaviour
         AudioManager.Instance?.PlayButtonClick();
         if (!_isEnergized)
         {
-            SetEnergized(true);
+            ShowFeedback($"<color=#38BDF8>ᚱ {runeName.ToUpper()}</color>\n<size=75%>Route Water Here to Energize</size>");
         }
         else
         {

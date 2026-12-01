@@ -657,7 +657,29 @@ public class GameplayHUD : MonoBehaviour
     public void ShowFailPanel()
     {
         if (failPanel == null) return;
+        _isTransitioning = false;
         failPanel.SetActive(true);
+        failPanel.transform.SetAsLastSibling();
+
+        var cg = failPanel.GetComponent<CanvasGroup>();
+        if (cg != null)
+        {
+            cg.interactable = true;
+            cg.blocksRaycasts = true;
+        }
+
+        if (retryBtn != null)
+        {
+            retryBtn.interactable = true;
+            retryBtn.onClick.RemoveAllListeners();
+            retryBtn.onClick.AddListener(OnRestartClicked);
+        }
+        if (menuBtn != null)
+        {
+            menuBtn.interactable = true;
+            menuBtn.onClick.RemoveAllListeners();
+            menuBtn.onClick.AddListener(OnMenuClicked);
+        }
 
         AudioManager.Instance?.PlayFail();
 
@@ -867,7 +889,9 @@ public class GameplayHUD : MonoBehaviour
                 {
                     int cur = EnergyManager.Instance.CurrentEnergy;
                     string timer = EnergyManager.Instance.GetFormattedTimer();
-                    failReasonText.text = $"Need 5 Energy to retry!\nCurrent: {cur}/30 ({timer}).\nReturn to menu to refill in Shop!";
+                    failReasonText.gameObject.SetActive(true);
+                    failReasonText.color = new Color(1f, 0.92f, 0.25f, 1f);
+                    failReasonText.text = $"Need 5 Energy to retry!\nCurrent: {cur}/30 ({timer})";
                 }
                 return;
             }

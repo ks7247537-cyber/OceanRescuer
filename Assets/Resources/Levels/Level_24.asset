@@ -16,19 +16,17 @@ MonoBehaviour:
   levelName: The Abyssal Trench
   worldName: Deep Ocean
   difficulty: Very Hard
-  activeCreature: 0
-  abilityUses: 2
+  activeCreature: 3
+  abilityUses: 1
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 1}
-  maxMoves: 22
-  targetMovesFor3Stars: 20
+  maxMoves: 37
+  targetMovesFor3Stars: 35
   pipeTypes:
   - -1
-  - -1
   - 1
-  - 0
   - 0
   - 1
   - -1
@@ -36,91 +34,91 @@ MonoBehaviour:
   - -1
   - -1
   - -1
+  - -1
+  - 0
+  - -1
+  - 1
+  - 1
   - 1
   - 2
   - 0
-  - 2
-  - 2
   - 0
+  - -1
+  - 1
+  - 1
+  - -1
+  - 0
+  - 0
+  - 0
+  - -1
+  - -1
+  - 0
+  - 2
+  - 2
+  - 1
+  - 2
+  - 1
   - 0
   - -1
   - -1
   - -1
   - 1
   - 0
-  - 2
   - 1
-  - -1
-  - -1
-  - 0
-  - 2
-  - 2
-  - 0
-  - 2
   - 1
-  - -1
-  - -1
-  - -1
-  - -1
-  - 1
-  - 2
   - 0
   - 1
-  - -1
-  - -1
   - -1
   - -1
   initialRotations:
   - 0
+  - 3
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 1
   - 1
+  - 2
+  - 3
+  - 1
+  - 0
+  - 0
+  - 1
+  - 2
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
+  - 1
+  - 2
+  - 0
   - 2
   - 0
   - 0
   - 0
   - 0
   - 0
-  - 2
-  - 3
-  - 1
-  - 3
-  - 3
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 1
   - 2
-  - 3
-  - 0
-  - 0
-  - 0
-  - 3
-  - 1
+  - 2
   - 1
   - 3
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
-  - 1
-  - 1
-  - 0
-  - 0
   - 0
   - 0
   solutionRotations:
   - 0
-  - 0
   - 2
-  - 0
   - 0
   - 1
   - 0
@@ -128,66 +126,131 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 0
+  - 1
+  - 0
   - 3
-  - 0
-  - 0
+  - 1
   - 2
   - 0
   - 0
   - 0
   - 0
-  - 0
-  - 0
   - 3
+  - 1
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 1
+  - 1
+  - 1
   - 0
   - 0
   - 0
   - 3
+  - 1
+  - 1
+  - 1
   - 2
+  - 1
   - 0
   - 0
+  - 0
+  - 3
+  - 0
+  - 0
+  - 3
   - 0
   - 0
   - 0
   - 0
   valves:
-  []
+  - gridPos: {x: 2, y: 2}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 3
+  - gridPos: {x: 4, y: 1}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 2
+  - gridPos: {x: 2, y: 0}
+    valveType: 2
+    isInitiallyOpen: 0
+    allowedDirection: 1
+  - gridPos: {x: 6, y: 2}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
   gates:
-  - gridPos: {x: 6, y: 1}
-    gateType: PressureGate
-    isOpen: false
+  - gridPos: {x: 3, y: 0}
+    gateType: 5
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 9
+    isConcealed: 0
+    minPressure: 45.0
+    maxPressure: 76.0
     requiredRuneId: 0
-  obstacles: []
-  pressureLocks: []
+  - gridPos: {x: 6, y: 1}
+    gateType: 1
+    isInitiallyOpen: 0
+    requiredPressure: 22
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 3}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 1}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 6, y: 3}
+    gateType: 2
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters:
+  - gridPos: {x: 1, y: 2}
+    boostDirection: 2
+    pressureRelief: 15.0
+  - gridPos: {x: 3, y: 4}
+    boostDirection: 2
+    pressureRelief: 15.0
   oxygenLeaks:
-  - gridPos: {x: 4, y: 2}
+  - gridPos: {x: 1, y: 0}
     pressureLoss: 15.0
-    tapsToRepair: 1
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
-  ancientRunes:
-  []
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+    tapsToRepair: 3
+    isConcealed: 1
+  abyssalDarkness: 0.65
+  tremors:
+  - gridPos: {x: 4, y: 2}
+    cycleInterval: 10.0
+    warningDuration: 2.0
+    tremorDuration: 3.0
+    pressureSurge: 8.0
+  diversions:
+  - gridPos: {x: 5, y: 2}
+    restrictedDirection: 1
+    hazardName: Abyssal Trench Vent
+  beacons:
+  - gridPos: {x: 6, y: 4}
+    beaconName: Sanctuary Trench Beacon
+  ancientRunes: []
+  energyRelics: []
+  ancientSeals: []

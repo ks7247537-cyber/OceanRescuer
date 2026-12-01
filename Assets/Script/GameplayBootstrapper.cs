@@ -30,7 +30,7 @@ public class GameplayBootstrapper : MonoBehaviour
     // Per-type scale calibrated to tileSize=1.0 (Elbow calibrated to 0.85f so flanges meet seamlessly with zero gaps)
     private static readonly float[] PIPE_SCALE = { 1.0f, 0.85f, 0.97f, 1.0f };
 
-    private static readonly int[] DEFAULT_MAX_MOVES = { 15, 25, 15, 11, 10, 13, 12, 10, 20, 12, 21, 22 };
+    private static readonly int[] DEFAULT_MAX_MOVES = { 11, 14, 14, 16, 16, 19, 19, 26, 25, 25, 26, 31 };
 
     public static int GetDefaultMaxMoves(int levelIndex)
     {
@@ -598,6 +598,7 @@ public class GameplayBootstrapper : MonoBehaviour
             flow.sinkCell   = snk;
             flow.ClearValvesAndGates();
         }
+        AncientRune.ResetRuneStates();
 
         var mover = FindObjectOfType<CharacterMover>();
         if (mover != null)
@@ -688,8 +689,8 @@ public class GameplayBootstrapper : MonoBehaviour
         }
 
         // Spawn interactive Water Valves & Directional Valves (strictly isolated by level data and world)
-        List<ValveConfig> valveList = (levelData != null && levelData.valves != null && levelData.valves.Count > 0)
-            ? levelData.valves
+        List<ValveConfig> valveList = (levelData != null)
+            ? (levelData.valves ?? new List<ValveConfig>())
             : (worldIndex == 0 ? GetFallbackValves(levelIndex) : new List<ValveConfig>());
 
         foreach (var vc in valveList)
@@ -722,8 +723,8 @@ public class GameplayBootstrapper : MonoBehaviour
         }
 
         // Spawn Gates & Obstacles (strictly isolated by level data and world)
-        List<GateConfig> gateList = (levelData != null && levelData.gates != null && levelData.gates.Count > 0)
-            ? levelData.gates
+        List<GateConfig> gateList = (levelData != null)
+            ? (levelData.gates ?? new List<GateConfig>())
             : (worldIndex == 0 ? GetFallbackGates(levelIndex) : new List<GateConfig>());
 
         foreach (var gc in gateList)
@@ -867,8 +868,8 @@ public class GameplayBootstrapper : MonoBehaviour
                 boosterFolder = bf.transform;
             }
 
-            List<BoosterConfig> boosterList = (levelData != null && levelData.boosters != null && levelData.boosters.Count > 0)
-                ? levelData.boosters
+            List<BoosterConfig> boosterList = (levelData != null)
+                ? (levelData.boosters ?? new List<BoosterConfig>())
                 : GetFallbackBoosters(levelIndex);
 
             GameObject boosterPrefab = LoadPrefab("CurrentBooster");
@@ -907,8 +908,8 @@ public class GameplayBootstrapper : MonoBehaviour
                 leakFolder = lf.transform;
             }
 
-            List<LeakConfig> leakList = (levelData != null && levelData.oxygenLeaks != null && levelData.oxygenLeaks.Count > 0)
-                ? levelData.oxygenLeaks
+            List<LeakConfig> leakList = (levelData != null)
+                ? (levelData.oxygenLeaks ?? new List<LeakConfig>())
                 : GetFallbackLeaks(levelIndex);
 
             GameObject leakPrefab = LoadPrefab("OxygenLeak");
@@ -947,7 +948,7 @@ public class GameplayBootstrapper : MonoBehaviour
             }
 
             // Spawn Abyssal Darkness (strictly isolated to World 1 — Deep Ocean)
-            float darkness = (levelData != null && levelData.abyssalDarkness > 0f)
+            float darkness = (levelData != null)
                 ? levelData.abyssalDarkness
                 : GetFallbackDarkness(levelIndex);
 
@@ -979,8 +980,8 @@ public class GameplayBootstrapper : MonoBehaviour
                 tremorFolder = tf.transform;
             }
 
-            List<TremorConfig> tremorList = (levelData != null && levelData.tremors != null && levelData.tremors.Count > 0)
-                ? levelData.tremors
+            List<TremorConfig> tremorList = (levelData != null)
+                ? (levelData.tremors ?? new List<TremorConfig>())
                 : GetFallbackTremors(levelIndex);
 
             GameObject tremorPrefab = LoadPrefab("TremorZone");
@@ -1020,8 +1021,8 @@ public class GameplayBootstrapper : MonoBehaviour
                 diversionFolder = df.transform;
             }
 
-            List<DiversionConfig> diversionList = (levelData != null && levelData.diversions != null && levelData.diversions.Count > 0)
-                ? levelData.diversions
+            List<DiversionConfig> diversionList = (levelData != null)
+                ? (levelData.diversions ?? new List<DiversionConfig>())
                 : GetFallbackDiversions(levelIndex);
 
             GameObject diversionPrefab = LoadPrefab("RouteDiversion");
@@ -1060,8 +1061,8 @@ public class GameplayBootstrapper : MonoBehaviour
                 beaconFolder = bf.transform;
             }
 
-            List<BeaconConfig> beaconList = (levelData != null && levelData.beacons != null && levelData.beacons.Count > 0)
-                ? levelData.beacons
+            List<BeaconConfig> beaconList = (levelData != null)
+                ? (levelData.beacons ?? new List<BeaconConfig>())
                 : GetFallbackBeacons(levelIndex);
 
             GameObject beaconPrefab = LoadPrefab("AbyssalBeacon");

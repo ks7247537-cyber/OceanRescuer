@@ -15,96 +15,87 @@ MonoBehaviour:
   levelNumber: 6
   levelName: Obsidian Barrier
   worldName: Deep Ocean
-  difficulty: Moderate
+  difficulty: Hard
   activeCreature: 3
-  abilityUses: 2
+  abilityUses: 1
   cols: 9
   rows: 5
-  sourceCell: {x: 0, y: 1}
-  sinkCell: {x: 8, y: 3}
-  maxMoves: 17
-  targetMovesFor3Stars: 15
+  sourceCell: {x: 0, y: 0}
+  sinkCell: {x: 8, y: 4}
+  maxMoves: 24
+  targetMovesFor3Stars: 22
   pipeTypes:
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
   - 0
   - 0
   - 2
-  - 2
+  - 0
+  - 0
   - 0
   - 0
   - 1
   - -1
   - -1
   - -1
+  - 1
+  - 1
+  - -1
+  - -1
+  - -1
+  - 0
+  - -1
+  - -1
   - -1
   - 1
-  - 3
-  - 2
+  - 1
+  - 1
+  - 0
+  - 1
+  - 0
+  - -1
+  - -1
+  - -1
+  - 0
+  - -1
+  - 0
+  - -1
   - 0
   - 2
   - -1
   - -1
   - -1
-  - -1
-  - -1
-  - 2
   - 1
   - 0
   - 2
+  - 2
+  - 1
   - 0
   - 0
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
   initialRotations:
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 2
-  - 1
-  - 1
-  - 1
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 1
-  - 3
   - 1
   - 2
   - 0
   - 0
   - 0
   - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
   - 0
   - 3
   - 1
   - 1
-  - 3
+  - 1
   - 1
   - 0
   - 0
@@ -115,19 +106,20 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - 1
+  - 1
+  - 3
+  - 1
+  - 1
   - 0
   solutionRotations:
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 3
   - 0
   - 0
   - 0
@@ -136,60 +128,96 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
   - 3
-  - 0
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
+  - 1
   - 0
   - 0
   - 0
   - 1
-  - 3
+  - 0
+  - 0
   - 0
   - 2
   - 0
+  - 2
+  - 0
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 1
+  - 0
+  - 1
   - 0
   - 0
   - 0
   - 0
+  - 3
   - 0
-  - 0
-  - 0
-  - 0
+  - 2
+  - 3
+  - 3
   - 0
   - 0
   valves:
-  []
-  gates:
+  - gridPos: {x: 4, y: 3}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
   - gridPos: {x: 6, y: 2}
-    gateType: BreakableRock
-    isOpen: false
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 2
+  gates:
+  - gridPos: {x: 5, y: 0}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: 0
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
+  - gridPos: {x: 5, y: 4}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 2}
+    gateType: 2
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters:
+  - gridPos: {x: 3, y: 4}
+    boostDirection: 1
+    pressureRelief: 15.0
+  oxygenLeaks: []
+  abyssalDarkness: 0.4
+  tremors:
   - gridPos: {x: 4, y: 2}
     cycleInterval: 12.0
-    warningDuration: 2
-    tremorDuration: 3
-    pressureSurge: 8
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
-  ancientRunes:
-  []
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+    warningDuration: 2.5
+    tremorDuration: 3.0
+    pressureSurge: 8.0
+  diversions:
+  - gridPos: {x: 3, y: 2}
+    restrictedDirection: 1
+    hazardName: East Obsidian Vent
+  beacons:
+  - gridPos: {x: 2, y: 4}
+    beaconName: Obsidian Ridge Beacon
+  ancientRunes: []
+  energyRelics: []
+  ancientSeals: []

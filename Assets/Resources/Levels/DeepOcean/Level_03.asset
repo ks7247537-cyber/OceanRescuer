@@ -15,48 +15,20 @@ MonoBehaviour:
   levelNumber: 3
   levelName: Bioluminescent Flow
   worldName: Deep Ocean
-  difficulty: Easy
+  difficulty: Moderate
   activeCreature: 2
-  abilityUses: 2
+  abilityUses: 1
   cols: 9
   rows: 5
-  sourceCell: {x: 0, y: 3}
-  sinkCell: {x: 8, y: 1}
-  maxMoves: 17
-  targetMovesFor3Stars: 15
+  sourceCell: {x: 0, y: 2}
+  sinkCell: {x: 8, y: 2}
+  maxMoves: 20
+  targetMovesFor3Stars: 18
   pipeTypes:
   - -1
   - -1
   - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
   - 1
-  - 0
-  - 2
-  - 0
-  - 0
-  - -1
-  - 1
-  - 0
-  - 2
-  - 2
-  - 0
-  - 2
-  - -1
-  - -1
-  - 0
-  - 2
-  - 0
-  - 2
-  - 0
   - 0
   - 1
   - -1
@@ -65,124 +37,172 @@ MonoBehaviour:
   - -1
   - -1
   - -1
+  - 0
+  - -1
+  - 2
+  - 1
+  - -1
+  - -1
+  - 0
+  - 0
+  - 2
+  - 1
+  - 2
+  - 0
+  - 2
+  - 1
+  - 0
+  - -1
+  - -1
+  - 1
+  - 0
+  - 1
+  - 0
+  - -1
+  - 0
   - -1
   - -1
   - -1
   - -1
+  - -1
+  - -1
+  - 1
+  - 0
+  - 1
   - -1
   initialRotations:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 1
   - 1
-  - 2
-  - 1
-  - 0
-  - 0
-  - 1
-  - 1
-  - 2
-  - 1
-  - 1
-  - 2
   - 0
   - 0
   - 0
-  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 1
   - 3
+  - 2
+  - 0
+  - 0
   - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - 0
+  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2
   - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 2
   - 0
   solutionRotations:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 2
   - 0
+  - 1
   - 0
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
   - 2
+  - 0
   - 0
   - 0
   - 2
   - 0
   - 3
+  - 1
   - 0
-  - 0
-  - 0
-  - 2
-  - 0
-  - 2
-  - 0
+  - 1
   - 0
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 3
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  valves:
-  []
+  valves: []
   gates:
-  []
-  obstacles: []
-  pressureLocks: []
+  - gridPos: {x: 4, y: 3}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 6, y: 2}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters:
+  - gridPos: {x: 4, y: 0}
+    boostDirection: 1
+    pressureRelief: 15.0
   oxygenLeaks:
-  - gridPos: {x: 4, y: 2}
+  - gridPos: {x: 5, y: 3}
     pressureLoss: 15.0
     tapsToRepair: 1
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
-  ancientRunes:
-  []
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+    isConcealed: 0
+  abyssalDarkness: 0.25
+  tremors: []
+  diversions:
+  - gridPos: {x: 3, y: 2}
+    restrictedDirection: 0
+    hazardName: North Thermal Vent
+  - gridPos: {x: 5, y: 2}
+    restrictedDirection: 1
+    hazardName: East Thermal Fissure
+  beacons:
+  - gridPos: {x: 5, y: 4}
+    beaconName: Abyssal Sanctuary Beacon
+  ancientRunes: []
+  energyRelics: []
+  ancientSeals: []

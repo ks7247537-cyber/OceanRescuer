@@ -258,7 +258,7 @@ public class PressureLockGate : GateComponent
     {
         if (!isOpen)
         {
-            UnlockGate();
+            ShowFloatingFeedback($"<color=#FFD700>⚡ NEED {minActivationPressure:F0}-{maxActivationPressure:F0} PSI</color>");
         }
         else
         {

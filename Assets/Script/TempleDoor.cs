@@ -206,7 +206,7 @@ public class TempleDoor : GateComponent
         AudioManager.Instance?.PlayButtonClick();
         if (!isOpen)
         {
-            SetDoorOpen(true);
+            ShowFeedback($"<color=#FFD700>🔒 {doorTitle.ToUpper()} SEALED</color>\n<size=75%>Energize Linked Rune or Seal</size>");
         }
         else
         {

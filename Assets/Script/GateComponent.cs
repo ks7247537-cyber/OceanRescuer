@@ -174,28 +174,36 @@ public class GateComponent : MonoBehaviour
         OnGateTapped();
     }
 
+    private int _lastTapFrame = -1;
+
     public void OnGateTapped()
     {
+        if (Time.frameCount == _lastTapFrame) return;
+        _lastTapFrame = Time.frameCount;
+
         if (isOpen)
         {
             RotatePipeUnderneath();
             return;
         }
 
-        // 1. Try ability first if matching companion
-        bool abilityUsed = false;
-        if (CreatureAbilityController.Instance != null && CreatureAbilityController.Instance.CanUseAbility)
+        if (gateType == GateType.BreakableRock ||
+            gateType == GateType.InkedHazard ||
+            gateType == GateType.ElectricGate)
         {
-            abilityUsed = CreatureAbilityController.Instance.TryUseAbilityOnGate(this);
+            CreatureAbilityController.Instance?.TryUseAbilityOnGate(this);
+            return;
         }
 
-        // 2. If ability wasn't used or not matching companion, allow direct tap unlock/break so gameplay is never blocked!
-        if (!abilityUsed && !isOpen)
+        if (gateType == GateType.PressureGate)
         {
-            UnlockOrBreakDirectly();
+            ShowHint($"<color=#FFD700>🌊 NEED P:{requiredPressure}</color>");
+        }
+        else if (gateType == GateType.LockedGate)
+        {
+            ShowHint("<color=#FF6666>🔒 OPEN LINKED VALVE</color>");
         }
 
-        // Always rotate pipe tile on this grid position
         RotatePipeUnderneath();
     }
 

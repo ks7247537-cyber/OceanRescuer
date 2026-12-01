@@ -15,15 +15,15 @@ MonoBehaviour:
   levelNumber: 1
   levelName: Abyssal Conduit
   worldName: Deep Ocean
-  difficulty: Easy
+  difficulty: Moderate
   activeCreature: 0
-  abilityUses: 2
+  abilityUses: 0
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 1}
-  maxMoves: 15
-  targetMovesFor3Stars: 14
+  maxMoves: 14
+  targetMovesFor3Stars: 12
   pipeTypes:
   - -1
   - -1
@@ -37,38 +37,38 @@ MonoBehaviour:
   - -1
   - -1
   - -1
+  - -1
+  - -1
+  - -1
   - 1
   - 0
-  - 2
   - 0
-  - 0
-  - 0
+  - -1
   - -1
   - 1
-  - 2
-  - 2
-  - 0
-  - 2
-  - -1
-  - -1
-  - -1
-  - 0
-  - 2
   - 2
   - 0
   - 0
   - 1
   - -1
   - -1
+  - 0
+  - 2
+  - 1
+  - 1
+  - 1
   - -1
   - -1
+  - 2
   - -1
   - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
+  - 1
+  - 0
+  - 0
+  - 2
+  - 0
+  - 0
+  - 1
   - -1
   initialRotations:
   - 0
@@ -84,25 +84,23 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 1
-  - 2
+  - 0
+  - 0
   - 1
   - 1
   - 0
   - 0
-  - 1
+  - 0
   - 2
   - 3
   - 1
   - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
   - 3
-  - 1
-  - 1
+  - 0
+  - 0
+  - 0
+  - 3
+  - 0
   - 2
   - 0
   - 0
@@ -110,8 +108,10 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
   - 0
   - 0
@@ -129,6 +129,14 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 0
   - 2
   - 0
   - 0
@@ -136,54 +144,41 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 2
   - 0
-  - 2
+  - 3
+  - 0
+  - 3
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
   - 0
   - 3
   - 0
   - 0
-  - 0
-  - 0
-  - 2
   - 2
   - 0
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  valves:
-  - gridPos: {x: 4, y: 2}
-    valveType: OnOff
-    isInitiallyOpen: true
-    allowedDirection: 1
+  valves: []
   gates:
-  []
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
-  ancientRunes:
-  []
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+  - gridPos: {x: 5, y: 2}
+    gateType: 1
+    isInitiallyOpen: 0
+    requiredPressure: 10
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters: []
+  oxygenLeaks: []
+  abyssalDarkness: 0.15
+  tremors: []
+  diversions: []
+  beacons: []
+  ancientRunes: []
+  energyRelics: []
+  ancientSeals: []

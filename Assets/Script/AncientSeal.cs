@@ -203,7 +203,7 @@ public class AncientSeal : MonoBehaviour
         AudioManager.Instance?.PlayButtonClick();
         if (!_isUnlocked)
         {
-            UnlockSeal();
+            ShowFeedback($"<color=#38BDF8>🛡️ {sealName.ToUpper()}</color>\n<size=75%>Route Water Here to Unseal</size>");
         }
         else
         {

@@ -15,57 +15,57 @@ MonoBehaviour:
   levelNumber: 2
   levelName: Rune of the Tides
   worldName: Lost City
-  difficulty: Easy
+  difficulty: Moderate
   activeCreature: 1
-  abilityUses: 2
+  abilityUses: 1
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 1}
   sinkCell: {x: 8, y: 3}
-  maxMoves: 11
-  targetMovesFor3Stars: 10
+  maxMoves: 20
+  targetMovesFor3Stars: 18
   pipeTypes:
   - -1
   - -1
   - -1
   - -1
   - -1
+  - 2
   - -1
   - -1
   - -1
-  - -1
-  - 0
   - 0
   - 2
+  - 2
+  - 0
+  - 0
   - 2
   - 1
   - -1
   - -1
   - -1
-  - -1
-  - -1
-  - -1
-  - 1
-  - 3
-  - 3
   - 0
-  - 1
+  - 0
   - -1
   - -1
   - -1
-  - -1
-  - -1
-  - 1
   - 2
+  - -1
+  - -1
+  - -1
   - 0
+  - 0
+  - -1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - -1
   - 2
+  - 1
   - 0
-  - 0
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
+  - 1
   - -1
   - -1
   - -1
@@ -76,42 +76,42 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
+  - 3
+  - 1
+  - 1
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 1
   - 1
   - 3
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 2
-  - 2
-  - 1
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 0
-  - 1
-  - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
@@ -122,11 +122,22 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 3
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
   - 0
   - 0
   - 0
@@ -134,28 +145,17 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 0
+  - 1
   - 1
   - 0
+  - 2
+  - 0
+  - 0
   - 0
   - 0
   - 0
   - 0
   - 3
-  - 2
-  - 0
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
@@ -163,26 +163,47 @@ MonoBehaviour:
   - 0
   - 0
   valves:
-  []
+  - gridPos: {x: 2, y: 3}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 0
   gates:
-  []
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
+  - gridPos: {x: 4, y: 3}
+    gateType: 7
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 3, y: 4}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 6, y: 1}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters: []
+  oxygenLeaks: []
+  abyssalDarkness: 0
+  tremors: []
+  diversions: []
+  beacons: []
   ancientRunes:
-  - gridPos: {x: 4, y: 2}
+  - gridPos: {x: 6, y: 0}
+    runeName: Tidal Chasm Rune
     runeId: 0
-    runeName: Rune of the Tides
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+  energyRelics: []
+  ancientSeals: []

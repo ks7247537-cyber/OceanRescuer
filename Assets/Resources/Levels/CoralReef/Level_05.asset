@@ -17,13 +17,13 @@ MonoBehaviour:
   worldName: Coral Reef
   difficulty: Moderate
   activeCreature: 1
-  abilityUses: 2
+  abilityUses: 1
   cols: 9
   rows: 5
-  sourceCell: {x: 0, y: 2}
+  sourceCell: {x: 0, y: 1}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 10
-  targetMovesFor3Stars: 9
+  maxMoves: 16
+  targetMovesFor3Stars: 14
   pipeTypes:
   - -1
   - -1
@@ -34,39 +34,39 @@ MonoBehaviour:
   - -1
   - -1
   - -1
+  - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - -1
+  - -1
+  - 0
+  - -1
+  - 1
+  - 0
+  - 0
+  - 1
+  - 1
+  - 0
+  - -1
+  - 0
+  - -1
+  - 0
   - -1
   - -1
   - 1
-  - 2
-  - 0
-  - 2
   - 1
   - -1
   - -1
-  - 0
-  - 0
-  - 3
-  - 3
-  - 0
-  - 3
-  - 3
-  - 0
-  - 0
-  - -1
-  - -1
   - 1
+  - 0
   - 2
   - 0
   - 2
-  - 1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
   - -1
   - -1
   - -1
@@ -81,36 +81,36 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 1
   - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 1
   - 1
+  - 1
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 2
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 0
+  - 3
   - 0
   - 0
   - 2
   - 1
   - 1
-  - 0
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
@@ -127,68 +127,80 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  - 3
   - 0
-  - 2
+  - 0
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0
   - 1
   - 0
+  - 2
   - 0
   - 0
+  - 1
+  - 2
   - 0
   - 0
+  - 1
+  - 0
+  - 1
   - 0
   - 0
-  - 0
-  - 0
-  - 0
+  - 3
   - 0
   - 0
   - 0
   - 3
-  - 2
   - 0
   - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
   - 0
   - 0
   valves:
-  - gridPos: {x: 4, y: 3}
-    valveType: OnOff
-    isInitiallyOpen: true
-    allowedDirection: 1
+  - gridPos: {x: 3, y: 3}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
   gates:
-  - gridPos: {x: 4, y: 2}
-    gateType: BreakableRock
-    isOpen: false
+  - gridPos: {x: 4, y: 1}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: 0
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
-  ancientRunes:
-  []
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+  - gridPos: {x: 6, y: 1}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 2}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters: []
+  oxygenLeaks: []
+  abyssalDarkness: 0
+  tremors: []
+  diversions: []
+  beacons: []
+  ancientRunes: []
+  energyRelics: []
+  ancientSeals: []

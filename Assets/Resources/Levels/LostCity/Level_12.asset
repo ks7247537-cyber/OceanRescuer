@@ -16,68 +16,64 @@ MonoBehaviour:
   levelName: The Grand Sanctuary
   worldName: Lost City
   difficulty: Very Hard
-  activeCreature: 0
-  abilityUses: 2
+  activeCreature: 1
+  abilityUses: 1
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 4}
   sinkCell: {x: 8, y: 0}
-  maxMoves: 24
-  targetMovesFor3Stars: 22
+  maxMoves: 46
+  targetMovesFor3Stars: 44
   pipeTypes:
+  - 2
+  - -1
+  - -1
+  - 2
   - -1
   - -1
   - -1
   - 1
+  - 0
+  - 0
+  - -1
   - 2
   - 0
-  - 0
+  - -1
   - 2
-  - 0
-  - -1
-  - -1
   - -1
   - 0
-  - 0
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
   - -1
   - 1
   - 2
-  - 3
-  - 2
+  - 1
   - 0
-  - 2
   - -1
+  - 0
   - -1
   - 1
-  - 2
-  - -1
-  - 0
-  - 0
+  - 1
   - -1
   - 0
   - -1
   - 0
-  - 2
-  - 2
-  - 0
+  - -1
   - 2
   - 2
   - 0
   - 1
-  - -1
+  - 0
+  - 2
+  - 0
+  - 2
+  - 0
+  - 1
+  - 1
+  - 0
+  - 2
   initialRotations:
+  - 2
   - 0
   - 0
-  - 0
-  - 1
-  - 3
-  - 1
-  - 1
   - 2
   - 0
   - 0
@@ -86,127 +82,184 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 3
-  - 1
+  - 0
+  - 0
   - 2
-  - 3
-  - 1
   - 0
   - 0
   - 0
   - 0
   - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 3
-  - 3
-  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 3
   - 0
   - 1
   - 2
   - 0
+  - 0
+  - 1
+  - 3
+  - 0
+  - 2
+  - 1
+  - 0
+  - 3
   solutionRotations:
-  - 0
-  - 0
-  - 0
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 0
-  - 0
-  - 1
-  - 0
-  - 0
-  - 0
-  - 2
-  - 2
-  - 0
+  - 3
   - 0
   - 0
   - 3
   - 0
   - 0
+  - 0
   - 2
+  - 0
+  - 1
+  - 0
+  - 3
+  - 1
+  - 0
   - 3
   - 0
   - 1
+  - 0
+  - 3
+  - 3
+  - 3
+  - 1
+  - 0
+  - 1
+  - 0
+  - 3
+  - 1
+  - 0
+  - 1
+  - 0
   - 1
   - 0
   - 1
   - 0
   - 0
-  - 2
-  - 2
-  - 0
-  - 2
-  - 2
   - 0
   - 0
+  - 2
   - 0
+  - 2
+  - 0
+  - 0
+  - 1
+  - 0
+  - 3
   valves:
-  []
-  gates:
+  - gridPos: {x: 0, y: 1}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
+  - gridPos: {x: 2, y: 4}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 1
   - gridPos: {x: 4, y: 4}
-    gateType: StoneBridge
-    isOpen: false
-    linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
-    requiredRuneId: 0
-  - gridPos: {x: 4, y: 2}
-    gateType: TempleDoor
-    isOpen: false
-    linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
-    requiredRuneId: -1
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 3
+  - gridPos: {x: 5, y: 1}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
+  - gridPos: {x: 6, y: 3}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 3
   - gridPos: {x: 7, y: 2}
-    gateType: TempleDoor
-    isOpen: false
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 2
+  gates:
+  - gridPos: {x: 3, y: 4}
+    gateType: 7
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 4}
+    gateType: 6
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: 1
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
+  - gridPos: {x: 7, y: 3}
+    gateType: 6
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: -1
+  - gridPos: {x: 2, y: 1}
+    gateType: 2
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 6, y: 4}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 7, y: 1}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters: []
+  oxygenLeaks: []
+  abyssalDarkness: 0
+  tremors: []
+  diversions: []
+  beacons: []
   ancientRunes:
-  - gridPos: {x: 2, y: 2}
+  - gridPos: {x: 1, y: 0}
+    runeName: Aqueduct Origin Rune
     runeId: 0
-    runeName: Aqueduct Rune
-  - gridPos: {x: 5, y: 2}
-    runeId: 1
-    runeName: Apex Temple Rune
-  energyRelics:
   - gridPos: {x: 4, y: 0}
+    runeName: Apex Sanctuary Rune
+    runeId: 1
+  energyRelics:
+  - gridPos: {x: 5, y: 2}
     relicName: Crown of the Sunken Empire
     bonusMoves: 4
   ancientSeals:
-  - gridPos: {x: 3, y: 0}
-    linkedDoorPos: {x: 4, y: 2}
-    sealName: Citadel Seal
-  requiresSonar: false
-  ambientPressure: 0
+  - gridPos: {x: 5, y: 0}
+    linkedDoorPos: {x: 7, y: 3}
+    sealName: Grand Citadel Seal

@@ -17,90 +17,93 @@ MonoBehaviour:
   worldName: Lost City
   difficulty: Very Hard
   activeCreature: 3
-  abilityUses: 2
+  abilityUses: 1
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 0}
   sinkCell: {x: 8, y: 4}
-  maxMoves: 20
-  targetMovesFor3Stars: 18
+  maxMoves: 41
+  targetMovesFor3Stars: 39
   pipeTypes:
   - 0
   - 2
   - 0
-  - 2
-  - 0
-  - 0
-  - 0
   - 1
-  - -1
-  - -1
   - 1
-  - 0
-  - 2
-  - -1
-  - -1
-  - -1
-  - 0
-  - -1
-  - -1
-  - -1
+  - 1
+  - 1
+  - 1
   - -1
   - 1
   - 2
+  - -1
+  - 2
+  - 1
+  - 2
+  - 1
+  - 2
+  - 1
   - 2
   - 0
+  - -1
+  - 0
+  - -1
+  - 0
+  - -1
+  - 0
   - 2
   - -1
+  - 2
   - -1
+  - 2
   - -1
-  - -1
+  - 2
   - -1
   - 0
-  - 0
   - -1
-  - 0
+  - -1
+  - -1
   - -1
   - -1
   - -1
   - -1
   - -1
   - 1
-  - 2
-  - 0
-  - 2
   - 0
   initialRotations:
   - 0
-  - 1
-  - 1
   - 2
   - 1
+  - 2
+  - 3
+  - 2
+  - 3
+  - 3
+  - 0
+  - 0
+  - 1
+  - 0
+  - 2
+  - 0
+  - 3
   - 1
   - 1
   - 3
   - 0
   - 0
-  - 1
-  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 2
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
   - 2
+  - 0
   - 3
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   - 0
@@ -112,93 +115,129 @@ MonoBehaviour:
   - 0
   - 0
   - 1
-  - 0
-  - 1
-  - 0
   - 0
   solutionRotations:
   - 0
   - 0
   - 0
-  - 0
-  - 0
+  - 1
+  - 2
+  - 1
+  - 2
+  - 1
   - 0
   - 0
   - 1
   - 0
-  - 0
-  - 3
-  - 0
-  - 3
-  - 0
-  - 0
+  - 1
   - 0
   - 1
   - 0
-  - 0
-  - 0
-  - 0
+  - 1
   - 3
-  - 0
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 1
+  - 0
+  - 1
+  - 0
   - 1
   - 0
   - 1
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 3
   - 2
   - 0
   - 2
+  - 0
+  - 3
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
   - 0
   valves:
-  []
+  - gridPos: {x: 2, y: 0}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 1
+  - gridPos: {x: 4, y: 1}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 0
+  - gridPos: {x: 5, y: 2}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 0
+  - gridPos: {x: 7, y: 1}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 2
+  - gridPos: {x: 7, y: 3}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 0
   gates:
-  - gridPos: {x: 4, y: 0}
-    gateType: StoneBridge
-    isOpen: false
+  - gridPos: {x: 3, y: 0}
+    gateType: 7
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: 0
-  - gridPos: {x: 7, y: 2}
-    gateType: TempleDoor
-    isOpen: false
+  - gridPos: {x: 5, y: 0}
+    gateType: 6
+    isInitiallyOpen: 0
+    requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 0
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: 1
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
+  - gridPos: {x: 7, y: 2}
+    gateType: 6
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: -1
+  - gridPos: {x: 6, y: 0}
+    gateType: 2
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters: []
+  oxygenLeaks: []
+  abyssalDarkness: 0
+  tremors: []
+  diversions: []
+  beacons: []
   ancientRunes:
-  - gridPos: {x: 3, y: 2}
+  - gridPos: {x: 0, y: 3}
+    runeName: Starlight Bridge Rune
     runeId: 0
-    runeName: Abyss Bridge Rune
-  - gridPos: {x: 4, y: 4}
+  - gridPos: {x: 3, y: 4}
+    runeName: Aqueduct Gate Rune
     runeId: 1
-    runeName: Sanctuary Door Rune
   energyRelics:
   - gridPos: {x: 5, y: 2}
-    relicName: Upper Relic
+    relicName: Celestial Astrolabe
     bonusMoves: 3
   ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+  - gridPos: {x: 5, y: 4}
+    linkedDoorPos: {x: 7, y: 2}
+    sealName: Apex Celestial Seal

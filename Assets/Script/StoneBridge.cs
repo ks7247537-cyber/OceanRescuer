@@ -180,7 +180,7 @@ public class StoneBridge : GateComponent
         AudioManager.Instance?.PlayButtonClick();
         if (!isOpen)
         {
-            SetBridgeLowered(true, immediate: false);
+            ShowFeedback($"<color=#FFD700>🌉 {bridgeName.ToUpper()} RAISED</color>\n<size=75%>Energize Linked Rune to Lower</size>");
         }
         else
         {

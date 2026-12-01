@@ -44,8 +44,18 @@ public class LevelSelectionManager : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button worldSwitchBtn;
     [SerializeField] private TextMeshProUGUI worldSwitchBtnText;
 
+    [Header("Insufficient Energy Dialog UI (Editable)")]
+    [SerializeField] private GameObject energyDialogObject;
+    [SerializeField] private TextMeshProUGUI energyRequiredValueText;
+    [SerializeField] private TextMeshProUGUI energyCurrentValueText;
+    [SerializeField] private TextMeshProUGUI energyTimerCountdownText;
+    [SerializeField] private TextMeshProUGUI energyStatusNoticeText;
+    [SerializeField] private UnityEngine.UI.Button energyRefillButton;
+    [SerializeField] private UnityEngine.UI.Button energyCloseButton;
+    [SerializeField] private UnityEngine.UI.Button energyHeaderCloseButton;
+
     private static readonly string[] WORLD_NAMES = { "Coral Reef", "Deep Ocean", "Lost City" };
-    private GameObject _insufficientEnergyDialog;
+    private Coroutine _energyCountdownCoroutine;
 
     private void Start()
     {
@@ -240,6 +250,7 @@ public class LevelSelectionManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_energyCountdownCoroutine != null) StopCoroutine(_energyCountdownCoroutine);
         EnergyManager.OnEnergyChanged -= UpdateEnergyUI;
         if (_headerObj != null) Destroy(_headerObj);
         if (_switchBtnObj != null) Destroy(_switchBtnObj);
@@ -302,83 +313,219 @@ public class LevelSelectionManager : MonoBehaviour
         SceneLoader.LoadScene(SceneLoader.GAMEPLAY);
     }
 
+    private void EnsureEnergyDialogReferences()
+    {
+        if (energyDialogObject == null)
+        {
+            var canvas = GetLocalCanvas();
+            if (canvas != null)
+            {
+                var tr = canvas.transform.Find("InsufficientEnergyDialog");
+                if (tr != null) energyDialogObject = tr.gameObject;
+            }
+        }
+
+        if (energyDialogObject != null)
+        {
+            if (energyRequiredValueText == null)
+                energyRequiredValueText = energyDialogObject.transform.Find("DialogCard/InfoContainer/RequiredValue")?.GetComponent<TextMeshProUGUI>();
+            if (energyCurrentValueText == null)
+                energyCurrentValueText = energyDialogObject.transform.Find("DialogCard/InfoContainer/CurrentValue")?.GetComponent<TextMeshProUGUI>();
+            if (energyTimerCountdownText == null)
+                energyTimerCountdownText = energyDialogObject.transform.Find("DialogCard/InfoContainer/RechargeValue")?.GetComponent<TextMeshProUGUI>();
+            if (energyStatusNoticeText == null)
+                energyStatusNoticeText = energyDialogObject.transform.Find("DialogCard/StatusNoticeText")?.GetComponent<TextMeshProUGUI>();
+            if (energyRefillButton == null)
+                energyRefillButton = energyDialogObject.transform.Find("DialogCard/RefillButton")?.GetComponent<UnityEngine.UI.Button>();
+            if (energyCloseButton == null)
+                energyCloseButton = energyDialogObject.transform.Find("DialogCard/CloseButton")?.GetComponent<UnityEngine.UI.Button>();
+            if (energyHeaderCloseButton == null)
+                energyHeaderCloseButton = energyDialogObject.transform.Find("DialogCard/HeaderCloseBtn")?.GetComponent<UnityEngine.UI.Button>();
+        }
+    }
+
     private void ShowInsufficientEnergyPopup()
     {
-        if (_insufficientEnergyDialog != null)
+        EnsureEnergyDialogReferences();
+
+        if (energyDialogObject == null)
         {
-            _insufficientEnergyDialog.SetActive(true);
+            CreateFallbackEnergyDialog();
             return;
         }
 
-        var canvas = FindObjectOfType<Canvas>();
+        UpdateEnergyDialogValues();
+
+        if (energyRefillButton != null)
+        {
+            energyRefillButton.onClick.RemoveAllListeners();
+            energyRefillButton.onClick.AddListener(OnEnergyRefillClicked);
+        }
+
+        if (energyCloseButton != null)
+        {
+            energyCloseButton.onClick.RemoveAllListeners();
+            energyCloseButton.onClick.AddListener(OnEnergyDialogCloseClicked);
+        }
+
+        if (energyHeaderCloseButton != null)
+        {
+            energyHeaderCloseButton.onClick.RemoveAllListeners();
+            energyHeaderCloseButton.onClick.AddListener(OnEnergyDialogCloseClicked);
+        }
+
+        energyDialogObject.SetActive(true);
+        energyDialogObject.transform.SetAsLastSibling();
+
+        if (_energyCountdownCoroutine != null) StopCoroutine(_energyCountdownCoroutine);
+        _energyCountdownCoroutine = StartCoroutine(EnergyDialogCountdownRoutine());
+    }
+
+    private void UpdateEnergyDialogValues()
+    {
+        if (energyRequiredValueText != null)
+        {
+            energyRequiredValueText.text = $"{EnergyManager.ENERGY_COST_PER_LEVEL} Energy";
+        }
+
+        int cur = EnergyManager.Instance != null ? EnergyManager.Instance.CurrentEnergy : 0;
+        if (energyCurrentValueText != null)
+        {
+            energyCurrentValueText.text = $"{cur} / {EnergyManager.MAX_ENERGY}";
+            energyCurrentValueText.color = cur < EnergyManager.ENERGY_COST_PER_LEVEL 
+                ? new Color(1f, 0.45f, 0.45f) 
+                : new Color(0.45f, 1f, 0.55f);
+        }
+
+        if (energyTimerCountdownText != null && EnergyManager.Instance != null)
+        {
+            string timer = EnergyManager.Instance.GetFormattedTimer();
+            energyTimerCountdownText.text = string.IsNullOrEmpty(timer) ? "Full" : $"+1 in {timer}";
+        }
+
+        if (energyStatusNoticeText != null)
+        {
+            energyStatusNoticeText.text = "Refill with Coins or in Shop to keep playing!";
+            energyStatusNoticeText.color = new Color(0.82f, 0.91f, 1f);
+        }
+    }
+
+    private System.Collections.IEnumerator EnergyDialogCountdownRoutine()
+    {
+        while (energyDialogObject != null && energyDialogObject.activeSelf)
+        {
+            if (energyTimerCountdownText != null && EnergyManager.Instance != null)
+            {
+                string timer = EnergyManager.Instance.GetFormattedTimer();
+                energyTimerCountdownText.text = string.IsNullOrEmpty(timer) ? "Full" : $"+1 in {timer}";
+            }
+
+            if (energyCurrentValueText != null && EnergyManager.Instance != null)
+            {
+                int cur = EnergyManager.Instance.CurrentEnergy;
+                energyCurrentValueText.text = $"{cur} / {EnergyManager.MAX_ENERGY}";
+            }
+
+            yield return new WaitForSecondsRealtime(0.5f);
+        }
+    }
+
+    private void OnEnergyRefillClicked()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        if (SaveManager.SpendCoins(50))
+        {
+            EnergyManager.Instance?.AddEnergy(5);
+            if (_energyCountdownCoroutine != null) StopCoroutine(_energyCountdownCoroutine);
+            if (energyDialogObject != null) energyDialogObject.SetActive(false);
+            UpdateEnergyUI();
+        }
+        else
+        {
+            if (energyStatusNoticeText != null)
+            {
+                energyStatusNoticeText.text = "Not enough Coins! Need 50 Coins.\nEarn coins by solving puzzles!";
+                energyStatusNoticeText.color = new Color(1f, 0.4f, 0.4f);
+            }
+        }
+    }
+
+    private void OnEnergyDialogCloseClicked()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        if (_energyCountdownCoroutine != null) StopCoroutine(_energyCountdownCoroutine);
+        if (energyDialogObject != null)
+        {
+            energyDialogObject.SetActive(false);
+        }
+    }
+
+    private void CreateFallbackEnergyDialog()
+    {
+        var canvas = GetLocalCanvas();
         if (canvas == null) return;
 
-        // Create modal popup
-        _insufficientEnergyDialog = new GameObject("InsufficientEnergyDialog");
-        _insufficientEnergyDialog.transform.SetParent(canvas.transform, false);
-        var dialogRT = _insufficientEnergyDialog.AddComponent<RectTransform>();
+        energyDialogObject = new GameObject("InsufficientEnergyDialog");
+        energyDialogObject.transform.SetParent(canvas.transform, false);
+        var dialogRT = energyDialogObject.AddComponent<RectTransform>();
         dialogRT.anchorMin = Vector2.zero;
         dialogRT.anchorMax = Vector2.one;
         dialogRT.offsetMin = Vector2.zero;
         dialogRT.offsetMax = Vector2.zero;
 
-        // Dark blocker
-        var blockerImg = _insufficientEnergyDialog.AddComponent<Image>();
-        blockerImg.color = new Color(0f, 0f, 0f, 0.75f);
+        var blockerImg = energyDialogObject.AddComponent<Image>();
+        blockerImg.color = new Color(0.015f, 0.045f, 0.10f, 0.82f);
 
-        // Center card
-        var cardGO = new GameObject("Card");
-        cardGO.transform.SetParent(_insufficientEnergyDialog.transform, false);
+        var cardGO = new GameObject("DialogCard");
+        cardGO.transform.SetParent(energyDialogObject.transform, false);
         var cardRT = cardGO.AddComponent<RectTransform>();
-        cardRT.anchorMin = new Vector2(0.2f, 0.25f);
-        cardRT.anchorMax = new Vector2(0.8f, 0.75f);
-        cardRT.offsetMin = Vector2.zero;
-        cardRT.offsetMax = Vector2.zero;
+        cardRT.anchorMin = new Vector2(0.5f, 0.5f);
+        cardRT.anchorMax = new Vector2(0.5f, 0.5f);
+        cardRT.sizeDelta = new Vector2(860f, 580f);
+        cardRT.anchoredPosition = Vector2.zero;
         var cardImg = cardGO.AddComponent<Image>();
-        cardImg.color = new Color(0.08f, 0.22f, 0.38f, 0.98f);
+        cardImg.sprite = Resources.Load<Sprite>("UI/Panels/pop up panel");
+        if (cardImg.sprite == null)
+            cardImg.color = new Color(0.04f, 0.15f, 0.3f, 0.98f);
 
-        // Title
-        var titleGO = new GameObject("Title");
+        var titleGO = new GameObject("TitleText");
         titleGO.transform.SetParent(cardGO.transform, false);
         var titleRT = titleGO.AddComponent<RectTransform>();
-        titleRT.anchorMin = new Vector2(0.05f, 0.75f);
-        titleRT.anchorMax = new Vector2(0.95f, 0.95f);
-        titleRT.offsetMin = Vector2.zero;
-        titleRT.offsetMax = Vector2.zero;
+        titleRT.anchorMin = new Vector2(0.5f, 1f);
+        titleRT.anchorMax = new Vector2(0.5f, 1f);
+        titleRT.anchoredPosition = new Vector2(0f, -55f);
+        titleRT.sizeDelta = new Vector2(600f, 60f);
         var titleTxt = titleGO.AddComponent<TextMeshProUGUI>();
         titleTxt.text = "Out of Energy!";
         titleTxt.alignment = TextAlignmentOptions.Center;
-        titleTxt.fontSize = 36;
+        titleTxt.fontSize = 40;
         titleTxt.fontStyle = FontStyles.Bold;
-        titleTxt.color = new Color(1f, 0.85f, 0.2f);
+        titleTxt.color = new Color(1f, 0.84f, 0.23f);
 
-        // Message
-        var msgGO = new GameObject("Msg");
+        var msgGO = new GameObject("StatusNoticeText");
         msgGO.transform.SetParent(cardGO.transform, false);
         var msgRT = msgGO.AddComponent<RectTransform>();
-        msgRT.anchorMin = new Vector2(0.08f, 0.40f);
-        msgRT.anchorMax = new Vector2(0.92f, 0.72f);
-        msgRT.offsetMin = Vector2.zero;
-        msgRT.offsetMax = Vector2.zero;
-        var msgTxt = msgGO.AddComponent<TextMeshProUGUI>();
+        msgRT.anchorMin = new Vector2(0.5f, 0.5f);
+        msgRT.anchorMax = new Vector2(0.5f, 0.5f);
+        msgRT.anchoredPosition = new Vector2(0f, 10f);
+        msgRT.sizeDelta = new Vector2(650f, 150f);
+        energyStatusNoticeText = msgGO.AddComponent<TextMeshProUGUI>();
+        energyStatusNoticeText.alignment = TextAlignmentOptions.Center;
+        energyStatusNoticeText.fontSize = 22;
         int cur = EnergyManager.Instance != null ? EnergyManager.Instance.CurrentEnergy : 0;
         string timer = EnergyManager.Instance != null ? EnergyManager.Instance.GetFormattedTimer() : "";
-        msgTxt.text = $"Need {EnergyManager.ENERGY_COST_PER_LEVEL} Energy to enter this level.\nCurrent Energy: {cur}/{EnergyManager.MAX_ENERGY}\nNext energy in: {timer}\n\nRefill with Coins or in Shop!";
-        msgTxt.alignment = TextAlignmentOptions.Center;
-        msgTxt.fontSize = 22;
-        msgTxt.color = Color.white;
+        energyStatusNoticeText.text = $"Need {EnergyManager.ENERGY_COST_PER_LEVEL} Energy to enter this level.\nCurrent Energy: {cur}/{EnergyManager.MAX_ENERGY}\nNext energy in: {timer}\n\nRefill with Coins or in Shop!";
 
-        // Button: Refill for 50 Coins
-        var refillBtnGO = new GameObject("RefillBtn");
+        var refillBtnGO = new GameObject("RefillButton");
         refillBtnGO.transform.SetParent(cardGO.transform, false);
         var refillRT = refillBtnGO.AddComponent<RectTransform>();
-        refillRT.anchorMin = new Vector2(0.1f, 0.12f);
-        refillRT.anchorMax = new Vector2(0.48f, 0.32f);
-        refillRT.offsetMin = Vector2.zero;
-        refillRT.offsetMax = Vector2.zero;
+        refillRT.anchorMin = new Vector2(0.5f, 0f);
+        refillRT.anchorMax = new Vector2(0.5f, 0f);
+        refillRT.anchoredPosition = new Vector2(-125f, 75f);
+        refillRT.sizeDelta = new Vector2(340f, 80f);
         var refillImg = refillBtnGO.AddComponent<Image>();
         refillImg.color = new Color(0.15f, 0.65f, 0.3f);
-        var refillBtn = refillBtnGO.AddComponent<Button>();
+        energyRefillButton = refillBtnGO.AddComponent<Button>();
         var rTextGO = new GameObject("Text");
         rTextGO.transform.SetParent(refillBtnGO.transform, false);
         var rTextRT = rTextGO.AddComponent<RectTransform>();
@@ -390,32 +537,16 @@ public class LevelSelectionManager : MonoBehaviour
         rTxt.fontSize = 22;
         rTxt.fontStyle = FontStyles.Bold;
 
-        refillBtn.onClick.AddListener(() =>
-        {
-            if (SaveManager.SpendCoins(50))
-            {
-                EnergyManager.Instance.AddEnergy(5);
-                _insufficientEnergyDialog.SetActive(false);
-                UpdateEnergyUI();
-            }
-            else
-            {
-                msgTxt.text = "Not enough Coins! Need 50 Coins.\nEarn coins by solving puzzles!";
-                msgTxt.color = Color.red;
-            }
-        });
-
-        // Button: Close
-        var closeBtnGO = new GameObject("CloseBtn");
+        var closeBtnGO = new GameObject("CloseButton");
         closeBtnGO.transform.SetParent(cardGO.transform, false);
         var closeRT = closeBtnGO.AddComponent<RectTransform>();
-        closeRT.anchorMin = new Vector2(0.52f, 0.12f);
-        closeRT.anchorMax = new Vector2(0.9f, 0.32f);
-        closeRT.offsetMin = Vector2.zero;
-        closeRT.offsetMax = Vector2.zero;
+        closeRT.anchorMin = new Vector2(0.5f, 0f);
+        closeRT.anchorMax = new Vector2(0.5f, 0f);
+        closeRT.anchoredPosition = new Vector2(200f, 75f);
+        closeRT.sizeDelta = new Vector2(220f, 75f);
         var closeImg = closeBtnGO.AddComponent<Image>();
-        closeImg.color = new Color(0.65f, 0.2f, 0.2f);
-        var closeBtn = closeBtnGO.AddComponent<Button>();
+        closeImg.color = new Color(0.2f, 0.45f, 0.75f);
+        energyCloseButton = closeBtnGO.AddComponent<Button>();
         var cTextGO = new GameObject("Text");
         cTextGO.transform.SetParent(closeBtnGO.transform, false);
         var cTextRT = cTextGO.AddComponent<RectTransform>();
@@ -427,10 +558,8 @@ public class LevelSelectionManager : MonoBehaviour
         cTxt.fontSize = 22;
         cTxt.fontStyle = FontStyles.Bold;
 
-        closeBtn.onClick.AddListener(() =>
-        {
-            _insufficientEnergyDialog.SetActive(false);
-        });
+        energyRefillButton.onClick.AddListener(OnEnergyRefillClicked);
+        energyCloseButton.onClick.AddListener(OnEnergyDialogCloseClicked);
     }
 
     public void OnBackClicked()

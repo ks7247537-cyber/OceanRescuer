@@ -17,13 +17,13 @@ MonoBehaviour:
   worldName: Coral Reef
   difficulty: Easy
   activeCreature: 0
-  abilityUses: 2
+  abilityUses: 0
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 1}
-  sinkCell: {x: 8, y: 1}
-  maxMoves: 25
-  targetMovesFor3Stars: 23
+  sinkCell: {x: 8, y: 3}
+  maxMoves: 14
+  targetMovesFor3Stars: 12
   pipeTypes:
   - -1
   - -1
@@ -35,40 +35,40 @@ MonoBehaviour:
   - -1
   - -1
   - 0
+  - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 1
+  - -1
+  - -1
+  - -1
+  - -1
+  - 0
+  - -1
   - 1
   - 1
   - 2
-  - 0
-  - 1
   - -1
-  - 1
-  - 0
+  - -1
   - -1
   - 2
+  - 1
+  - 0
+  - 1
+  - 0
+  - -1
+  - 1
+  - 0
+  - -1
+  - 1
   - 2
-  - 2
-  - 0
-  - 3
-  - 0
-  - 1
   - -1
   - -1
   - 1
   - 0
-  - 0
-  - 0
   - 1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
   - -1
   initialRotations:
   - 0
@@ -81,40 +81,40 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 2
-  - 3
-  - 3
-  - 1
-  - 2
-  - 0
-  - 3
-  - 0
-  - 0
-  - 2
-  - 3
-  - 3
-  - 1
-  - 3
   - 1
   - 2
   - 0
   - 0
   - 0
-  - 1
-  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 1
   - 3
   - 0
   - 0
   - 0
   - 0
+  - 3
+  - 2
+  - 1
+  - 2
   - 0
   - 0
+  - 1
   - 0
   - 0
+  - 3
+  - 3
   - 0
   - 0
-  - 0
+  - 2
+  - 1
+  - 3
   - 0
   solutionRotations:
   - 0
@@ -127,60 +127,49 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 1
-  - 2
-  - 0
-  - 0
-  - 1
   - 0
   - 2
+  - 0
   - 0
   - 0
   - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   - 2
   - 2
   - 0
   - 0
   - 0
+  - 3
+  - 2
+  - 1
+  - 2
+  - 1
   - 0
+  - 2
+  - 0
+  - 0
+  - 3
+  - 3
   - 0
   - 0
   - 3
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  valves:
-  []
-  gates:
-  []
-  obstacles: []
-  pressureLocks: []
-  oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
-  []
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  []
-  ancientRunes:
-  []
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+  valves: []
+  gates: []
+  boosters: []
+  oxygenLeaks: []
+  abyssalDarkness: 0
+  tremors: []
+  diversions: []
+  beacons: []
+  ancientRunes: []
+  energyRelics: []
+  ancientSeals: []

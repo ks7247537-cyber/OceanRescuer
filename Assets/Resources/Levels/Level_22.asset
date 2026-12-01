@@ -17,16 +17,26 @@ MonoBehaviour:
   worldName: Deep Ocean
   difficulty: Very Hard
   activeCreature: 3
-  abilityUses: 2
+  abilityUses: 1
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 17
-  targetMovesFor3Stars: 15
+  maxMoves: 28
+  targetMovesFor3Stars: 26
   pipeTypes:
   - -1
   - -1
+  - 1
+  - 0
+  - 1
+  - -1
+  - -1
+  - -1
+  - -1
+  - -1
+  - -1
+  - 0
   - -1
   - 1
   - 1
@@ -35,92 +45,82 @@ MonoBehaviour:
   - -1
   - -1
   - -1
+  - 0
+  - -1
   - -1
   - 1
-  - 2
-  - 3
-  - 2
-  - 1
-  - -1
-  - -1
-  - -1
-  - -1
-  - 2
-  - 0
-  - 2
-  - 3
-  - 3
-  - 0
-  - 0
-  - 0
   - 0
   - 2
   - 0
   - 0
   - 2
+  - 2
+  - 0
   - 1
   - -1
   - -1
+  - 0
   - -1
   - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
-  - -1
+  - 1
+  - 0
+  - 0
+  - 2
+  - 0
+  - 0
+  - 1
   - -1
   initialRotations:
   - 0
   - 0
   - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 3
   - 1
   - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   - 3
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 3
-  - 2
-  - 1
-  - 0
-  - 0
-  - 1
-  - 0
-  - 1
-  - 1
   - 0
   - 2
   - 0
   - 0
+  - 3
   - 0
   - 0
+  - 1
   - 0
   - 0
+  - 2
+  - 1
+  - 1
+  - 3
   - 0
   - 0
-  - 0
-  - 0
+  - 2
   - 0
   solutionRotations:
   - 0
   - 0
-  - 0
   - 2
+  - 0
   - 1
   - 0
   - 0
@@ -128,69 +128,100 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 2
-  - 2
+  - 1
   - 0
-  - 0
+  - 3
   - 1
   - 0
   - 0
   - 0
   - 0
+  - 0
   - 1
   - 0
+  - 0
+  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
+  - 1
+  - 0
+  - 1
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 3
+  - 0
+  - 0
+  - 3
+  - 0
+  - 0
   - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 0
-  - 0
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   valves:
-  []
+  - gridPos: {x: 3, y: 3}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 1
+  - gridPos: {x: 4, y: 0}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 0
   gates:
-  - gridPos: {x: 4, y: 2}
-    gateType: PressureGate
-    isOpen: false
+  - gridPos: {x: 6, y: 2}
+    gateType: 1
+    isInitiallyOpen: 0
+    requiredPressure: 17
     linkedValvePos: {x: -1, y: -1}
-    requiredPressure: 8
+    isConcealed: 0
+    minPressure: 40
+    maxPressure: 78
     requiredRuneId: 0
-  obstacles: []
-  pressureLocks: []
+  - gridPos: {x: 6, y: 4}
+    gateType: 3
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 2}
+    gateType: 2
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  boosters:
+  - gridPos: {x: 2, y: 1}
+    boostDirection: 2
+    pressureRelief: 15.0
   oxygenLeaks:
-  []
-  routeDiversions: []
-  abyssalTremors:
+  - gridPos: {x: 4, y: 1}
+    pressureLoss: 15.0
+    tapsToRepair: 2
+    isConcealed: 1
+  abyssalDarkness: 0.6
+  tremors:
   - gridPos: {x: 5, y: 2}
     cycleInterval: 10.0
-    warningDuration: 2
-    tremorDuration: 3
-    pressureSurge: 8
-  abyssalDarknessZones: []
-  abyssalBeacons:
-  - gridPos: {x: 3, y: 3}
-    lightRadius: 3.0
-  ancientRunes:
-  []
-  energyRelics:
-  []
-  ancientSeals:
-  []
-  requiresSonar: false
-  ambientPressure: 0
+    warningDuration: 2.0
+    tremorDuration: 3.0
+    pressureSurge: 8.0
+  diversions:
+  - gridPos: {x: 7, y: 3}
+    restrictedDirection: 2
+    hazardName: Abyssal Thermal Plume
+  beacons:
+  - gridPos: {x: 3, y: 0}
+    beaconName: Abyss Floor Beacon
+  ancientRunes: []
+  energyRelics: []
+  ancientSeals: []
