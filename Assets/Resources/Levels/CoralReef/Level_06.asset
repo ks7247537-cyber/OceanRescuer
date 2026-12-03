@@ -17,7 +17,7 @@ MonoBehaviour:
   worldName: Coral Reef
   difficulty: Moderate
   activeCreature: 1
-  abilityUses: 1
+  abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
@@ -174,15 +174,6 @@ MonoBehaviour:
   gates:
   - gridPos: {x: 3, y: 2}
     gateType: 3
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 0
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
-  - gridPos: {x: 5, y: 2}
-    gateType: 2
     isInitiallyOpen: 0
     requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}

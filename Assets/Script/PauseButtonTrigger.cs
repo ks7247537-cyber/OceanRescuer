@@ -11,6 +11,14 @@ public class PauseButtonTrigger : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (eventData != null && eventData.button != PointerEventData.InputButton.Left) return;
+
+        var btn = GetComponent<UnityEngine.UI.Button>();
+        if (btn != null && !btn.interactable) return;
+
+        // Avoid double/triple firing when Button.onClick already handles the click
+        if (btn != null && btn.onClick.GetPersistentEventCount() > 0) return;
+
         TriggerPause();
     }
 

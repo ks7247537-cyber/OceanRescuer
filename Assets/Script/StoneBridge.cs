@@ -65,7 +65,7 @@ public class StoneBridge : GateComponent
             var box = gameObject.AddComponent<BoxCollider2D>();
             box.size = new Vector2(0.9f, 0.9f);
         }
-        transform.localScale = new Vector3(0.44f, 0.44f, 1f);
+        transform.localScale = new Vector3(0.24f, 0.24f, 1f);
 
         // 1. BridgeSpan (Stone Aqueduct Arch)
         if (bridgeSpan == null)
@@ -141,6 +141,8 @@ public class StoneBridge : GateComponent
 
     private void HandleInput()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);

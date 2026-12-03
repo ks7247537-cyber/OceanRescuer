@@ -27,7 +27,7 @@ public class SonarTarget : MonoBehaviour
 
     [Header("Visual Colors (Inspector Editable)")]
     public Color pingGlowColor   = new Color(0.0f, 1.0f, 1.0f, 0.95f); // High-intensity cyan
-    public Color concealedColor  = new Color(0.15f, 0.25f, 0.35f, 0.40f); // Murky deep-sea shadow
+    public Color concealedColor  = new Color(0.85f, 0.95f, 1.0f, 1.0f); // Keep obstacles/locks crisp and visible (no alpha blur)
     public Color normalColor     = Color.white;
 
     private SpriteRenderer _sr;
@@ -35,6 +35,8 @@ public class SonarTarget : MonoBehaviour
     private TextMeshPro _pingText;
     private Coroutine _pingCoroutine;
     private bool _isRevealed = false;
+    private readonly System.Collections.Generic.Dictionary<SpriteRenderer, Color> _savedColors
+        = new System.Collections.Generic.Dictionary<SpriteRenderer, Color>();
 
     public bool IsConcealed => isConcealed && !_isRevealed;
 
@@ -56,10 +58,8 @@ public class SonarTarget : MonoBehaviour
             return;
         }
 
-        if (isConcealed)
-        {
-            ApplyConcealedVisuals(true);
-        }
+        // Preserve full clarity on obstacles, locks, and leaks instead of dimming them into blurry silhouettes
+        isConcealed = false;
     }
 
     public void CreateReticleAndText()
@@ -100,30 +100,61 @@ public class SonarTarget : MonoBehaviour
             textObj.transform.localPosition = new Vector3(0f, 0.85f, -0.25f);
 
             _pingText = textObj.AddComponent<TextMeshPro>();
-            _pingText.fontSize = 2.4f;
+            float invScale = transform.localScale.x > 0.01f ? (1f / transform.localScale.x) : 1f;
+            textObj.transform.localScale = Vector3.one * invScale;
+            textObj.transform.localPosition = new Vector3(0f, 0.65f * invScale, -0.35f);
+            _pingText.fontSize = 2.8f;
             _pingText.fontStyle = FontStyles.Bold;
             _pingText.alignment = TextAlignmentOptions.Center;
-            _pingText.sortingOrder = 28; // Clearly above obstacles and grid
-            _pingText.outlineWidth = 0.25f;
-            _pingText.outlineColor = new Color32(0, 15, 35, 230);
+            _pingText.enableWordWrapping = false;
+            _pingText.overflowMode = TextOverflowModes.Overflow;
+            _pingText.sortingOrder = 32; // Clearly above obstacles and grid
+            _pingText.outlineWidth = 0.26f;
+            _pingText.outlineColor = new Color32(4, 16, 40, 245);
             textObj.SetActive(false);
         }
     }
 
     public void ApplyConcealedVisuals(bool concealed)
     {
-        if (_sr != null)
+        var gate = GetComponent<GateComponent>();
+        if (gate != null)
         {
-            _sr.color = concealed ? concealedColor : normalColor;
+            gate.UpdateVisuals(immediate: true);
+            return;
         }
 
-        // Also dim any child renderers (e.g. badge)
+        var leak = GetComponent<OxygenLeak>();
+        if (leak != null)
+        {
+            leak.UpdateVisuals(immediate: true);
+            return;
+        }
+
+        if (!concealed)
+        {
+            foreach (var kv in _savedColors)
+            {
+                if (kv.Key != null) kv.Key.color = kv.Value;
+            }
+            return;
+        }
+
+        // Never drop opacity below 1.0f on obstacles so nothing appears blurry or ghostly
+        Color safeTint = new Color(concealedColor.r, concealedColor.g, concealedColor.b, 1f);
+        if (_sr != null)
+        {
+            if (!_savedColors.ContainsKey(_sr)) _savedColors[_sr] = _sr.color;
+            _sr.color = safeTint;
+        }
+
         var childSrs = GetComponentsInChildren<SpriteRenderer>(true);
         foreach (var cs in childSrs)
         {
             if (cs.gameObject != _pingReticle && cs.gameObject != gameObject)
             {
-                cs.color = concealed ? concealedColor : normalColor;
+                if (!_savedColors.ContainsKey(cs)) _savedColors[cs] = cs.color;
+                cs.color = safeTint;
             }
         }
     }
@@ -150,14 +181,17 @@ public class SonarTarget : MonoBehaviour
         if (_pingReticle != null) _pingReticle.SetActive(true);
         if (_pingText != null)
         {
-            _pingText.text = $"<color=#00FFFF>📡 {targetLabel.ToUpper()}</color>";
+            _pingText.text = string.IsNullOrEmpty(tacticalInfo)
+                ? $"<color=#5CE1E6>{targetLabel.ToUpper()}</color>"
+                : $"<color=#5CE1E6>{targetLabel.ToUpper()}</color>\n<size=70%><color=#FFE66D>{tacticalInfo}</color></size>";
             _pingText.gameObject.SetActive(true);
         }
 
         float elapsed = 0f;
         Vector3 baseScale = Vector3.one * 1.35f;
-        Vector3 textStartPos = new Vector3(0f, 0.85f, -0.25f);
-        Vector3 textEndPos   = new Vector3(0f, 1.15f, -0.25f);
+        float invScale = transform.localScale.x > 0.01f ? (1f / transform.localScale.x) : 1f;
+        Vector3 textStartPos = new Vector3(0f, 0.65f * invScale, -0.35f);
+        Vector3 textEndPos   = new Vector3(0f, 0.95f * invScale, -0.35f);
 
         while (elapsed < duration)
         {

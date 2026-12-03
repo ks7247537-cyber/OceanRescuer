@@ -23,9 +23,9 @@ public class WaterValve : MonoBehaviour
     public int allowedDirection = 1;
 
     [Header("Visual Colors")]
-    public Color closedColor     = new Color(1f, 0.35f, 0.35f, 1f); // Vibrant red
-    public Color openColor       = new Color(0.25f, 1f, 0.55f, 1f); // Emerald green
-    public Color activeFlowColor = new Color(0.1f, 1f, 1f, 1f);     // Electric cyan
+    public Color closedColor     = new Color(1f, 0.32f, 0.32f, 1f); // Vibrant coral-red
+    public Color openColor       = new Color(0.22f, 0.95f, 0.55f, 1f); // Clean emerald green
+    public Color activeFlowColor = new Color(0.15f, 0.95f, 1f, 1f);    // Electric cyan
 
     private SpriteRenderer _wheelSr;
     private SpriteRenderer _badgeSr;
@@ -45,7 +45,7 @@ public class WaterValve : MonoBehaviour
         Vector3.up, Vector3.right, Vector3.down, Vector3.left
     };
 
-    private static readonly string[] DIR_NAMES = { "UP ⬆", "RIGHT ➡", "DOWN ⬇", "LEFT ⬅" };
+    private static readonly string[] DIR_NAMES = { "UP", "RIGHT", "DOWN", "LEFT" };
 
     private void Awake()
     {
@@ -59,8 +59,8 @@ public class WaterValve : MonoBehaviour
 
     private void SetupComponents()
     {
-        // Compact scale: ~38% of tile so the underlying pipe is completely visible
-        transform.localScale = new Vector3(0.38f, 0.38f, 1f);
+        // Compact scale: ~28% of tile so the underlying pipe is completely visible
+        transform.localScale = new Vector3(0.28f, 0.28f, 1f);
 
         _spriteLocked   = Resources.Load<Sprite>("Sprites/icon_locked");
         _spriteUnlocked = Resources.Load<Sprite>("Sprites/icon_unlocked");
@@ -113,25 +113,30 @@ public class WaterValve : MonoBehaviour
             _arrowSr = arrowObj.GetComponent<SpriteRenderer>();
         }
 
-        // 4. World Status Label (OPEN / CLOSED badge under the valve)
+        // 4. World Status Label (OPEN / CLOSED badge under the valve, no rectangle box)
         var labelObj = transform.Find("StatusLabel");
         if (labelObj == null)
         {
             var go = new GameObject("StatusLabel");
             go.transform.SetParent(transform, false);
-            go.transform.localPosition = new Vector3(0f, -1.05f, -0.1f);
-            // Counteract local scale so text remains crisp and readable
-            go.transform.localScale = new Vector3(1f / 0.38f, 1f / 0.38f, 1f);
-
             _statusText = go.AddComponent<TextMeshPro>();
-            _statusText.fontSize = 2.0f;
-            _statusText.fontStyle = FontStyles.Bold;
-            _statusText.alignment = TextAlignmentOptions.Center;
-            _statusText.sortingOrder = 15;
         }
         else
         {
             _statusText = labelObj.GetComponent<TextMeshPro>();
+        }
+        if (_statusText != null)
+        {
+            _statusText.transform.localScale = new Vector3(1f / 0.28f, 1f / 0.28f, 1f);
+            _statusText.transform.position = transform.position + new Vector3(0f, -0.34f, -0.1f);
+            _statusText.fontSize = 1.65f;
+            _statusText.fontStyle = FontStyles.Bold;
+            _statusText.alignment = TextAlignmentOptions.Center;
+            _statusText.enableWordWrapping = false;
+            _statusText.overflowMode = TextOverflowModes.Overflow;
+            _statusText.outlineWidth = 0.28f;
+            _statusText.outlineColor = new Color32(4, 16, 40, 245);
+            _statusText.sortingOrder = 15;
         }
     }
 
@@ -140,6 +145,8 @@ public class WaterValve : MonoBehaviour
         // Android primary touch input safety
         if (Input.touchCount > 0)
         {
+            if (UIInputGuard.IsWorldInputBlocked()) return;
+
             Touch touch = Input.GetTouch(0);
             if (touch.phase == TouchPhase.Began)
             {
@@ -165,10 +172,11 @@ public class WaterValve : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Guarantee text badges never rotate with the wheel
+        // Keep status label upright and anchored cleanly below the valve regardless of wheel rotation
         if (_statusText != null)
         {
             _statusText.transform.rotation = Quaternion.identity;
+            _statusText.transform.position = transform.position + new Vector3(0f, -0.34f, -0.1f);
         }
         if (_floatingHintText != null && _floatingHintText.gameObject.activeSelf)
         {
@@ -178,8 +186,7 @@ public class WaterValve : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (Time.timeScale == 0f) return;
-        if (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return;
+        if (UIInputGuard.IsWorldInputBlocked()) return;
 
         if (valveType == ValveType.OnOff && isOpen)
         {
@@ -236,7 +243,7 @@ public class WaterValve : MonoBehaviour
         else if (valveType == ValveType.Directional)
         {
             allowedDirection = (allowedDirection + 1) % 4;
-            ShowFloatingHint($"➜ FLOW: {DIR_NAMES[allowedDirection]}", Color.cyan);
+            ShowFloatingHint($"FLOW: {DIR_NAMES[allowedDirection]}", Color.cyan);
         }
 
         UpdateVisuals(immediate: false);
@@ -266,12 +273,16 @@ public class WaterValve : MonoBehaviour
         {
             var go = new GameObject("FloatingHint");
             go.transform.SetParent(transform, false);
-            go.transform.localScale = new Vector3(1f / 0.38f, 1f / 0.38f, 1f);
+            go.transform.localScale = new Vector3(1f / 0.28f, 1f / 0.28f, 1f);
             _floatingHintText = go.AddComponent<TextMeshPro>();
             _floatingHintText.fontSize = 2.4f;
             _floatingHintText.fontStyle = FontStyles.Bold;
             _floatingHintText.alignment = TextAlignmentOptions.Center;
-            _floatingHintText.sortingOrder = 25;
+            _floatingHintText.enableWordWrapping = false;
+            _floatingHintText.overflowMode = TextOverflowModes.Overflow;
+            _floatingHintText.sortingOrder = 32;
+            _floatingHintText.outlineWidth = 0.28f;
+            _floatingHintText.outlineColor = new Color32(4, 16, 40, 245);
         }
 
         _floatingHintText.text = message;
@@ -356,11 +367,13 @@ public class WaterValve : MonoBehaviour
 
     public void RotatePipeUnderneath()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         var grid = GridManager.Instance != null ? GridManager.Instance : FindObjectOfType<GridManager>();
         if (grid != null)
         {
             var pipe = grid.GetTileAt(gridPos.x, gridPos.y);
-            if (pipe != null)
+            if (pipe != null && !pipe.isLocked && !pipe.HasActiveUnrepairedLeak())
             {
                 pipe.Rotate();
             }
@@ -394,7 +407,7 @@ public class WaterValve : MonoBehaviour
             {
                 _statusText.text = isOpen 
                     ? "" 
-                    : "<color=#FF4444>CLOSED</color>";
+                    : "<color=#FF6B6B>CLOSED</color>";
             }
         }
         else // Directional
@@ -402,7 +415,7 @@ public class WaterValve : MonoBehaviour
             float targetZ = -90f * allowedDirection;
             _targetRotation = Quaternion.Euler(0f, 0f, targetZ);
 
-            if (_wheelSr != null) _wheelSr.color = openColor;
+            if (_wheelSr != null) _wheelSr.color = new Color(0.20f, 0.90f, 1.0f, 1f);
 
             if (_arrowSr != null)
             {
@@ -412,7 +425,7 @@ public class WaterValve : MonoBehaviour
 
             if (_statusText != null)
             {
-                _statusText.text = $"<color=#00FFFF>{DIR_NAMES[allowedDirection]}</color>";
+                _statusText.text = $"<color=#7CFFFF>{DIR_NAMES[allowedDirection]}</color>";
             }
         }
 

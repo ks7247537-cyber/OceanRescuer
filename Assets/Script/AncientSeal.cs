@@ -54,7 +54,7 @@ public class AncientSeal : MonoBehaviour
             box.size = new Vector2(0.9f, 0.9f);
             box.isTrigger = true;
         }
-        transform.localScale = new Vector3(0.40f, 0.40f, 1f);
+        transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
         // 1. PedestalBase
         if (pedestalBase == null)
@@ -164,6 +164,8 @@ public class AncientSeal : MonoBehaviour
 
     private void HandleInput()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);

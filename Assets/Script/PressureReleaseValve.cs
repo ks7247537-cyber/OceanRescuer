@@ -190,6 +190,8 @@ public class PressureReleaseValve : MonoBehaviour
         // Android primary touch input safety
         if (Input.touchCount > 0)
         {
+            if (UIInputGuard.IsWorldInputBlocked()) return;
+
             Touch touch = Input.GetTouch(0);
             if (touch.phase == TouchPhase.Began)
             {
@@ -208,8 +210,7 @@ public class PressureReleaseValve : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (Time.timeScale == 0f) return;
-        if (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return;
+        if (UIInputGuard.IsWorldInputBlocked()) return;
         Interact();
     }
 
@@ -231,20 +232,22 @@ public class PressureReleaseValve : MonoBehaviour
             {
                 DeepOceanPressureManager.Instance.VentPressure(reliefAmount);
             }
+            DeepOceanPressureHUD.Instance?.TriggerPulseFeedback();
 
             AudioManager.Instance?.PlayWaterFlow();
-            ShowFloatingHint($"<color=#00FFFF>💨 VENTED! -{Mathf.RoundToInt(reliefAmount)} PSI</color>", Color.cyan);
+            ShowFloatingHint($"<color=#00FFFF>VENTED! -{Mathf.RoundToInt(reliefAmount)} PSI</color>", Color.cyan);
         }
         else
         {
-            // Re-seal valve
+            // Re-seal valve (only remove this valve's relief)
             if (DeepOceanPressureManager.Instance != null)
             {
-                DeepOceanPressureManager.Instance.ResetVentedPressure();
+                DeepOceanPressureManager.Instance.UnventPressure(reliefAmount);
             }
+            DeepOceanPressureHUD.Instance?.TriggerPulseFeedback();
 
             AudioManager.Instance?.PlayPipeRotate();
-            ShowFloatingHint("<color=#FFDD44>🔒 VALVE SEALED</color>", Color.yellow);
+            ShowFloatingHint("<color=#FFDD44>VALVE SEALED</color>", Color.yellow);
         }
 
         UpdateVisuals(immediate: false);

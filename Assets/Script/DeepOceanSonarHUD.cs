@@ -54,7 +54,7 @@ public class DeepOceanSonarHUD : MonoBehaviour
     public Color cooldownColor   = new Color(0.35f, 0.45f, 0.55f, 0.7f); // Subdued slate
     public Color activeEchoColor = new Color(0.2f, 1.0f, 0.6f, 1.0f);    // Bioluminescent green
 
-    private float _lastSonarTime = -999f;
+    private float _cooldownRemaining = 0f;
     private Coroutine _feedbackCoroutine;
     private Color _initialButtonBgColor = Color.white;
 
@@ -74,8 +74,8 @@ public class DeepOceanSonarHUD : MonoBehaviour
         }
     }
 
-    public bool IsReady => (Time.unscaledTime - _lastSonarTime) >= cooldownDuration;
-    public float RemainingCooldown => Mathf.Max(0f, cooldownDuration - (Time.unscaledTime - _lastSonarTime));
+    public bool IsReady => _cooldownRemaining <= 0f;
+    public float RemainingCooldown => Mathf.Max(0f, _cooldownRemaining);
 
     private void Awake()
     {
@@ -113,10 +113,9 @@ public class DeepOceanSonarHUD : MonoBehaviour
     {
         if (sonarButton != null)
         {
-            sonarButton.onClick.RemoveListener(OnSonarButtonClicked);
-            sonarButton.onClick.AddListener(OnSonarButtonClicked);
+            UIInputGuard.BindButtonSingle(sonarButton, this, nameof(OnSonarButtonClicked), OnSonarButtonClicked);
 
-            // Ensure SonarButton has a fallback click handler so no other component (e.g. UIButtonFeedback) can swallow it
+            // Ensure SonarButton has a fallback click handler only if not persistently bound
             if (sonarButton.GetComponent<SonarButtonClickReceiver>() == null)
             {
                 sonarButton.gameObject.AddComponent<SonarButtonClickReceiver>();
@@ -229,6 +228,12 @@ public class DeepOceanSonarHUD : MonoBehaviour
     {
         if (!IsInDeepOcean) return;
 
+        // Tick down cooldown using Time.deltaTime so Pause (Time.timeScale == 0) freezes cooldown cleanly
+        if (_cooldownRemaining > 0f && Time.timeScale > 0f)
+        {
+            _cooldownRemaining = Mathf.Max(0f, _cooldownRemaining - Time.deltaTime);
+        }
+
         UpdateVisuals(immediate: false);
     }
 
@@ -286,13 +291,20 @@ public class DeepOceanSonarHUD : MonoBehaviour
         }
     }
 
+    private int _lastSonarClickFrame = -1;
+
     public void OnSonarButtonClicked()
     {
+        if (Time.frameCount == _lastSonarClickFrame) return;
+        _lastSonarClickFrame = Time.frameCount;
+
         if (!IsInDeepOcean) return;
+        if (Time.timeScale == 0f || GameplayHUD.IsGameplayBlocked) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         if (!IsReady)
         {
-            ShowFeedback($"<color=#FFA500>⏳ RECHARGING ({Mathf.CeilToInt(RemainingCooldown)}s)</color>");
+            ShowFeedback($"<color=#FFA500>RECHARGING ({Mathf.CeilToInt(RemainingCooldown)}s)</color>");
             return;
         }
 
@@ -306,8 +318,8 @@ public class DeepOceanSonarHUD : MonoBehaviour
     /// </summary>
     public void ExecuteSonarScan()
     {
-        // Cooldown starts immediately upon successful activation
-        _lastSonarTime = Time.unscaledTime;
+        // Cooldown starts immediately upon successful activation (pauses cleanly when game is paused)
+        _cooldownRemaining = cooldownDuration;
 
         // 1. Trigger visible circular expanding sonar wave effect in gameplay board and HUD
         if (pulseEffect != null)
@@ -328,23 +340,26 @@ public class DeepOceanSonarHUD : MonoBehaviour
         int targetsPinged = 0;
         int concealedRevealed = 0;
 
-        // A. Dedicated SonarTargets
+        // A. Dedicated SonarTargets (skip already-opened gates or repaired leaks)
         var targets = FindObjectsOfType<SonarTarget>(true);
         foreach (var t in targets)
         {
-            if (t != null && t.gameObject.activeInHierarchy)
-            {
-                if (t.IsConcealed) concealedRevealed++;
-                t.Ping(pingDuration);
-                targetsPinged++;
-            }
+            if (t == null || !t.gameObject.activeInHierarchy) continue;
+            var g = t.GetComponent<GateComponent>();
+            if (g != null && g.IsOpen) continue;
+            var lk = t.GetComponent<OxygenLeak>();
+            if (lk != null && lk.IsRepaired) continue;
+
+            if (t.IsConcealed) concealedRevealed++;
+            t.Ping(pingDuration);
+            targetsPinged++;
         }
 
         // B. PressureLockGates (World 1 specific dual-pressure lock gates)
         var plGates = FindObjectsOfType<PressureLockGate>(true);
         foreach (var pl in plGates)
         {
-            if (pl != null && pl.gameObject.activeInHierarchy && pl.GetComponent<SonarTarget>() == null)
+            if (pl != null && pl.gameObject.activeInHierarchy && !pl.isOpen && pl.GetComponent<SonarTarget>() == null)
             {
                 var st = pl.gameObject.AddComponent<SonarTarget>();
                 st.targetLabel = "Pressure Lock Gate";
@@ -368,11 +383,11 @@ public class DeepOceanSonarHUD : MonoBehaviour
             }
         }
 
-        // D. General GateComponents (BreakableRock, InkedHazard, ElectricGate, PressureGate, LockedGate)
+        // D. General GateComponents (skip already-opened gates)
         var gates = FindObjectsOfType<GateComponent>(true);
         foreach (var g in gates)
         {
-            if (g != null && g.gameObject.activeInHierarchy && g.GetComponent<SonarTarget>() == null)
+            if (g != null && g.gameObject.activeInHierarchy && !g.IsOpen && g.GetComponent<SonarTarget>() == null)
             {
                 var st = g.gameObject.AddComponent<SonarTarget>();
                 st.targetLabel = g.gateType switch
@@ -407,7 +422,7 @@ public class DeepOceanSonarHUD : MonoBehaviour
                 var st = b.gameObject.AddComponent<SonarTarget>();
                 string dir = b.boostDirection == 0 ? "Up" : b.boostDirection == 1 ? "Right" : b.boostDirection == 2 ? "Down" : "Left";
                 st.targetLabel = "Current Booster";
-                st.tacticalInfo = $"Flow {dir} → -15 PSI Relief";
+                st.tacticalInfo = $"Flow {dir} (-15 PSI Relief)";
                 st.Ping(pingDuration);
                 targetsPinged++;
             }
@@ -427,11 +442,11 @@ public class DeepOceanSonarHUD : MonoBehaviour
             }
         }
 
-        // G. OxygenLeaks
+        // G. OxygenLeaks (skip already-repaired leaks)
         var leaks = FindObjectsOfType<OxygenLeak>(true);
         foreach (var lk in leaks)
         {
-            if (lk != null && lk.gameObject.activeInHierarchy && lk.GetComponent<SonarTarget>() == null)
+            if (lk != null && lk.gameObject.activeInHierarchy && !lk.IsRepaired && lk.GetComponent<SonarTarget>() == null)
             {
                 var st = lk.gameObject.AddComponent<SonarTarget>();
                 st.targetLabel = "Oxygen Leak";
@@ -487,15 +502,15 @@ public class DeepOceanSonarHUD : MonoBehaviour
         // 5. Short and clean tactical feedback banner
         if (concealedRevealed > 0)
         {
-            ShowFeedback($"<color=#00FFFF>📡 {concealedRevealed} HAZARDS REVEALED</color>");
+            ShowFeedback($"<color=#5CE1E6>{concealedRevealed} HAZARDS REVEALED</color>");
         }
         else if (targetsPinged > 0)
         {
-            ShowFeedback($"<color=#38BDF8>📡 {targetsPinged} TARGETS PINGED</color>");
+            ShowFeedback($"<color=#38BDF8>{targetsPinged} TARGETS PINGED</color>");
         }
         else
         {
-            ShowFeedback("<color=#38BDF8>📡 SECTOR CLEAR</color>");
+            ShowFeedback("<color=#38BDF8>SECTOR CLEAR</color>");
         }
 
         UpdateVisuals(immediate: true);
@@ -558,6 +573,7 @@ public class SonarButtonClickReceiver : MonoBehaviour, IPointerClickHandler
         if (eventData.button != PointerEventData.InputButton.Left) return;
         var btn = GetComponent<Button>();
         if (btn != null && !btn.interactable) return;
+        if (btn != null && btn.onClick.GetPersistentEventCount() > 0) return;
 
         DeepOceanSonarHUD.Instance?.OnSonarButtonClicked();
     }

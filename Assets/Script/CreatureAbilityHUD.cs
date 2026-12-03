@@ -719,6 +719,9 @@ public class CreatureAbilityHUD : MonoBehaviour
     /// </summary>
     public void OnWidgetTapped()
     {
+        if (Time.timeScale == 0f || GameplayHUD.IsGameplayBlocked) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
         AudioManager.Instance?.PlayButtonClick();
         TriggerPunchScale();
 

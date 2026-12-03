@@ -123,11 +123,9 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
 #if UNITY_EDITOR
-        // Editor test helper: Spacebar instantly tests flow
-        if (Input.GetKeyDown(KeyCode.Space))
+        // Editor test helper: Spacebar checks flow if game is still active
+        if (!IsGameOver && Input.GetKeyDown(KeyCode.Space))
         {
-            _hasWon = false;
-            _isFailed = false;
             CheckWinCondition();
         }
 #endif
@@ -185,6 +183,14 @@ public class GameManager : MonoBehaviour
     private void OnWin()
     {
         Debug.Log("🎉 Win! Water path completed!");
+
+        // Persist progression immediately upon solving so exiting during win animation cannot lose unlocks
+        int w = SaveManager.GetSelectedWorld();
+        int l = SaveManager.GetSelectedLevel();
+        int moves = MoveManager.Instance != null ? MoveManager.Instance.MoveCount : 0;
+        int stars = hud != null ? hud.CalculateStars(moves) : 3;
+        SaveManager.SaveLevelStars(w, l, stars);
+        SaveManager.UnlockLevel(w, l + 1);
 
         // Lock all tiles during victory sequence
         LockAllTiles();

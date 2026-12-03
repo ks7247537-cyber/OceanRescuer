@@ -509,7 +509,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.08, y: 0.38}
   m_AnchorMax: {x: 0.46, y: 0.52}
-  m_AnchoredPosition: {x: 93, y: -315}
+  m_AnchoredPosition: {x: 65, y: -315}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &487027634
@@ -1939,7 +1939,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.2, y: 0.52}
   m_AnchorMax: {x: 0.8, y: 0.7}
-  m_AnchoredPosition: {x: 0, y: -472}
+  m_AnchoredPosition: {x: 0, y: -460}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1825169624
@@ -4943,7 +4943,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1910000119
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5022,7 +5022,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1910000123
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6231,7 +6231,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Freeze Timer
+  m_text: Extra Moves
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6518,7 +6518,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Freezes level timer
+  m_text: +5 Extra Moves
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8816,7 +8816,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c8824df025b036e428dc882cbea6907b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 286e9b6e4de0b714f8f7a86bbaef121d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -18367,7 +18367,6 @@ GameObject:
   - component: {fileID: 1920000021}
   - component: {fileID: 1920000022}
   - component: {fileID: 1920000023}
-  - component: {fileID: 1920000024}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -18489,18 +18488,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1920000024
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000019}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4e4ba9c6fca65b4c95d90e964177ee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1920000025
 GameObject:
   m_ObjectHideFlags: 0
@@ -18807,7 +18794,6 @@ GameObject:
   - component: {fileID: 1920000040}
   - component: {fileID: 1920000041}
   - component: {fileID: 1920000042}
-  - component: {fileID: 1920000043}
   m_Layer: 5
   m_Name: SoundOnButton
   m_TagString: Untagged
@@ -18929,18 +18915,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1920000043
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4e4ba9c6fca65b4c95d90e964177ee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1920000044
 GameObject:
   m_ObjectHideFlags: 0
@@ -19089,7 +19063,6 @@ GameObject:
   - component: {fileID: 1920000050}
   - component: {fileID: 1920000051}
   - component: {fileID: 1920000052}
-  - component: {fileID: 1920000053}
   m_Layer: 5
   m_Name: SoundOffButton
   m_TagString: Untagged
@@ -19211,18 +19184,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1920000053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4e4ba9c6fca65b4c95d90e964177ee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1920000054
 GameObject:
   m_ObjectHideFlags: 0
@@ -19621,7 +19582,6 @@ GameObject:
   - component: {fileID: 1920000070}
   - component: {fileID: 1920000071}
   - component: {fileID: 1920000072}
-  - component: {fileID: 1920000073}
   m_Layer: 5
   m_Name: MusicOnButton
   m_TagString: Untagged
@@ -19743,18 +19703,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1920000073
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4e4ba9c6fca65b4c95d90e964177ee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1920000074
 GameObject:
   m_ObjectHideFlags: 0
@@ -19903,7 +19851,6 @@ GameObject:
   - component: {fileID: 1920000080}
   - component: {fileID: 1920000081}
   - component: {fileID: 1920000082}
-  - component: {fileID: 1920000083}
   m_Layer: 5
   m_Name: MusicOffButton
   m_TagString: Untagged
@@ -20025,18 +19972,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1920000083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000078}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4e4ba9c6fca65b4c95d90e964177ee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1920000084
 GameObject:
   m_ObjectHideFlags: 0

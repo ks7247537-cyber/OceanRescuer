@@ -141,7 +141,13 @@ public class DeepOceanPressureManager : MonoBehaviour
 
     public void VentPressure(float amount)
     {
-        ventedPressureRelief += amount;
+        ventedPressureRelief += Mathf.Max(0f, amount);
+        EvaluatePressure();
+    }
+
+    public void UnventPressure(float amount)
+    {
+        ventedPressureRelief = Mathf.Max(0f, ventedPressureRelief - Mathf.Max(0f, amount));
         EvaluatePressure();
     }
 
@@ -149,6 +155,28 @@ public class DeepOceanPressureManager : MonoBehaviour
     {
         ventedPressureRelief = 0f;
         EvaluatePressure();
+    }
+
+    /// <summary>
+    /// Returns true if an active (unopened) PressureLockGate exists in the current level,
+    /// along with its safe PSI window [minPsi, maxPsi].
+    /// </summary>
+    public bool TryGetActivePressureWindow(out float minPsi, out float maxPsi)
+    {
+        var lockGates = FindObjectsOfType<PressureLockGate>();
+        for (int i = 0; i < lockGates.Length; i++)
+        {
+            var g = lockGates[i];
+            if (g != null && g.gameObject.activeInHierarchy && !g.isOpen)
+            {
+                minPsi = g.minActivationPressure;
+                maxPsi = g.maxActivationPressure;
+                return true;
+            }
+        }
+        minPsi = lowThreshold;
+        maxPsi = optimalThreshold;
+        return false;
     }
 
     private FlowManager _flowManager;
@@ -190,9 +218,11 @@ public class DeepOceanPressureManager : MonoBehaviour
     private void Update()
     {
         if (!IsInDeepOcean) return;
+        if (Time.timeScale == 0f) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
-        // Re-evaluate on pipe rotations or flow changes
-        if (Time.unscaledTime - _lastEvaluateTime > 0.25f)
+        // Re-evaluate on pipe rotations or flow changes (pauses cleanly when Time.timeScale == 0)
+        if (Time.time - _lastEvaluateTime > 0.25f)
         {
             EvaluatePressure();
         }
@@ -204,7 +234,7 @@ public class DeepOceanPressureManager : MonoBehaviour
     public void EvaluatePressure()
     {
         if (!IsInDeepOcean) return;
-        _lastEvaluateTime = Time.unscaledTime;
+        _lastEvaluateTime = Time.time;
 
         if (_flowManager == null) _flowManager = FindObjectOfType<FlowManager>();
         if (_gridManager == null) _gridManager = FindObjectOfType<GridManager>();
@@ -268,6 +298,7 @@ public class DeepOceanPressureManager : MonoBehaviour
         }
 
         // Calculate dynamic relief from all active current boosters
+        _boosters.RemoveAll(x => x == null);
         currentBoosterRelief = 0f;
         for (int i = 0; i < _boosters.Count; i++)
         {
@@ -279,6 +310,7 @@ public class DeepOceanPressureManager : MonoBehaviour
         }
 
         // Calculate dynamic pressure loss from active, unrepaired oxygen leaks
+        _leaks.RemoveAll(x => x == null);
         totalLeakLoss = 0f;
         for (int i = 0; i < _leaks.Count; i++)
         {

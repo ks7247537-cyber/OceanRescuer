@@ -22,15 +22,15 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 4}
   sinkCell: {x: 8, y: 0}
-  maxMoves: 28
-  targetMovesFor3Stars: 26
+  maxMoves: 26
+  targetMovesFor3Stars: 25
   pipeTypes:
   - -1
   - 1
   - 0
   - 2
-  - 0
   - 2
+  - 1
   - 0
   - 0
   - 0
@@ -47,17 +47,17 @@ MonoBehaviour:
   - 0
   - -1
   - 1
-  - 2
-  - 2
-  - 1
-  - -1
-  - -1
-  - -1
-  - 1
-  - 1
-  - -1
   - 0
+  - 3
+  - 1
   - -1
+  - -1
+  - -1
+  - 1
+  - 1
+  - -1
+  - 2
+  - 2
   - -1
   - -1
   - -1
@@ -75,34 +75,34 @@ MonoBehaviour:
   - 0
   - 1
   - 2
-  - 0
-  - 2
+  - 3
+  - 3
   - 1
   - 1
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 0
-  - 2
   - 0
   - 0
   - 0
   - 0
   - 3
   - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
   - 1
+  - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 1
+  - 2
+  - 0
+  - 2
   - 0
   - 0
   - 0
@@ -121,26 +121,26 @@ MonoBehaviour:
   - 2
   - 0
   - 3
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 0
-  - 1
-  - 0
-  - 1
+  - 3
   - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 1
+  - 0
+  - 1
+  - 3
   - 0
   - 0
   - 0
   - 1
   - 0
   - 3
-  - 2
-  - 2
+  - 0
+  - 0
   - 2
   - 0
   - 0
@@ -148,7 +148,7 @@ MonoBehaviour:
   - 3
   - 1
   - 0
-  - 1
+  - 2
   - 0
   - 0
   - 0
@@ -167,6 +167,10 @@ MonoBehaviour:
     valveType: 0
     isInitiallyOpen: 0
     allowedDirection: 0
+  - gridPos: {x: 3, y: 2}
+    valveType: 1
+    isInitiallyOpen: 1
+    allowedDirection: 3
   gates:
   - gridPos: {x: 6, y: 0}
     gateType: 1
@@ -179,6 +183,24 @@ MonoBehaviour:
     requiredRuneId: 0
   - gridPos: {x: 4, y: 3}
     gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 6, y: 2}
+    gateType: 4
+    isInitiallyOpen: 0
+    requiredPressure: 5
+    linkedValvePos: {x: -1, y: -1}
+    isConcealed: 1
+    minPressure: 40
+    maxPressure: 78
+    requiredRuneId: 0
+  - gridPos: {x: 5, y: 3}
+    gateType: 2
     isInitiallyOpen: 0
     requiredPressure: 5
     linkedValvePos: {x: -1, y: -1}
@@ -200,7 +222,7 @@ MonoBehaviour:
     boostDirection: 2
     pressureRelief: 15.0
   oxygenLeaks:
-  - gridPos: {x: 5, y: 2}
+  - gridPos: {x: 2, y: 3}
     pressureLoss: 15.0
     tapsToRepair: 3
     isConcealed: 1

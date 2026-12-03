@@ -94,7 +94,7 @@ public class TremorZone : MonoBehaviour
             box.size = new Vector2(0.9f, 0.9f);
             box.isTrigger = true;
         }
-        transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+        transform.localScale = new Vector3(0.25f, 0.25f, 1f);
 
         // 1. FissureOverlay
         if (fissureOverlay == null)
@@ -252,7 +252,7 @@ public class TremorZone : MonoBehaviour
         _currentState = TremorState.Warning;
         AudioManager.Instance?.PlayButtonClick();
         if (warningRing != null) warningRing.gameObject.SetActive(true);
-        ShowFeedback("<color=#FFA500>⚠️ SEABED TREMOR IMMINENT!</color>\n<size=75%>Tap trench to stabilize</size>");
+        ShowFeedback("<color=#FFA500>SEABED TREMOR IMMINENT!</color>\n<size=75%>Tap trench to stabilize</size>");
     }
 
     private void EnterActiveState()
@@ -268,7 +268,7 @@ public class TremorZone : MonoBehaviour
             DeepOceanPressureManager.Instance.VentPressure(-pressureSurge); // Negative vent = pressure surge
         }
 
-        ShowFeedback($"<color=#FF4444>🌋 TRENCH TREMOR ACTIVE!</color>\n<size=75%>Pressure Surge: +{pressureSurge:F0} PSI</size>");
+        ShowFeedback($"<color=#FF4444>TRENCH TREMOR ACTIVE!</color>\n<size=75%>Pressure Surge: +{pressureSurge:F0} PSI</size>");
     }
 
     private void EnterDormantState()
@@ -288,6 +288,8 @@ public class TremorZone : MonoBehaviour
 
     private void HandleInput()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -324,16 +326,24 @@ public class TremorZone : MonoBehaviour
 
     private void OnTapped()
     {
+        // Let an active lock/obstacle at the exact same cell handle taps without competing text
+        var gates = FindObjectsOfType<GateComponent>();
+        for (int i = 0; i < gates.Length; i++)
+        {
+            if (gates[i] != null && !gates[i].isOpen && gates[i].gridPos == gridPos)
+                return;
+        }
+
         if (_currentState == TremorState.Warning && !_isStabilizedThisCycle)
         {
             _isStabilizedThisCycle = true;
             AudioManager.Instance?.PlayWaterFlow();
             if (warningRing != null) warningRing.gameObject.SetActive(false);
-            ShowFeedback("<color=#00FFFF>🛡️ TRENCH STABILIZED!</color>\n<size=75%>Tremor Diverted</size>");
+            ShowFeedback("<color=#5CE1E6>TRENCH STABILIZED!</color>\n<size=75%>Tremor Diverted</size>");
         }
         else if (_currentState == TremorState.Active)
         {
-            ShowFeedback("<color=#FFA500>⚠️ SEABED UNSTABLE</color>\n<size=75%>Await Stabilization</size>");
+            ShowFeedback("<color=#FFA500>SEABED UNSTABLE</color>\n<size=75%>Await Stabilization</size>");
         }
     }
 

@@ -22,15 +22,15 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 2}
   sinkCell: {x: 8, y: 1}
-  maxMoves: 19
-  targetMovesFor3Stars: 17
+  maxMoves: 24
+  targetMovesFor3Stars: 22
   pipeTypes:
   - -1
   - 1
   - 0
   - 0
   - 0
-  - 2
+  - 1
   - -1
   - -1
   - -1
@@ -39,7 +39,7 @@ MonoBehaviour:
   - -1
   - -1
   - -1
-  - -1
+  - 0
   - -1
   - 1
   - 0
@@ -48,7 +48,7 @@ MonoBehaviour:
   - -1
   - 1
   - 0
-  - 2
+  - 3
   - 2
   - 0
   - -1
@@ -72,7 +72,7 @@ MonoBehaviour:
   - -1
   initialRotations:
   - 0
-  - 1
+  - 0
   - 0
   - 0
   - 0
@@ -85,40 +85,40 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 0
-  - 0
   - 1
+  - 0
   - 3
   - 0
   - 0
-  - 0
-  - 0
-  - 0
   - 1
-  - 2
+  - 0
+  - 3
+  - 1
+  - 0
+  - 3
+  - 0
+  - 0
   - 0
   - 3
   - 1
   - 2
   - 0
+  - 3
+  - 1
+  - 1
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
   - 0
   - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   solutionRotations:
   - 0
-  - 1
+  - 0
   - 0
   - 0
   - 0
@@ -131,7 +131,7 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
+  - 1
   - 0
   - 2
   - 0
@@ -140,8 +140,8 @@ MonoBehaviour:
   - 0
   - 2
   - 0
-  - 3
   - 0
+  - 3
   - 1
   - 0
   - 0
@@ -150,16 +150,16 @@ MonoBehaviour:
   - 0
   - 0
   - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   - 0
   - 0
   - 0
   - 0
   - 2
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
   - 0
   - 0
   valves:
@@ -199,7 +199,7 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: 0
-  - gridPos: {x: 5, y: 0}
+  - gridPos: {x: 5, y: 1}
     gateType: 3
     isInitiallyOpen: 0
     requiredPressure: 5

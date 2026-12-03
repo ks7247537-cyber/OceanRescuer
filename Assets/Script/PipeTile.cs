@@ -18,14 +18,16 @@ public class PipeTile : MonoBehaviour
 
     [Header("Visuals")]
     [Tooltip("Color when the tile is part of a valid flow.")]
-    public Color connectedColor = new Color(0.1f, 1.0f, 1.0f, 1.0f);
+    public Color connectedColor = new Color(0.15f, 1.0f, 1.0f, 1.0f);
     [Tooltip("Default color when not connected.")]
-    public Color normalColor = new Color(0.5f, 0.62f, 0.78f, 0.65f);
+    public Color normalColor = new Color(0.68f, 0.78f, 0.90f, 0.88f);
 
     private SpriteRenderer _sr;
     private bool _isAnimating = false;
     private Quaternion _targetRotation;
     private int _lastRotateFrame = -1;
+    private Vector3 _baseScale = Vector3.one;
+    private Coroutine _pulseCoroutine;
 
     // Base openings for each pipe type (Up, Right, Down, Left) before rotation.
     private static bool[][] _baseOpenings;
@@ -51,25 +53,22 @@ public class PipeTile : MonoBehaviour
         SetConnected(false);
     }
 
+    private void Start()
+    {
+        if (transform.localScale != Vector3.zero)
+            _baseScale = transform.localScale;
+    }
+
     private bool IsPointerOverUI()
     {
-        if (UnityEngine.EventSystems.EventSystem.current == null) return false;
-        if (UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return true;
-        for (int i = 0; i < Input.touchCount; i++)
-        {
-            if (UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject(Input.GetTouch(i).fingerId))
-                return true;
-        }
-        return false;
+        return UIInputGuard.IsPointerOverUI();
     }
 
     private void OnMouseDown()
     {
-        if (Time.timeScale == 0f) return;
-        if (IsPointerOverUI()) return;
+        if (UIInputGuard.IsWorldInputBlocked()) return;
         if (isLocked || _isAnimating) return;
         if (HasActiveUnrepairedLeak()) return;
-        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         // Handle companion ability interaction on closed obstacle gates before rotating
         if (HandleTileObstacleInteraction()) return;
@@ -102,7 +101,7 @@ public class PipeTile : MonoBehaviour
         return false;
     }
 
-    private bool HasActiveUnrepairedLeak()
+    public bool HasActiveUnrepairedLeak()
     {
         var cell = GetComponent<GridCell>();
         if (cell == null) return false;
@@ -150,6 +149,7 @@ public class PipeTile : MonoBehaviour
     private IEnumerator AnimateRotation()
     {
         _isAnimating = true;
+        if (_baseScale == Vector3.zero) _baseScale = transform.localScale;
         Quaternion start = transform.rotation;
         float elapsed = 0f;
         const float duration = 0.15f;
@@ -158,9 +158,12 @@ public class PipeTile : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
             transform.rotation = Quaternion.Slerp(start, _targetRotation, t);
+            float bounce = 1f + 0.06f * Mathf.Sin(t * Mathf.PI);
+            transform.localScale = _baseScale * bounce;
             yield return null;
         }
         transform.rotation = _targetRotation;
+        transform.localScale = _baseScale;
         _isAnimating = false;
     }
 
@@ -195,13 +198,14 @@ public class PipeTile : MonoBehaviour
     /// </summary>
     public void PlayWaterPulse()
     {
-        StartCoroutine(WaterPulseRoutine());
+        if (_pulseCoroutine != null) StopCoroutine(_pulseCoroutine);
+        _pulseCoroutine = StartCoroutine(WaterPulseRoutine());
     }
 
     private IEnumerator WaterPulseRoutine()
     {
-        Vector3 baseScale = transform.localScale;
-        Vector3 peakScale = baseScale * 1.15f;
+        if (_baseScale == Vector3.zero) _baseScale = transform.localScale;
+        Vector3 peakScale = _baseScale * 1.12f;
         float elapsed = 0f;
         float duration = 0.16f;
 
@@ -211,10 +215,11 @@ public class PipeTile : MonoBehaviour
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Sin(elapsed / duration * Mathf.PI);
-            transform.localScale = Vector3.Lerp(baseScale, peakScale, t);
+            transform.localScale = Vector3.Lerp(_baseScale, peakScale, t);
             yield return null;
         }
-        transform.localScale = baseScale;
+        transform.localScale = _baseScale;
         if (_sr != null && !isLocked) _sr.color = connectedColor;
+        _pulseCoroutine = null;
     }
 }

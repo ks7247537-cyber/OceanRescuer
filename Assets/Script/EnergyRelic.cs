@@ -56,7 +56,7 @@ public class EnergyRelic : MonoBehaviour
             box.size = new Vector2(0.9f, 0.9f);
             box.isTrigger = true;
         }
-        transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+        transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
         // 1. AltarBase
         if (altarBase == null)
@@ -170,6 +170,8 @@ public class EnergyRelic : MonoBehaviour
 
     private void HandleInput()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -278,8 +280,8 @@ public class EnergyRelic : MonoBehaviour
 
     private IEnumerator AnimateCharge()
     {
-        Vector3 baseScale = new Vector3(0.42f, 0.42f, 1f);
-        Vector3 flareScale = new Vector3(0.58f, 0.58f, 1f);
+        Vector3 baseScale = new Vector3(0.22f, 0.22f, 1f);
+        Vector3 flareScale = new Vector3(0.28f, 0.28f, 1f);
         float elapsed = 0f;
         float dur = 0.5f;
 

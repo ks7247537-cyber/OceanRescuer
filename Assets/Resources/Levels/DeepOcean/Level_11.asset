@@ -17,7 +17,7 @@ MonoBehaviour:
   worldName: Deep Ocean
   difficulty: Very Hard
   activeCreature: 3
-  abilityUses: 1
+  abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 1}
@@ -194,15 +194,6 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: 0
-  - gridPos: {x: 6, y: 4}
-    gateType: 4
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 1
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
   - gridPos: {x: 4, y: 2}
     gateType: 2
     isInitiallyOpen: 0
@@ -221,10 +212,7 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: 0
-  boosters:
-  - gridPos: {x: 2, y: 0}
-    boostDirection: 1
-    pressureRelief: 15.0
+  boosters: []
   oxygenLeaks:
   - gridPos: {x: 3, y: 0}
     pressureLoss: 15.0

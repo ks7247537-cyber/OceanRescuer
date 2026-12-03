@@ -22,8 +22,8 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 0}
   sinkCell: {x: 8, y: 4}
-  maxMoves: 22
-  targetMovesFor3Stars: 20
+  maxMoves: 24
+  targetMovesFor3Stars: 23
   pipeTypes:
   - 0
   - 1
@@ -44,8 +44,8 @@ MonoBehaviour:
   - -1
   - -1
   - 0
-  - -1
   - 2
+  - 3
   - 0
   - 0
   - 2
@@ -55,43 +55,43 @@ MonoBehaviour:
   - 2
   - -1
   - 0
+  - -1
+  - -1
+  - 0
+  - 1
+  - 1
+  - -1
+  - -1
+  - -1
+  - 2
   - -1
   - -1
   - 1
-  - 0
   - 1
-  - -1
-  - -1
-  - -1
-  - 1
-  - 2
-  - -1
-  - -1
-  - -1
   - 1
   - 0
   initialRotations:
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  - 0
-  - 0
-  - 1
-  - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
+  - 3
+  - 3
   - 0
   - 3
+  - 0
+  - 2
+  - 0
+  - 0
+  - 1
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 3
+  - 0
   - 1
   - 1
   - 1
@@ -101,27 +101,27 @@ MonoBehaviour:
   - 1
   - 0
   - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
+  - 0
+  - 0
+  - 0
+  - 3
   - 0
   - 0
   - 2
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 2
-  - 0
-  - 0
-  - 0
+  - 3
   - 1
   - 0
   solutionRotations:
   - 0
   - 1
+  - 3
   - 0
-  - 0
-  - 0
+  - 3
   - 2
   - 2
   - 0
@@ -136,8 +136,8 @@ MonoBehaviour:
   - 0
   - 0
   - 1
+  - 3
   - 0
-  - 1
   - 0
   - 0
   - 3
@@ -149,16 +149,16 @@ MonoBehaviour:
   - 1
   - 0
   - 0
-  - 3
-  - 0
+  - 1
+  - 2
   - 1
   - 0
   - 0
   - 0
   - 3
-  - 2
   - 0
   - 0
+  - 3
   - 0
   - 3
   - 0
@@ -171,6 +171,10 @@ MonoBehaviour:
     valveType: 0
     isInitiallyOpen: 0
     allowedDirection: 1
+  - gridPos: {x: 5, y: 3}
+    valveType: 0
+    isInitiallyOpen: 0
+    allowedDirection: 0
   gates:
   - gridPos: {x: 4, y: 2}
     gateType: 7
@@ -190,15 +194,6 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: -1
-  - gridPos: {x: 3, y: 0}
-    gateType: 3
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 0
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
   - gridPos: {x: 6, y: 3}
     gateType: 4
     isInitiallyOpen: 0
@@ -215,13 +210,13 @@ MonoBehaviour:
   diversions: []
   beacons: []
   ancientRunes:
-  - gridPos: {x: 4, y: 4}
+  - gridPos: {x: 1, y: 4}
     runeName: Relic Vault Rune
     runeId: 0
   energyRelics:
   - gridPos: {x: 5, y: 0}
     relicName: Golden Trident
-    bonusMoves: 3
+    bonusMoves: 1
   ancientSeals:
   - gridPos: {x: 7, y: 0}
     linkedDoorPos: {x: 7, y: 3}

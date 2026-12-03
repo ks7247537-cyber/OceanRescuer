@@ -3,18 +3,18 @@
 # Target progressive GlobalMin curve: L01(9) -> L02(11) -> L03(13) -> L04(15) -> L05(16) -> L06(18) -> L07(19) -> L08(20) -> L09(22) -> L10(24) -> L11(26) -> L12(29)
 
 CORAL_REEF_SPECS = [
-    # L01: Sunken Shallows (Easy) - Deceptive Mid-Row Cutoff
-    # Src (0,2), Snk (8,2). Decoy runs right across row 2 to (6,2) + (6,3), failing below (7,2) Elbow (Down+Right)!
+    # L01: Sunken Shallows (Easy - Hard Opener) - Lower-Dip Asymmetric S-Curve & Bait Cutoff
+    # Src (0,2), Snk (8,2). Dips down row 1->0 then climbs col 4->row 3 before Sink (8,2) (GeoGap=+2 vs CR L07!).
     {
         'levelNumber': 1, 'levelName': 'Sunken Shallows', 'difficulty': 'Easy',
         'activeCreature': 0, 'abilityUses': 0,
         'sourceCell': (0, 2), 'sinkCell': (8, 2),
         'true_paths': [
-            [(0, 2), (1, 2), (2, 2), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (7, 2), (8, 2)],
+            [(0, 2), (1, 2), (1, 1), (2, 1), (2, 0), (3, 0), (4, 0), (4, 1), (4, 2), (5, 2), (5, 3), (6, 3), (7, 3), (7, 2), (8, 2)],
         ],
         'decoy_paths': [
-            [(2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (6, 3)],  # Tempting middle straight stopping left of (7,2) Elbow (Down+Right)
-            [(1, 2), (1, 3), (2, 3), (3, 3)],
+            [(1, 2), (1, 3), (2, 3), (3, 3), (3, 4)],  # Upper-left trap
+            [(5, 2), (6, 2), (6, 1), (5, 1)],          # Right bait loop stopping before (7,2)
         ],
         'valves': [], 'gates': [],
         'scramble_choices': [3],
@@ -39,27 +39,29 @@ CORAL_REEF_SPECS = [
         'margin': 2,
     },
 
-    # L03: Turtle Shoals (Easy) - Closed OnOff Valve & Dual-Rock Choice
-    # Src (0,3), Snk (8,1). Turtle (1 use). Bait rock at (4,3) leads into unclearable ElectricGate(6,3).
+    # L03: Turtle Shoals (Easy) - Serpentine Closed OnOff Valve & Dual-Rock Choice
+    # Src (0,3), Snk (8,1). Turtle (1 use). True route weaves S-curve (Turns >= 6) via (2,1)->(4,1)->(4,2)->(5,2)->(5,1)->(8,1)!
     {
         'levelNumber': 3, 'levelName': 'Turtle Shoals', 'difficulty': 'Easy',
         'activeCreature': 1, 'abilityUses': 1,
         'sourceCell': (0, 3), 'sinkCell': (8, 1),
         'true_paths': [
-            [(0, 3), (1, 3), (2, 3), (2, 2), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1)],
+            [(0, 3), (1, 3), (2, 3), (2, 2), (2, 1), (3, 1), (4, 1), (4, 2), (5, 2), (5, 3), (6, 3), (6, 2), (6, 1), (7, 1), (8, 1)],
         ],
         'decoy_paths': [
-            [(2, 3), (3, 3), (4, 3), (5, 3), (6, 3), (7, 3), (7, 2)],
-            [(4, 1), (4, 2), (5, 2), (6, 2)],
+            [(2, 3), (3, 3), (4, 3), (4, 4), (5, 4), (6, 4)],  # Upper bait blocked by Rock(3,3) & ElectricGate(5,4)
+            [(4, 1), (5, 1), (6, 1)],                          # Lower shortcut blocked by InkedHazard(5,1) (unclearable by Turtle!)
         ],
         'valves': [
             {'gridPos': (3, 1), 'valveType': 'OnOff', 'isInitiallyOpen': False, 'allowedDirection': 1},
         ],
         'gates': [
-            {'gridPos': (4, 3), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
-            {'gridPos': (6, 3), 'gateType': 'ElectricGate', 'isInitiallyOpen': False},
-            {'gridPos': (5, 1), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
+            {'gridPos': (3, 3), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
+            {'gridPos': (5, 4), 'gateType': 'ElectricGate', 'isInitiallyOpen': False},
+            {'gridPos': (5, 1), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},
+            {'gridPos': (6, 2), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},  # True rock
         ],
+        'scramble_choices': [2, 3],
         'margin': 2,
     },
 
@@ -103,13 +105,14 @@ CORAL_REEF_SPECS = [
         ],
         'valves': [
             {'gridPos': (3, 3), 'valveType': 'OnOff', 'isInitiallyOpen': False, 'allowedDirection': 2},
+            {'gridPos': (6, 2), 'valveType': 'Directional', 'isInitiallyOpen': True, 'allowedDirection': 2},  # Needs -> 0 (+2 moves)
         ],
         'gates': [
             {'gridPos': (4, 1), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},  # Bait rock!
             {'gridPos': (6, 1), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},    # Unclearable by Turtle!
             {'gridPos': (5, 2), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},  # Mandatory rock!
         ],
-        'scramble_choices': [3],
+        'scramble_choices': [2, 3],
         'margin': 2,
     },
 
@@ -138,8 +141,8 @@ CORAL_REEF_SPECS = [
         'margin': 2,
     },
 
-    # L07: Seahorse Garden (Hard) - Tri-Tier Octopus Ink Choice
-    # Src (0,2), Snk (8,1). Octopus (1 use). Misaligned Directional Valve at (5,3) on true path (needs -> 1)!
+    # L07: Seahorse Garden (Hard) - Cross-Overpass & Tri-Tier Octopus Ink Choice
+    # Src (0,2), Snk (8,1). Octopus (1 use). Cross (3) at (5,2) creates 4-way visual deception!
     {
         'levelNumber': 7, 'levelName': 'Seahorse Garden', 'difficulty': 'Hard',
         'activeCreature': 2, 'abilityUses': 1,
@@ -149,8 +152,7 @@ CORAL_REEF_SPECS = [
         ],
         'decoy_paths': [
             [(1, 3), (1, 4), (2, 4), (3, 4), (4, 4), (5, 4), (6, 4)],
-            [(1, 2), (1, 1), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)],
-            [(5, 2), (6, 2)],
+            [(1, 2), (1, 1), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (5, 1), (5, 2), (6, 2)],  # Creates Cross at (5,2)! Blocked at (5,1) by Rock!
         ],
         'valves': [
             {'gridPos': (3, 3), 'valveType': 'OnOff', 'isInitiallyOpen': False, 'allowedDirection': 2},
@@ -160,10 +162,10 @@ CORAL_REEF_SPECS = [
             {'gridPos': (4, 4), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},
             {'gridPos': (6, 4), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
             {'gridPos': (3, 0), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},
-            {'gridPos': (5, 0), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
+            {'gridPos': (5, 1), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},  # Seals lower Cross leg!
             {'gridPos': (4, 2), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},
         ],
-        'scramble_choices': [2, 3],
+        'scramble_choices': [1, 2],
         'margin': 2,
     },
 
@@ -206,6 +208,7 @@ CORAL_REEF_SPECS = [
         'decoy_paths': [
             [(3, 3), (4, 3)],
             [(1, 1), (2, 1), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (7, 1)],
+            [(2, 2), (3, 2), (4, 2), (5, 2)],  # Creates Cross at (3,2)! Blocked right of (3,2) by ElectricGate(4,2)!
         ],
         'valves': [
             {'gridPos': (1, 3), 'valveType': 'OnOff', 'isInitiallyOpen': False, 'allowedDirection': 0},
@@ -214,6 +217,8 @@ CORAL_REEF_SPECS = [
         ],
         'gates': [
             {'gridPos': (4, 3), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
+            {'gridPos': (2, 2), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},   # Blocks West bypass of OnOff(1,3)!
+            {'gridPos': (4, 2), 'gateType': 'ElectricGate', 'isInitiallyOpen': False},   # Seals Cross shortcut!
             {'gridPos': (5, 0), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},  # Unclearable by Octopus!
             {'gridPos': (3, 2), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},
             {'gridPos': (6, 3), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},

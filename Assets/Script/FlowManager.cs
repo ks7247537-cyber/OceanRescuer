@@ -164,14 +164,17 @@ public class FlowManager : MonoBehaviour
 
         bool reachedSink = false;
         var parent = new Dictionary<Vector2Int, Vector2Int>();
+        int prevConnectedCount = 0;
 
-        // Multi-pass BFS: Allows water reaching a Rune/Seal to unlock a linked TempleDoor / StoneBridge
-        // and immediately continue flowing through in the same evaluation pass!
+        // Multi-pass BFS: Allows water reaching a Rune/Seal/PressureGate to unlock
+        // and immediately continue flowing through in the next evaluation pass!
         for (int pass = 0; pass < 4; pass++)
         {
             bool newFeatureActivated = false;
             var visited = new bool[cols, rows];
             var queue = new Queue<Vector2Int>();
+            var pendingPressureGates = new List<GateComponent>();
+            int connectedCount = 1;
             parent.Clear();
 
             queue.Enqueue(sourceCell);
@@ -225,10 +228,12 @@ public class FlowManager : MonoBehaviour
                     {
                         if (neighborGate.gateType == GateType.PressureGate)
                         {
-                            int pressure = CalculateUpstreamPressure(parent, curr);
+                            int pressure = Mathf.Max(CalculateUpstreamPressure(parent, curr), prevConnectedCount);
                             if (!neighborGate.EvaluatePressure(pressure))
                             {
-                                continue; // Insufficient pressure blocks water!
+                                if (!pendingPressureGates.Contains(neighborGate))
+                                    pendingPressureGates.Add(neighborGate);
+                                continue; // Insufficient pressure blocks water for now!
                             }
                         }
                         else
@@ -239,6 +244,7 @@ public class FlowManager : MonoBehaviour
 
                     // Water connects!
                     visited[nx, ny] = true;
+                    connectedCount++;
                     parent[nextPos] = curr;
                     neighbor.SetConnected(true);
                     queue.Enqueue(nextPos);
@@ -251,6 +257,16 @@ public class FlowManager : MonoBehaviour
 
                     if (nx == sinkCell.x && ny == sinkCell.y)
                         reachedSink = true;
+                }
+            }
+
+            // Re-evaluate reached PressureGates using total connected upstream pipes across all branches
+            prevConnectedCount = connectedCount;
+            for (int i = 0; i < pendingPressureGates.Count; i++)
+            {
+                if (pendingPressureGates[i] != null && pendingPressureGates[i].EvaluatePressure(connectedCount))
+                {
+                    newFeatureActivated = true;
                 }
             }
 

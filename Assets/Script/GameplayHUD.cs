@@ -73,6 +73,30 @@ public class GameplayHUD : MonoBehaviour
 
     private bool _isPaused    = false;
     private bool _rewardGiven = false;
+    private bool _rewardCollectTriggered = false;
+    private static GameplayHUD _activeInstance;
+
+    public static bool IsGameplayBlocked => _activeInstance != null && _activeInstance.IsAnyBlockingPanelOpen();
+
+    public bool IsAnyBlockingPanelOpen()
+    {
+        return _isPaused
+            || (pausePanel != null && pausePanel.activeInHierarchy)
+            || (winPanel != null && winPanel.activeInHierarchy)
+            || (failPanel != null && failPanel.activeInHierarchy)
+            || (rewardPanel != null && rewardPanel.activeInHierarchy)
+            || (_retryEnergyDialog != null && _retryEnergyDialog.activeInHierarchy);
+    }
+
+    private void Awake()
+    {
+        _activeInstance = this;
+    }
+
+    private void OnEnable()
+    {
+        _activeInstance = this;
+    }
     private float _timerTick   = 0f;
     private bool _isTransitioning = false;
     private int _pendingAwardedCoins = 0;
@@ -82,6 +106,19 @@ public class GameplayHUD : MonoBehaviour
     private int _cachedMoves = 0;
     private int _cachedStars = 0;
     private string _cachedRewardBreakdown = "";
+    private GameObject _retryEnergyDialog;
+    private TextMeshProUGUI _retryEnergyRequiredText;
+    private TextMeshProUGUI _retryEnergyCurrentText;
+    private TextMeshProUGUI _retryEnergyRechargeText;
+    private TextMeshProUGUI _retryEnergyStatusText;
+    private Button _retryEnergyRefillBtn;
+    private Button _retryEnergyCloseBtn;
+    private Button _retryEnergyHeaderCloseBtn;
+    private Coroutine _retryEnergyTimerCoroutine;
+    private bool _retryNotEnoughCoins = false;
+    private bool _hasCachedRetryStatusStyle = false;
+    private Color _cachedRetryStatusColor = new Color(1f, 0.843f, 0f, 1f);
+    private string _cachedRetryStatusText = "Refill with Coins or in Shop to keep playing!";
 
     // Reward amounts
     private const int FIRST_TIME_COINS = 200;
@@ -108,8 +145,7 @@ public class GameplayHUD : MonoBehaviour
 
         if (rewardCollectBtn != null)
         {
-            rewardCollectBtn.onClick.RemoveAllListeners();
-            rewardCollectBtn.onClick.AddListener(OnRewardCollectClicked);
+            UIInputGuard.BindButtonSingle(rewardCollectBtn, this, nameof(OnRewardCollectClicked), OnRewardCollectClicked);
         }
 
         // Initialize Creature Ability HUD
@@ -155,15 +191,15 @@ public class GameplayHUD : MonoBehaviour
             if (pp != null) pausePanel = pp;
         }
 
-        // Button listeners (clear any previous to avoid duplicates)
-        if (undoButton    != null) { undoButton.onClick.RemoveAllListeners(); undoButton.onClick.AddListener(OnUndoClicked); }
-        if (restartButton != null) { restartButton.onClick.RemoveAllListeners(); restartButton.onClick.AddListener(OnRestartClicked); }
-        if (retryBtn      != null) { retryBtn.onClick.RemoveAllListeners(); retryBtn.onClick.AddListener(OnRestartClicked); }
-        if (replayBtnWin  != null) { replayBtnWin.onClick.RemoveAllListeners(); replayBtnWin.onClick.AddListener(OnRestartClicked); }
-        if (menuBtn       != null) { menuBtn.onClick.RemoveAllListeners(); menuBtn.onClick.AddListener(OnMenuClicked); }
-        if (mainMenuBtnWin!= null) { mainMenuBtnWin.onClick.RemoveAllListeners(); mainMenuBtnWin.onClick.AddListener(OnMenuClicked); }
-        if (pauseButton   != null) { pauseButton.onClick.RemoveAllListeners(); pauseButton.onClick.AddListener(OnPauseClicked); }
-        if (nextLevelBtn  != null) { nextLevelBtn.onClick.RemoveAllListeners(); nextLevelBtn.onClick.AddListener(OnNextLevelClicked); }
+        // Button listeners (deduplicated against Inspector persistent m_OnClick calls)
+        UIInputGuard.BindButtonSingle(undoButton,     this, nameof(OnUndoClicked),      OnUndoClicked);
+        UIInputGuard.BindButtonSingle(restartButton,  this, nameof(OnRestartClicked),   OnRestartClicked);
+        UIInputGuard.BindButtonSingle(retryBtn,       this, nameof(OnRestartClicked),   OnRestartClicked);
+        UIInputGuard.BindButtonSingle(replayBtnWin,   this, nameof(OnRestartClicked),   OnRestartClicked);
+        UIInputGuard.BindButtonSingle(menuBtn,        this, nameof(OnMenuClicked),      OnMenuClicked);
+        UIInputGuard.BindButtonSingle(mainMenuBtnWin, this, nameof(OnMenuClicked),      OnMenuClicked);
+        UIInputGuard.BindButtonSingle(pauseButton,    this, nameof(OnPauseClicked),     OnPauseClicked);
+        UIInputGuard.BindButtonSingle(nextLevelBtn,   this, nameof(OnNextLevelClicked), OnNextLevelClicked);
 
         // Wire Pause Panel internal buttons
         if (pausePanel != null)
@@ -177,26 +213,10 @@ public class GameplayHUD : MonoBehaviour
             if (pauseSettingsBtn == null)
                 pauseSettingsBtn = pausePanel.transform.Find("SettingsButton")?.GetComponent<Button>();
 
-            if (resumeButton != null)
-            {
-                resumeButton.onClick.RemoveAllListeners();
-                resumeButton.onClick.AddListener(OnResumeClicked);
-            }
-            if (pauseRestartBtn != null)
-            {
-                pauseRestartBtn.onClick.RemoveAllListeners();
-                pauseRestartBtn.onClick.AddListener(OnRestartClicked);
-            }
-            if (pauseMenuBtn != null)
-            {
-                pauseMenuBtn.onClick.RemoveAllListeners();
-                pauseMenuBtn.onClick.AddListener(OnMenuClicked);
-            }
-            if (pauseSettingsBtn != null)
-            {
-                pauseSettingsBtn.onClick.RemoveAllListeners();
-                pauseSettingsBtn.onClick.AddListener(OnPauseSettingsClicked);
-            }
+            UIInputGuard.BindButtonSingle(resumeButton,     this, nameof(OnResumeClicked),        OnResumeClicked);
+            UIInputGuard.BindButtonSingle(pauseRestartBtn,  this, nameof(OnRestartClicked),       OnRestartClicked);
+            UIInputGuard.BindButtonSingle(pauseMenuBtn,     this, nameof(OnMenuClicked),          OnMenuClicked);
+            UIInputGuard.BindButtonSingle(pauseSettingsBtn, this, nameof(OnPauseSettingsClicked), OnPauseSettingsClicked);
         }
 
         // Subscribe to MoveManager events
@@ -326,6 +346,8 @@ public class GameplayHUD : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_activeInstance == this) _activeInstance = null;
+
         if (MoveManager.Instance != null)
         {
             MoveManager.Instance.OnMoveCountChanged -= UpdateMoveDisplay;
@@ -424,12 +446,12 @@ public class GameplayHUD : MonoBehaviour
                 awardedCoins += FIRST_TIME_COINS;
                 awardedGems += FIRST_TIME_GEMS;
                 SaveManager.SetLevelRewardClaimed(worldIndex, levelIndex, true);
-                rewardBreakdown += $"First Clear: +{FIRST_TIME_COINS} 🪙 +{FIRST_TIME_GEMS} 💎\n";
+                rewardBreakdown += $"First Clear: +{FIRST_TIME_COINS} Coins +{FIRST_TIME_GEMS} Gems\n";
             }
             else
             {
                 awardedCoins += REPLAY_COINS;
-                rewardBreakdown += $"Replay: +{REPLAY_COINS} 🪙\n";
+                rewardBreakdown += $"Replay: +{REPLAY_COINS} Coins\n";
             }
 
             // 3-Star Bonus
@@ -438,7 +460,7 @@ public class GameplayHUD : MonoBehaviour
                 awardedCoins += BONUS_3STAR_COINS;
                 awardedGems += BONUS_3STAR_GEMS;
                 SaveManager.Set3StarRewardClaimed(worldIndex, levelIndex, true);
-                rewardBreakdown += $"⭐⭐⭐ Bonus: +{BONUS_3STAR_COINS} 🪙 +{BONUS_3STAR_GEMS} 💎\n";
+                rewardBreakdown += $"3-Star Bonus: +{BONUS_3STAR_COINS} Coins +{BONUS_3STAR_GEMS} Gems\n";
             }
 
             // World completion grand reward
@@ -447,7 +469,7 @@ public class GameplayHUD : MonoBehaviour
                 awardedCoins += config.worldClearCoins;
                 awardedGems += config.worldClearGems;
                 SaveManager.SetWorldRewardClaimed(worldIndex, true);
-                rewardBreakdown += $"🏆 {config.displayName} Cleared! Grand Reward: +{config.worldClearCoins} 🪙 +{config.worldClearGems} 💎!\n";
+                rewardBreakdown += $"{config.displayName} Cleared! Grand Reward: +{config.worldClearCoins} Coins +{config.worldClearGems} Gems!\n";
             }
 
             // Persist rewards idempotently
@@ -485,6 +507,7 @@ public class GameplayHUD : MonoBehaviour
 
     public void ShowRewardPopup(int coins, int gems, int prevCoins, int prevGems)
     {
+        _rewardCollectTriggered = false;
         _pendingAwardedCoins = coins;
         _pendingAwardedGems = gems;
         _prevCoinsBeforeReward = prevCoins;
@@ -521,6 +544,9 @@ public class GameplayHUD : MonoBehaviour
 
     public void OnRewardCollectClicked()
     {
+        if (_rewardCollectTriggered) return;
+        _rewardCollectTriggered = true;
+
         if (rewardCollectBtn != null) rewardCollectBtn.interactable = false;
         AudioManager.Instance?.PlayButtonClick();
 
@@ -592,9 +618,42 @@ public class GameplayHUD : MonoBehaviour
         // Celebratory particles & bubbles on Win Panel
         RewardPresentationController.Instance?.SpawnCelebratoryConfetti(winPanel.transform, 14);
 
+        int worldIndex = SaveManager.GetSelectedWorld();
+        int levelIndex = SaveManager.GetSelectedLevel();
+        WorldConfig activeWorldCfg = WorldConfig.GetConfig(worldIndex);
+        bool isWorldFinalLevel = (levelIndex >= activeWorldCfg.totalLevels - 1);
+        bool isCampaignComplete = (worldIndex >= WorldConfig.TOTAL_WORLDS - 1 && isWorldFinalLevel);
+
+        if (nextLevelBtn != null)
+        {
+            var nextBtnLabel = nextLevelBtn.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (nextBtnLabel != null)
+            {
+                if (isCampaignComplete)
+                    nextBtnLabel.text = "Finish";
+                else if (isWorldFinalLevel && worldIndex + 1 < WorldConfig.TOTAL_WORLDS)
+                    nextBtnLabel.text = "Next World";
+                else
+                    nextBtnLabel.text = "Next Level";
+            }
+        }
+
         if (winMovesText != null)
         {
-            winMovesText.text = $"Solved in {_cachedMoves} moves! ({_cachedStars} ⭐)\n{_cachedRewardBreakdown.TrimEnd()}";
+            string starLabel = _cachedStars == 1 ? "1 Star" : $"{_cachedStars} Stars";
+            if (isCampaignComplete)
+            {
+                winMovesText.text = $"CAMPAIGN COMPLETE! All Worlds & 36 Levels Cleared!\nSolved in {_cachedMoves} moves! ({starLabel})\n{_cachedRewardBreakdown.TrimEnd()}";
+            }
+            else if (isWorldFinalLevel && worldIndex + 1 < WorldConfig.TOTAL_WORLDS)
+            {
+                string nextWorldName = WorldConfig.GetConfig(worldIndex + 1).displayName;
+                winMovesText.text = $"{nextWorldName} Unlocked!\nSolved in {_cachedMoves} moves! ({starLabel})\n{_cachedRewardBreakdown.TrimEnd()}";
+            }
+            else
+            {
+                winMovesText.text = $"Solved in {_cachedMoves} moves! ({starLabel})\n{_cachedRewardBreakdown.TrimEnd()}";
+            }
         }
     }
 
@@ -658,6 +717,8 @@ public class GameplayHUD : MonoBehaviour
     {
         if (failPanel == null) return;
         _isTransitioning = false;
+        _panelHiddenForEnergy = null;
+        HideOutOfEnergyRetryPopup();
         failPanel.SetActive(true);
         failPanel.transform.SetAsLastSibling();
 
@@ -671,14 +732,12 @@ public class GameplayHUD : MonoBehaviour
         if (retryBtn != null)
         {
             retryBtn.interactable = true;
-            retryBtn.onClick.RemoveAllListeners();
-            retryBtn.onClick.AddListener(OnRestartClicked);
+            UIInputGuard.BindButtonSingle(retryBtn, this, nameof(OnRestartClicked), OnRestartClicked);
         }
         if (menuBtn != null)
         {
             menuBtn.interactable = true;
-            menuBtn.onClick.RemoveAllListeners();
-            menuBtn.onClick.AddListener(OnMenuClicked);
+            UIInputGuard.BindButtonSingle(menuBtn, this, nameof(OnMenuClicked), OnMenuClicked);
         }
 
         AudioManager.Instance?.PlayFail();
@@ -691,14 +750,13 @@ public class GameplayHUD : MonoBehaviour
             retryBtn.gameObject.AddComponent<UIGlowPulse>();
         }
 
-        if (failReasonText != null)
-            failReasonText.text = "Move limit reached!\nTry again?";
+        // Preserve user's Scene/Inspector configuration for failReasonText (do not wipe or hide it)
 
         if (undoButton != null)
             undoButton.interactable = false;
     }
 
-    private int CalculateStars(int moves)
+    public int CalculateStars(int moves)
     {
         int levelIndex = SaveManager.GetSelectedLevel();
         int worldIndex = SaveManager.GetSelectedWorld();
@@ -818,7 +876,14 @@ public class GameplayHUD : MonoBehaviour
 
     public void OnPauseClicked()
     {
-        if ((winPanel != null && winPanel.activeSelf) || (failPanel != null && failPanel.activeSelf)) return;
+        if (_isPaused ||
+            (winPanel != null && winPanel.activeSelf) ||
+            (failPanel != null && failPanel.activeSelf) ||
+            (rewardPanel != null && rewardPanel.activeSelf) ||
+            (_retryEnergyDialog != null && _retryEnergyDialog.activeSelf))
+        {
+            return;
+        }
 
         _isPaused = true;
         if (pausePanel != null)
@@ -835,6 +900,8 @@ public class GameplayHUD : MonoBehaviour
 
     public void OnResumeClicked()
     {
+        if (!_isPaused) return;
+
         _isPaused = false;
         Time.timeScale = 1f;
         AudioManager.Instance?.PlayButtonClick();
@@ -869,34 +936,35 @@ public class GameplayHUD : MonoBehaviour
         }
     }
 
-    public void OnUndoClicked() => MoveManager.Instance?.Undo();
+    public void OnUndoClicked()
+    {
+        if (Time.timeScale == 0f || IsAnyBlockingPanelOpen()) return;
+        MoveManager.Instance?.Undo();
+    }
 
     public void OnRestartClicked()
     {
         if (_isTransitioning) return;
+        if (_retryEnergyDialog != null && _retryEnergyDialog.activeSelf) return;
         Time.timeScale = 1f;
         _isPaused = false;
         if (pausePanel != null) pausePanel.SetActive(false);
         AudioManager.Instance?.PlayButtonClick();
         int levelIndex = SaveManager.GetSelectedLevel();
 
-        // If retrying from Fail panel, check and consume energy
-        if (failPanel != null && failPanel.activeSelf)
+        // If retrying from Fail panel (or after InsufficientEnergyDialog closed), check and consume energy
+        if ((failPanel != null && failPanel.activeSelf) || (winPanel != null && winPanel.activeSelf) || _panelHiddenForEnergy != null)
         {
             if (EnergyManager.Instance != null && !EnergyManager.Instance.HasEnoughEnergy(EnergyManager.ENERGY_COST_PER_LEVEL))
             {
-                if (failReasonText != null)
-                {
-                    int cur = EnergyManager.Instance.CurrentEnergy;
-                    string timer = EnergyManager.Instance.GetFormattedTimer();
-                    failReasonText.gameObject.SetActive(true);
-                    failReasonText.color = new Color(1f, 0.92f, 0.25f, 1f);
-                    failReasonText.text = $"Need 5 Energy to retry!\nCurrent: {cur}/30 ({timer})";
-                }
+                _retryPopupFromNextLevel = false;
+                ShowOutOfEnergyRetryPopup();
                 return;
             }
             EnergyManager.Instance?.ConsumeEnergy(EnergyManager.ENERGY_COST_PER_LEVEL);
         }
+
+        HideOutOfEnergyRetryPopup();
 
         _isTransitioning = true;
         if (retryBtn != null) retryBtn.interactable = false;
@@ -932,25 +1000,12 @@ public class GameplayHUD : MonoBehaviour
 
         if (nextLevel < 12)
         {
-            // Energy check
+            // Energy check — show InsufficientEnergyDialog when energy < 5
             if (EnergyManager.Instance != null && !EnergyManager.Instance.HasEnoughEnergy(EnergyManager.ENERGY_COST_PER_LEVEL))
             {
-                // Auto-refill with 50 coins if available so player is not blocked
-                if (SaveManager.SpendCoins(50))
-                {
-                    EnergyManager.Instance.AddEnergy(5);
-                    UpdateCurrencyDisplay();
-                }
-                else
-                {
-                    if (winMovesText != null)
-                    {
-                        int cur = EnergyManager.Instance.CurrentEnergy;
-                        string timer = EnergyManager.Instance.GetFormattedTimer();
-                        winMovesText.text = $"Need 5 Energy to start Level {nextLevel + 1}!\nCurrent: {cur}/30 ({timer}).\nNeed 50 Coins to refill!";
-                    }
-                    return;
-                }
+                _retryPopupFromNextLevel = true;
+                ShowOutOfEnergyRetryPopup();
+                return;
             }
 
             _isTransitioning = true;
@@ -965,18 +1020,19 @@ public class GameplayHUD : MonoBehaviour
         }
         else
         {
-            // Completed world's 12th level -> Unlock and transition to next world if available
+            // Completed world's 12th level -> Transition to next world only if all 12 levels are completed & next world unlocked
             int nextWorld = worldIndex + 1;
-            if (nextWorld < WorldConfig.TOTAL_WORLDS)
+            if (nextWorld < WorldConfig.TOTAL_WORLDS && SaveManager.AreAllLevelsCompleted(worldIndex))
             {
                 SaveManager.UnlockWorld(nextWorld);
                 SaveManager.UnlockLevel(nextWorld, 0);
                 SaveManager.SetSelectedWorld(nextWorld);
                 SaveManager.SetSelectedLevel(0);
             }
-            else
+            else if (nextWorld >= WorldConfig.TOTAL_WORLDS && SaveManager.AreAllLevelsCompleted(worldIndex))
             {
-                // All worlds completed; keep current selection and return to level select
+                // All worlds completed; mark campaign completed and keep current selection
+                SaveManager.SetGameCompleted(true);
                 SaveManager.SetSelectedWorld(worldIndex);
                 SaveManager.SetSelectedLevel(levelIndex);
             }
@@ -986,5 +1042,356 @@ public class GameplayHUD : MonoBehaviour
 
             SceneLoader.LoadScene(SceneLoader.LEVEL_SELECT);
         }
+    }
+
+    private GameObject _panelHiddenForEnergy = null;
+
+    private void ShowOutOfEnergyRetryPopup()
+    {
+        EnsureOutOfEnergyRetryDialogReferences();
+        if (_retryEnergyDialog == null)
+        {
+            CreateOutOfEnergyRetryPopup();
+        }
+        if (_retryEnergyDialog == null) return;
+
+        // Hide Fail/Win panel while InsufficientEnergyDialog is visible so both never overlap
+        _panelHiddenForEnergy = null;
+        if (failPanel != null && failPanel.activeSelf)
+        {
+            _panelHiddenForEnergy = failPanel;
+            failPanel.SetActive(false);
+        }
+        else if (winPanel != null && winPanel.activeSelf)
+        {
+            _panelHiddenForEnergy = winPanel;
+            winPanel.SetActive(false);
+        }
+
+        _retryNotEnoughCoins = false;
+        if (_retryEnergyRefillBtn != null)
+        {
+            _retryEnergyRefillBtn.onClick.RemoveAllListeners();
+            _retryEnergyRefillBtn.onClick.AddListener(OnOutOfEnergyRetryRefillClicked);
+        }
+        if (_retryEnergyCloseBtn != null)
+        {
+            _retryEnergyCloseBtn.onClick.RemoveAllListeners();
+            _retryEnergyCloseBtn.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlayButtonClick();
+                HideOutOfEnergyRetryPopup(restorePreviousPanel: true);
+            });
+        }
+        if (_retryEnergyHeaderCloseBtn != null)
+        {
+            _retryEnergyHeaderCloseBtn.onClick.RemoveAllListeners();
+            _retryEnergyHeaderCloseBtn.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlayButtonClick();
+                HideOutOfEnergyRetryPopup(restorePreviousPanel: true);
+            });
+        }
+
+        _retryEnergyDialog.SetActive(true);
+        _retryEnergyDialog.transform.SetAsLastSibling();
+        UpdateOutOfEnergyRetryText();
+
+        if (_retryEnergyTimerCoroutine != null) StopCoroutine(_retryEnergyTimerCoroutine);
+        _retryEnergyTimerCoroutine = StartCoroutine(OutOfEnergyRetryTimerRoutine());
+    }
+
+    private void EnsureOutOfEnergyRetryDialogReferences()
+    {
+        if (_retryEnergyDialog == null)
+        {
+            var hudObj = GameObject.Find("HUD_Canvas");
+            if (hudObj != null)
+            {
+                var tr = hudObj.transform.Find("InsufficientEnergyDialog");
+                if (tr == null)
+                {
+                    foreach (var child in hudObj.GetComponentsInChildren<Transform>(true))
+                    {
+                        if (child.name == "InsufficientEnergyDialog") { tr = child; break; }
+                    }
+                }
+                if (tr != null) _retryEnergyDialog = tr.gameObject;
+            }
+            if (_retryEnergyDialog == null)
+            {
+                Canvas canvas = failPanel != null ? failPanel.GetComponentInParent<Canvas>() : FindObjectOfType<Canvas>();
+                if (canvas != null)
+                {
+                    var tr = canvas.transform.Find("InsufficientEnergyDialog");
+                    if (tr == null)
+                    {
+                        foreach (var child in canvas.GetComponentsInChildren<Transform>(true))
+                        {
+                            if (child.name == "InsufficientEnergyDialog") { tr = child; break; }
+                        }
+                    }
+                    if (tr != null) _retryEnergyDialog = tr.gameObject;
+                }
+            }
+        }
+
+        if (_retryEnergyDialog != null)
+        {
+            if (_retryEnergyRequiredText == null)
+                _retryEnergyRequiredText = _retryEnergyDialog.transform.Find("DialogCard/InfoContainer/RequiredValue")?.GetComponent<TextMeshProUGUI>();
+            if (_retryEnergyCurrentText == null)
+                _retryEnergyCurrentText = _retryEnergyDialog.transform.Find("DialogCard/InfoContainer/CurrentValue")?.GetComponent<TextMeshProUGUI>();
+            if (_retryEnergyRechargeText == null)
+                _retryEnergyRechargeText = _retryEnergyDialog.transform.Find("DialogCard/InfoContainer/RechargeValue")?.GetComponent<TextMeshProUGUI>();
+            if (_retryEnergyStatusText == null)
+                _retryEnergyStatusText = _retryEnergyDialog.transform.Find("DialogCard/StatusNoticeText")?.GetComponent<TextMeshProUGUI>();
+            if (_retryEnergyStatusText != null && !_hasCachedRetryStatusStyle)
+            {
+                _cachedRetryStatusColor = _retryEnergyStatusText.color;
+                if (!string.IsNullOrEmpty(_retryEnergyStatusText.text))
+                    _cachedRetryStatusText = _retryEnergyStatusText.text;
+                _hasCachedRetryStatusStyle = true;
+            }
+            if (_retryEnergyRefillBtn == null)
+                _retryEnergyRefillBtn = _retryEnergyDialog.transform.Find("DialogCard/RefillButton")?.GetComponent<Button>();
+            if (_retryEnergyCloseBtn == null)
+                _retryEnergyCloseBtn = _retryEnergyDialog.transform.Find("DialogCard/CloseButton")?.GetComponent<Button>();
+            if (_retryEnergyHeaderCloseBtn == null)
+                _retryEnergyHeaderCloseBtn = _retryEnergyDialog.transform.Find("DialogCard/HeaderCloseBtn")?.GetComponent<Button>();
+        }
+    }
+
+    private void HideOutOfEnergyRetryPopup(bool restorePreviousPanel = false)
+    {
+        _retryNotEnoughCoins = false;
+        if (_retryEnergyTimerCoroutine != null)
+        {
+            StopCoroutine(_retryEnergyTimerCoroutine);
+            _retryEnergyTimerCoroutine = null;
+        }
+        if (_retryEnergyDialog != null)
+        {
+            _retryEnergyDialog.SetActive(false);
+        }
+        if (restorePreviousPanel && _panelHiddenForEnergy != null)
+        {
+            _panelHiddenForEnergy.SetActive(true);
+            _panelHiddenForEnergy.transform.SetAsLastSibling();
+        }
+        _panelHiddenForEnergy = null;
+    }
+
+    private void UpdateOutOfEnergyRetryText()
+    {
+        int cur = EnergyManager.Instance != null ? EnergyManager.Instance.CurrentEnergy : 0;
+        string timer = EnergyManager.Instance != null ? EnergyManager.Instance.GetFormattedTimer() : "Full";
+
+        if (_retryEnergyRequiredText != null)
+            _retryEnergyRequiredText.text = $"{EnergyManager.ENERGY_COST_PER_LEVEL} Energy";
+
+        if (_retryEnergyCurrentText != null)
+        {
+            _retryEnergyCurrentText.text = $"{cur} / {EnergyManager.MAX_ENERGY}";
+            _retryEnergyCurrentText.color = cur < EnergyManager.ENERGY_COST_PER_LEVEL
+                ? new Color(1f, 0.45f, 0.45f)
+                : new Color(0.45f, 1f, 0.55f);
+        }
+
+        if (_retryEnergyRechargeText != null)
+        {
+            _retryEnergyRechargeText.text = string.IsNullOrEmpty(timer) ? "Full" : timer;
+        }
+
+        if (_retryEnergyStatusText != null)
+        {
+            if (_retryEnergyRequiredText != null)
+            {
+                if (_retryNotEnoughCoins)
+                {
+                    _retryEnergyStatusText.color = new Color(1f, 0.48f, 0.48f, 1f);
+                    _retryEnergyStatusText.text = "Not enough Coins! Need 50 Coins.";
+                }
+                else
+                {
+                    _retryEnergyStatusText.color = _cachedRetryStatusColor;
+                    _retryEnergyStatusText.text = _cachedRetryStatusText;
+                }
+            }
+            else
+            {
+                if (_retryNotEnoughCoins)
+                {
+                    _retryEnergyStatusText.color = new Color(1f, 0.48f, 0.48f, 1f);
+                    _retryEnergyStatusText.text =
+                        $"Not enough Coins! Need 50 Coins.\n" +
+                        $"Current Energy: {cur} / {EnergyManager.MAX_ENERGY}\n" +
+                        $"Next Recharge: {timer}";
+                }
+                else
+                {
+                    _retryEnergyStatusText.color = new Color(0.92f, 0.97f, 1f, 1f);
+                    _retryEnergyStatusText.text =
+                        $"Need {EnergyManager.ENERGY_COST_PER_LEVEL} Energy to retry!\n" +
+                        $"Current Energy: {cur} / {EnergyManager.MAX_ENERGY}\n" +
+                        $"Next Recharge: {timer}";
+                }
+            }
+        }
+    }
+
+    private System.Collections.IEnumerator OutOfEnergyRetryTimerRoutine()
+    {
+        while (_retryEnergyDialog != null && _retryEnergyDialog.activeSelf)
+        {
+            UpdateOutOfEnergyRetryText();
+            if (EnergyManager.Instance != null && EnergyManager.Instance.HasEnoughEnergy(EnergyManager.ENERGY_COST_PER_LEVEL))
+            {
+                yield break;
+            }
+            yield return new WaitForSecondsRealtime(0.5f);
+        }
+    }
+
+    private bool _retryPopupFromNextLevel = false;
+
+    private void OnOutOfEnergyRetryRefillClicked()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        if (SaveManager.SpendCoins(50))
+        {
+            EnergyManager.Instance?.AddEnergy(5);
+            UpdateCurrencyDisplay();
+            bool fromNext = _retryPopupFromNextLevel;
+            _retryPopupFromNextLevel = false;
+            var prevPanel = _panelHiddenForEnergy;
+            HideOutOfEnergyRetryPopup();
+            _panelHiddenForEnergy = prevPanel;
+            if (EnergyManager.Instance == null || EnergyManager.Instance.HasEnoughEnergy(EnergyManager.ENERGY_COST_PER_LEVEL))
+            {
+                if (fromNext)
+                    OnNextLevelClicked();
+                else
+                    OnRestartClicked();
+            }
+        }
+        else if (_retryEnergyStatusText != null)
+        {
+            _retryNotEnoughCoins = true;
+            UpdateOutOfEnergyRetryText();
+        }
+    }
+
+    private void CreateOutOfEnergyRetryPopup()
+    {
+        Canvas canvas = failPanel != null ? failPanel.GetComponentInParent<Canvas>() : FindObjectOfType<Canvas>();
+        if (canvas == null) return;
+
+        _retryEnergyDialog = new GameObject("OutOfEnergyRetryDialog");
+        _retryEnergyDialog.transform.SetParent(canvas.transform, false);
+        var rootRT = _retryEnergyDialog.AddComponent<RectTransform>();
+        rootRT.anchorMin = Vector2.zero;
+        rootRT.anchorMax = Vector2.one;
+        rootRT.offsetMin = Vector2.zero;
+        rootRT.offsetMax = Vector2.zero;
+
+        var backdrop = _retryEnergyDialog.AddComponent<Image>();
+        backdrop.color = new Color(0.015f, 0.045f, 0.11f, 0.86f);
+        backdrop.raycastTarget = true;
+
+        var cardGO = new GameObject("Card");
+        cardGO.transform.SetParent(_retryEnergyDialog.transform, false);
+        var cardRT = cardGO.AddComponent<RectTransform>();
+        cardRT.anchorMin = new Vector2(0.5f, 0.5f);
+        cardRT.anchorMax = new Vector2(0.5f, 0.5f);
+        cardRT.sizeDelta = new Vector2(760f, 460f);
+        cardRT.anchoredPosition = Vector2.zero;
+
+        var cardImg = cardGO.AddComponent<Image>();
+        cardImg.color = new Color(0.04f, 0.16f, 0.34f, 0.98f);
+        var cardOutline = cardGO.AddComponent<Outline>();
+        cardOutline.effectColor = new Color(0.28f, 0.78f, 1f, 0.90f);
+        cardOutline.effectDistance = new Vector2(3f, -3f);
+
+        var titleGO = new GameObject("TitleText");
+        titleGO.transform.SetParent(cardGO.transform, false);
+        var titleRT = titleGO.AddComponent<RectTransform>();
+        titleRT.anchorMin = new Vector2(0.08f, 0.72f);
+        titleRT.anchorMax = new Vector2(0.92f, 0.93f);
+        titleRT.offsetMin = Vector2.zero;
+        titleRT.offsetMax = Vector2.zero;
+        var titleTMP = titleGO.AddComponent<TextMeshProUGUI>();
+        titleTMP.text = "Out of Energy!";
+        titleTMP.alignment = TextAlignmentOptions.Center;
+        titleTMP.fontSize = 40;
+        titleTMP.fontStyle = FontStyles.Bold;
+        titleTMP.color = new Color(1f, 0.86f, 0.30f, 1f);
+
+        var bodyGO = new GameObject("StatusText");
+        bodyGO.transform.SetParent(cardGO.transform, false);
+        var bodyRT = bodyGO.AddComponent<RectTransform>();
+        bodyRT.anchorMin = new Vector2(0.08f, 0.32f);
+        bodyRT.anchorMax = new Vector2(0.92f, 0.70f);
+        bodyRT.offsetMin = Vector2.zero;
+        bodyRT.offsetMax = Vector2.zero;
+        _retryEnergyStatusText = bodyGO.AddComponent<TextMeshProUGUI>();
+        _retryEnergyStatusText.alignment = TextAlignmentOptions.Center;
+        _retryEnergyStatusText.fontSize = 27;
+        _retryEnergyStatusText.enableWordWrapping = true;
+        _retryEnergyStatusText.color = new Color(0.92f, 0.97f, 1f, 1f);
+
+        var refillBtnGO = new GameObject("RefillButton");
+        refillBtnGO.transform.SetParent(cardGO.transform, false);
+        var refillRT = refillBtnGO.AddComponent<RectTransform>();
+        refillRT.anchorMin = new Vector2(0.08f, 0.08f);
+        refillRT.anchorMax = new Vector2(0.56f, 0.25f);
+        refillRT.offsetMin = Vector2.zero;
+        refillRT.offsetMax = Vector2.zero;
+        var refillImg = refillBtnGO.AddComponent<Image>();
+        refillImg.color = new Color(0.14f, 0.64f, 0.32f, 1f);
+        var refillBtn = refillBtnGO.AddComponent<Button>();
+        var refillTxtGO = new GameObject("Label");
+        refillTxtGO.transform.SetParent(refillBtnGO.transform, false);
+        var refillTxtRT = refillTxtGO.AddComponent<RectTransform>();
+        refillTxtRT.anchorMin = Vector2.zero;
+        refillTxtRT.anchorMax = Vector2.one;
+        refillTxtRT.offsetMin = Vector2.zero;
+        refillTxtRT.offsetMax = Vector2.zero;
+        var refillTMP = refillTxtGO.AddComponent<TextMeshProUGUI>();
+        refillTMP.text = "+5 Energy (50 Coins)";
+        refillTMP.alignment = TextAlignmentOptions.Center;
+        refillTMP.fontSize = 24;
+        refillTMP.fontStyle = FontStyles.Bold;
+        refillTMP.color = Color.white;
+        refillBtn.onClick.AddListener(OnOutOfEnergyRetryRefillClicked);
+
+        var closeBtnGO = new GameObject("CloseButton");
+        closeBtnGO.transform.SetParent(cardGO.transform, false);
+        var closeRT = closeBtnGO.AddComponent<RectTransform>();
+        closeRT.anchorMin = new Vector2(0.60f, 0.08f);
+        closeRT.anchorMax = new Vector2(0.92f, 0.25f);
+        closeRT.offsetMin = Vector2.zero;
+        closeRT.offsetMax = Vector2.zero;
+        var closeImg = closeBtnGO.AddComponent<Image>();
+        closeImg.color = new Color(0.18f, 0.44f, 0.74f, 1f);
+        var closeBtn = closeBtnGO.AddComponent<Button>();
+        var closeTxtGO = new GameObject("Label");
+        closeTxtGO.transform.SetParent(closeBtnGO.transform, false);
+        var closeTxtRT = closeTxtGO.AddComponent<RectTransform>();
+        closeTxtRT.anchorMin = Vector2.zero;
+        closeTxtRT.anchorMax = Vector2.one;
+        closeTxtRT.offsetMin = Vector2.zero;
+        closeTxtRT.offsetMax = Vector2.zero;
+        var closeTMP = closeTxtGO.AddComponent<TextMeshProUGUI>();
+        closeTMP.text = "Close";
+        closeTMP.alignment = TextAlignmentOptions.Center;
+        closeTMP.fontSize = 24;
+        closeTMP.fontStyle = FontStyles.Bold;
+        closeTMP.color = Color.white;
+        closeBtn.onClick.AddListener(() =>
+        {
+            AudioManager.Instance?.PlayButtonClick();
+            HideOutOfEnergyRetryPopup();
+        });
     }
 }

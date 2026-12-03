@@ -166,3 +166,60 @@ public class UIButtonFeedback : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
     }
 }
+
+/// <summary>
+/// Shared UI button deduplication and gameplay-vs-UI/modal input guard helpers.
+/// </summary>
+public static class UIInputGuard
+{
+    /// <summary>
+    /// Binds a button click listener once without duplicating existing Inspector persistent m_OnClick calls.
+    /// </summary>
+    public static void BindButtonSingle(Button btn, Object target, string methodName, UnityEngine.Events.UnityAction action)
+    {
+        if (btn == null || action == null) return;
+
+        btn.onClick.RemoveAllListeners();
+
+        int persistentCount = btn.onClick.GetPersistentEventCount();
+        for (int i = 0; i < persistentCount; i++)
+        {
+            if (btn.onClick.GetPersistentTarget(i) == target &&
+                btn.onClick.GetPersistentMethodName(i) == methodName)
+            {
+                return;
+            }
+        }
+
+        btn.onClick.AddListener(action);
+    }
+
+    /// <summary>
+    /// Returns true if mouse pointer or any active touch is currently over a UI element.
+    /// </summary>
+    public static bool IsPointerOverUI()
+    {
+        if (EventSystem.current == null) return false;
+        if (EventSystem.current.IsPointerOverGameObject()) return true;
+
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            if (EventSystem.current.IsPointerOverGameObject(Input.GetTouch(i).fingerId))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Returns true when world-space tile/obstacle/valve input must be ignored
+    /// (paused, blocking modal/panel active, game over, or pointer/touch over UI).
+    /// </summary>
+    public static bool IsWorldInputBlocked(bool allowWhenPaused = false)
+    {
+        if (!allowWhenPaused && Time.timeScale == 0f) return true;
+        if (GameplayHUD.IsGameplayBlocked) return true;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return true;
+        if (IsPointerOverUI()) return true;
+        return false;
+    }
+}

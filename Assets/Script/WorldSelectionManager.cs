@@ -25,15 +25,26 @@ public class WorldSelectionManager : MonoBehaviour
     [SerializeField] private Button backButton;
 
     private static readonly string[] WORLD_NAMES = { "Coral Reef", "Deep Ocean", "Lost City" };
+    private bool _hasStarted = false;
 
     private void Start()
     {
-        if (backButton != null)
-            backButton.onClick.AddListener(OnBackClicked);
+        UIInputGuard.BindButtonSingle(backButton, this, nameof(OnBackClicked), OnBackClicked);
         UpdateWorldCards();
         UIButtonFeedback.AttachRecursively(transform);
         AudioManager.Instance?.PlayMenuMusic();
+        _hasStarted = true;
     }
+
+    private void OnEnable()
+    {
+        if (_hasStarted)
+        {
+            UpdateWorldCards();
+        }
+    }
+
+    public void RefreshWorldCards() => UpdateWorldCards();
 
     private void UpdateWorldCards()
     {

@@ -3,12 +3,11 @@
 # CurrentBoosters (-15 PSI), OxygenLeaks (locked tile + -15 PSI), RouteDiversions, TremorZones, Beacons, and Darkness.
 
 DEEP_OCEAN_SPECS = [
-    # L01: Abyssal Conduit (Easy-Moderate) - First Pressure Head Challenge (P:8)
-    # Src (0,3), Snk (8,1). PressureGate(P:8) at (5,2).
-    # Direct path (0,3)->(3,3)->(3,2)->(5,2) has only P=6 < 8 (FAILS!).
-    # Must climb to row 4: (0,3)->(1,3)->(1,4)->(2,4)->(3,4)->(4,4)->(4,3)->(4,2)->(5,2) [P=8] -> (6,2)->(6,1)->(8,1)!
+    # L01: Abyssal Conduit (Hard) - Pressure Head Challenge (P:10) & Closed Valve
+    # Src (0,3), Snk (8,1). PressureGate(P:10) at (5,2).
+    # Short drop (1,3)->(2,3)->(2,2)->(3,2) is blocked by BreakableRock(2,3) & arrives P=6 < 10.
     {
-        'levelNumber': 1, 'levelName': 'Abyssal Conduit', 'difficulty': 'Moderate',
+        'levelNumber': 1, 'levelName': 'Abyssal Conduit', 'difficulty': 'Hard',
         'activeCreature': 0, 'abilityUses': 0,
         'sourceCell': (0, 3), 'sinkCell': (8, 1),
         'abyssalDarkness': 0.15,
@@ -16,19 +15,23 @@ DEEP_OCEAN_SPECS = [
             [(0, 3), (1, 3), (1, 4), (2, 4), (3, 4), (4, 4), (4, 3), (3, 3), (3, 2), (4, 2), (5, 2), (6, 2), (6, 1), (7, 1), (8, 1)],
         ],
         'decoy_paths': [
-            [(1, 3), (2, 3), (2, 2), (3, 2)],  # Short 4-pipe drop to (3,2) -> arrives at (5,2) with P=6 < 10!
-            [(4, 4), (5, 4), (6, 4), (7, 4), (7, 3)],  # Upper dead-end
+            [(1, 3), (2, 3), (2, 2), (3, 2)],
+            [(4, 4), (5, 4), (5, 3), (6, 3), (6, 4), (7, 4), (7, 3)],
         ],
-        'valves': [],
+        'valves': [
+            {'gridPos': (4, 3), 'valveType': 'OnOff', 'isInitiallyOpen': False, 'allowedDirection': 3},
+        ],
         'gates': [
             {'gridPos': (5, 2), 'gateType': 'PressureGate', 'isInitiallyOpen': False, 'requiredPressure': 10},
+            {'gridPos': (2, 3), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
+            {'gridPos': (5, 4), 'gateType': 'ElectricGate', 'isInitiallyOpen': False},
         ],
         'boosters': [],
         'oxygenLeaks': [],
         'diversions': [],
         'tremors': [],
         'beacons': [],
-        'scramble_choices': [3],
+        'scramble_choices': [2, 3, 3],
         'margin': 2,
     },
 
@@ -78,12 +81,17 @@ DEEP_OCEAN_SPECS = [
             [(0, 2), (1, 2), (2, 2), (3, 2), (3, 1), (3, 0), (4, 0), (5, 0), (5, 1), (5, 2), (5, 3), (5, 4), (6, 4), (7, 4), (7, 3), (7, 2), (8, 2)],
         ],
         'decoy_paths': [
-            [(2, 2), (2, 3), (3, 3), (4, 3), (4, 2)],  # Looks like upper arch, blocked from entering (3,2) from Up? Wait: (3,2) blocks exit Up(0)! Let's put InkedHazard at (4,3) + gap!
-            [(5, 1), (6, 1), (6, 2)],                  # Tempting short cut blocked by BreakableRock at (6,2) (Octopus can't break!)
+            [(2, 2), (2, 3), (3, 3), (4, 3), (5, 3)],  # Tempting upper bridge across row 3, blocked at (2,2) by North Thermal Vent!
+            [(4, 2), (5, 2), (6, 2)],                  # Creates Cross at (5,2)! Blocked West by ElectricGate(4,2) & East by Rock(6,2)
+            [(5, 1), (6, 1)],
         ],
-        'valves': [],
+        'valves': [
+            {'gridPos': (5, 1), 'valveType': 'Directional', 'isInitiallyOpen': True, 'allowedDirection': 2},  # Needs -> 0 (+2 moves)
+        ],
         'gates': [
-            {'gridPos': (4, 3), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},
+            {'gridPos': (4, 3), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},   # Bait Octopus trap!
+            {'gridPos': (7, 3), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},   # Mandatory Octopus target!
+            {'gridPos': (4, 2), 'gateType': 'ElectricGate', 'isInitiallyOpen': False},
             {'gridPos': (6, 2), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
         ],
         'boosters': [
@@ -93,14 +101,14 @@ DEEP_OCEAN_SPECS = [
             {'gridPos': (5, 3), 'pressureLoss': 15.0, 'tapsToRepair': 1, 'isConcealed': False},
         ],
         'diversions': [
-            {'gridPos': (3, 2), 'restrictedDirection': 0, 'hazardName': 'North Thermal Vent'},
+            {'gridPos': (2, 2), 'restrictedDirection': 0, 'hazardName': 'North Thermal Vent'},
             {'gridPos': (5, 2), 'restrictedDirection': 1, 'hazardName': 'East Thermal Fissure'},
         ],
         'tremors': [],
         'beacons': [
             {'gridPos': (5, 4), 'beaconName': 'Abyssal Sanctuary Beacon'},
         ],
-        'scramble_choices': [2, 3],
+        'scramble_choices': [1, 2],
         'margin': 2,
     },
 
@@ -150,6 +158,7 @@ DEEP_OCEAN_SPECS = [
         ],
         'decoy_paths': [
             [(2, 3), (3, 3), (4, 3)],
+            [(1, 2), (2, 2), (3, 2)],  # Creates Cross at (2,2)! Sealed by ElectricGate(1,2) & BreakableRock(3,2)
             [(4, 1), (5, 1), (6, 1)],
         ],
         'valves': [
@@ -158,6 +167,8 @@ DEEP_OCEAN_SPECS = [
         ],
         'gates': [
             {'gridPos': (3, 3), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
+            {'gridPos': (1, 2), 'gateType': 'ElectricGate', 'isInitiallyOpen': False},
+            {'gridPos': (3, 2), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},
             {'gridPos': (5, 1), 'gateType': 'BreakableRock', 'isInitiallyOpen': False},  # Unclearable by Octopus!
             {'gridPos': (6, 2), 'gateType': 'InkedHazard', 'isInitiallyOpen': False},    # True Octopus target!
             {'gridPos': (4, 2), 'gateType': 'PressureLockGate', 'isInitiallyOpen': False, 'minPressure': 42.0, 'maxPressure': 70.0},
@@ -171,7 +182,7 @@ DEEP_OCEAN_SPECS = [
         'diversions': [],
         'tremors': [],
         'beacons': [],
-        'scramble_choices': [2, 3],
+        'scramble_choices': [1, 2],
         'margin': 2,
     },
 
@@ -215,33 +226,37 @@ DEEP_OCEAN_SPECS = [
         'margin': 2,
     },
 
-    # L07: Submarine Bypass (Hard) - Double PressureGate Cascade (P:6 then P:13)
-    # Src (0,3), Snk (8,1). Two PressureGates in series!
-    # Gate 1 at (3,3) requires P:6 (forces detour down row 2 -> up to (3,3)!).
-    # Gate 2 at (6,1) requires P:13 (forces climbing up to row 4 at (5,4) before dropping to (6,1)!).
+    # L07: Submarine Bypass (Very Hard) - Double PressureGate (P:7, P:15), Mandatory Jellyfish & Distinct Ridge Route
+    # Src (0,2), Snk (8,4). Jellyfish (1 use) mandatory at ElectricGate(6,4); bait ElectricGate(4,2) softlocks if cleared!
     {
         'levelNumber': 7, 'levelName': 'Submarine Bypass', 'difficulty': 'Hard',
         'activeCreature': 3, 'abilityUses': 1,
-        'sourceCell': (0, 3), 'sinkCell': (8, 1),
+        'sourceCell': (0, 2), 'sinkCell': (8, 4),
         'abyssalDarkness': 0.45,
         'true_paths': [
-            [(0, 3), (1, 3), (1, 2), (1, 1), (2, 1), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (5, 4), (6, 4), (6, 3), (5, 3), (5, 2), (5, 1), (6, 1), (7, 1), (8, 1)],
+            [(0, 2), (1, 2), (1, 3), (1, 4), (2, 4), (3, 4), (3, 3), (3, 2), (3, 1), (4, 1), (4, 0), (5, 0), (5, 1), (5, 2), (5, 3), (6, 3), (6, 4), (7, 4), (8, 4)],
         ],
         'decoy_paths': [
-            [(1, 3), (2, 3)],                                  # Direct P=2 shortcut fails P:6 at (3,3)!
-            [(3, 3), (4, 3), (4, 2), (4, 1), (5, 1)],          # Mid-board drop arrives at (6,1) with P=11 < 13!
+            [(1, 2), (2, 2), (3, 2)],                                  # Direct P=2 shortcut fails P:7 at (3,2)!
+            [(3, 2), (4, 2), (5, 2), (6, 2), (6, 3)],                  # Mid-board Cross(5,2) fails P:15 & sealed by Rock(6,2)!
+            [(4, 2), (4, 3), (4, 4), (5, 4)],                          # Upper-center bait loop sealed by ElectricGate(4,2)
         ],
-        'valves': [],
+        'valves': [
+            {'gridPos': (1, 3), 'valveType': 'OnOff', 'isInitiallyOpen': False, 'allowedDirection': 0},
+            {'gridPos': (5, 1), 'valveType': 'Directional', 'isInitiallyOpen': True, 'allowedDirection': 2},  # Needs -> 0 (+2 moves)
+        ],
         'gates': [
-            {'gridPos': (3, 3), 'gateType': 'PressureGate', 'isInitiallyOpen': False, 'requiredPressure': 7},
-            {'gridPos': (6, 1), 'gateType': 'PressureGate', 'isInitiallyOpen': False, 'requiredPressure': 15},
-            {'gridPos': (4, 2), 'gateType': 'ElectricGate', 'isInitiallyOpen': False, 'isConcealed': True},
+            {'gridPos': (3, 2), 'gateType': 'PressureGate', 'isInitiallyOpen': False, 'requiredPressure': 7},
+            {'gridPos': (6, 3), 'gateType': 'PressureGate', 'isInitiallyOpen': False, 'requiredPressure': 15},
+            {'gridPos': (4, 2), 'gateType': 'ElectricGate', 'isInitiallyOpen': False, 'isConcealed': True},  # Bait!
+            {'gridPos': (6, 4), 'gateType': 'ElectricGate', 'isInitiallyOpen': False, 'isConcealed': True},  # Mandatory Jellyfish target!
+            {'gridPos': (6, 2), 'gateType': 'BreakableRock', 'isInitiallyOpen': False, 'isConcealed': True},
         ],
         'boosters': [
-            {'gridPos': (4, 4), 'boostDirection': 1, 'pressureRelief': 15.0},
+            {'gridPos': (2, 4), 'boostDirection': 1, 'pressureRelief': 15.0},
         ],
         'oxygenLeaks': [
-            {'gridPos': (5, 2), 'pressureLoss': 15.0, 'tapsToRepair': 2, 'isConcealed': False},
+            {'gridPos': (4, 0), 'pressureLoss': 15.0, 'tapsToRepair': 2, 'isConcealed': False},  # Non-Cross Elbow requiring rotation!
         ],
         'diversions': [],
         'tremors': [],
@@ -250,8 +265,8 @@ DEEP_OCEAN_SPECS = [
         'margin': 2,
     },
 
-    # L08: Hydrostatic Rift (Hard) - Twin Hydrothermal Vents & Directional Check Matrix
-    # Src (0,2), Snk (8,3). Octopus (1 use). Two RouteDiversions + Two misaligned Directional Valves + Concealed Ink/Leak.
+    # L08: Hydrostatic Rift (Expert) - Cross-Rift Vents & Directional Check Matrix
+    # Src (0,2), Snk (8,3). Octopus (1 use). Cross at (4,3) + Two RouteDiversions + Two misaligned Directional Valves.
     {
         'levelNumber': 8, 'levelName': 'Hydrostatic Rift', 'difficulty': 'Hard',
         'activeCreature': 2, 'abilityUses': 1,
@@ -263,6 +278,7 @@ DEEP_OCEAN_SPECS = [
         'decoy_paths': [
             [(1, 2), (2, 2), (2, 3), (2, 4), (3, 4), (4, 4)],  # Blocked by RouteDiversion at (2,2) forbidding Up + BreakableRock(3,4)!
             [(3, 0), (4, 0), (5, 0), (6, 0), (6, 1), (6, 2)],  # Bottom right decoy blocked by ElectricGate(5,0) & stopped below (6,3)
+            [(3, 3), (4, 3), (5, 3)],                          # Creates Cross at (4,3)! Blocked by BreakableRock(3,3) & ElectricGate(5,3)!
         ],
         'valves': [
             {'gridPos': (3, 1), 'valveType': 'Directional', 'isInitiallyOpen': True, 'allowedDirection': 2},  # Needs -> 0 (+2 moves)
@@ -271,6 +287,8 @@ DEEP_OCEAN_SPECS = [
         ],
         'gates': [
             {'gridPos': (3, 4), 'gateType': 'BreakableRock', 'isInitiallyOpen': False, 'isConcealed': True},
+            {'gridPos': (3, 3), 'gateType': 'BreakableRock', 'isInitiallyOpen': False, 'isConcealed': True},
+            {'gridPos': (5, 3), 'gateType': 'ElectricGate', 'isInitiallyOpen': False, 'isConcealed': True},
             {'gridPos': (5, 0), 'gateType': 'ElectricGate', 'isInitiallyOpen': False, 'isConcealed': True},
             {'gridPos': (4, 3), 'gateType': 'InkedHazard', 'isInitiallyOpen': False, 'isConcealed': True},
         ],
@@ -287,11 +305,11 @@ DEEP_OCEAN_SPECS = [
             {'gridPos': (4, 4), 'beaconName': 'Rift Beacon'},
         ],
         'scramble_choices': [1, 2],
-        'margin': 2,
+        'margin': 1,
     },
 
-    # L09: Midnight Trench (Hard) - High Darkness Twin-Beacon Switchback (P:12)
-    # Src (0,4), Snk (8,0). Turtle (1 use), Darkness 0.60, 2 Beacons, Concealed Leak (taps=3), PressureGate(P:13).
+    # L09: Midnight Trench (Expert) - High Darkness Twin-Beacon Switchback (P:16) & Cross-Trench
+    # Src (0,4), Snk (8,0). Turtle (1 use), Darkness 0.60, 2 Beacons, Concealed Leak (taps=3), PressureGate(P:16).
     {
         'levelNumber': 9, 'levelName': 'Midnight Trench', 'difficulty': 'Hard',
         'activeCreature': 1, 'abilityUses': 1,
@@ -301,23 +319,26 @@ DEEP_OCEAN_SPECS = [
             [(0, 4), (1, 4), (2, 4), (2, 3), (1, 3), (1, 2), (1, 1), (1, 0), (2, 0), (3, 0), (3, 1), (3, 2), (4, 2), (5, 2), (5, 1), (5, 0), (6, 0), (7, 0), (8, 0)],
         ],
         'decoy_paths': [
-            [(2, 4), (3, 4), (4, 4), (4, 3), (4, 2)],          # Upper shortcut reaches (5,2)->(5,0)->(6,0) with only P=10 < 16!
-            [(3, 0), (4, 0), (5, 0)],                          # Bottom shortcut fails P:16!
-            [(5, 2), (6, 2), (6, 1)],
+            [(2, 4), (3, 4), (4, 4), (4, 3)],
+            [(3, 0), (4, 0)],                                  # Lower dead-end bait left of (5,0)
+            [(5, 3), (5, 2), (6, 2), (6, 1)],                  # Creates Cross at (5,2)! Sealed by ElectricGate(5,3) & InkedHazard(6,2)
         ],
         'valves': [
             {'gridPos': (3, 1), 'valveType': 'OnOff', 'isInitiallyOpen': False, 'allowedDirection': 0},
+            {'gridPos': (3, 2), 'valveType': 'Directional', 'isInitiallyOpen': True, 'allowedDirection': 3},  # Needs -> 1 (+2 moves)
         ],
         'gates': [
             {'gridPos': (6, 0), 'gateType': 'PressureGate', 'isInitiallyOpen': False, 'requiredPressure': 16},
             {'gridPos': (4, 3), 'gateType': 'InkedHazard', 'isInitiallyOpen': False, 'isConcealed': True},
+            {'gridPos': (6, 2), 'gateType': 'InkedHazard', 'isInitiallyOpen': False, 'isConcealed': True},
+            {'gridPos': (5, 3), 'gateType': 'ElectricGate', 'isInitiallyOpen': False, 'isConcealed': True},
             {'gridPos': (5, 1), 'gateType': 'BreakableRock', 'isInitiallyOpen': False, 'isConcealed': True},
         ],
         'boosters': [
             {'gridPos': (1, 1), 'boostDirection': 2, 'pressureRelief': 15.0},
         ],
         'oxygenLeaks': [
-            {'gridPos': (5, 2), 'pressureLoss': 15.0, 'tapsToRepair': 3, 'isConcealed': True},
+            {'gridPos': (2, 3), 'pressureLoss': 15.0, 'tapsToRepair': 3, 'isConcealed': True},
         ],
         'diversions': [],
         'tremors': [],
@@ -326,7 +347,7 @@ DEEP_OCEAN_SPECS = [
             {'gridPos': (5, 0), 'beaconName': 'East Trench Beacon'},
         ],
         'scramble_choices': [1, 2],
-        'margin': 2,
+        'margin': 1,
     },
 
     # L10: Twisting Abyss (Very Hard) - 17-Hop Head Accumulator (P:17) & Tremor Surge
@@ -425,6 +446,7 @@ DEEP_OCEAN_SPECS = [
         ],
         'decoy_paths': [
             [(1, 3), (2, 3)],
+            [(3, 2), (4, 2), (5, 2)],  # Creates Cross at (4,2)! Sealed at (3,2) by BreakableRock!
             [(4, 3), (5, 3), (5, 2), (5, 1), (6, 1)],
         ],
         'valves': [
@@ -436,6 +458,7 @@ DEEP_OCEAN_SPECS = [
         'gates': [
             {'gridPos': (3, 0), 'gateType': 'PressureLockGate', 'isInitiallyOpen': False, 'minPressure': 45.0, 'maxPressure': 76.0},
             {'gridPos': (6, 1), 'gateType': 'PressureGate', 'isInitiallyOpen': False, 'requiredPressure': 22},
+            {'gridPos': (3, 2), 'gateType': 'BreakableRock', 'isInitiallyOpen': False, 'isConcealed': True},
             {'gridPos': (5, 3), 'gateType': 'InkedHazard', 'isInitiallyOpen': False, 'isConcealed': True},
             {'gridPos': (5, 1), 'gateType': 'BreakableRock', 'isInitiallyOpen': False, 'isConcealed': True},
             {'gridPos': (6, 3), 'gateType': 'ElectricGate', 'isInitiallyOpen': False, 'isConcealed': True},
@@ -456,6 +479,6 @@ DEEP_OCEAN_SPECS = [
         'beacons': [
             {'gridPos': (6, 4), 'beaconName': 'Sanctuary Trench Beacon'},
         ],
-        'margin': 2,
+        'margin': 1,
     },
 ]

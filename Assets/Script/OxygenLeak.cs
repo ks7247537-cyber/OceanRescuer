@@ -88,8 +88,15 @@ public class OxygenLeak : MonoBehaviour
         }
     }
 
+    private bool _hasShownLeakWarning = false;
+
     private void OnDisable()
     {
+        if (_bubbleAnimCoroutine != null)
+        {
+            StopCoroutine(_bubbleAnimCoroutine);
+            _bubbleAnimCoroutine = null;
+        }
         if (DeepOceanPressureManager.Instance != null)
         {
             DeepOceanPressureManager.Instance.UnregisterLeak(this);
@@ -114,7 +121,7 @@ public class OxygenLeak : MonoBehaviour
             box.size = new Vector2(0.9f, 0.9f);
             box.isTrigger = true;
         }
-        transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+        transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
         // 1. DamageOverlay (Crack / Fissure)
         if (damageOverlay == null)
@@ -221,9 +228,15 @@ public class OxygenLeak : MonoBehaviour
                 feedbackText = fbObj.GetComponent<TextMeshPro>();
             }
         }
-        feedbackText.fontSize = 2.4f;
+        feedbackText.transform.localScale = Vector3.one / 0.22f;
+        feedbackText.transform.localPosition = new Vector3(0f, 0.45f / 0.22f, -0.2f);
+        feedbackText.fontSize = 2.0f;
         feedbackText.fontStyle = FontStyles.Bold;
         feedbackText.alignment = TextAlignmentOptions.Center;
+        feedbackText.enableWordWrapping = false;
+        feedbackText.overflowMode = TextOverflowModes.Overflow;
+        feedbackText.outlineWidth = 0.28f;
+        feedbackText.outlineColor = new Color32(4, 16, 40, 245);
         feedbackText.sortingOrder = 22;
         feedbackText.gameObject.SetActive(false);
     }
@@ -231,13 +244,15 @@ public class OxygenLeak : MonoBehaviour
     private void Update()
     {
         if (SaveManager.GetSelectedWorld() != 1) return;
+        if (Time.timeScale == 0f) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         HandleTouchInput();
 
         // Check if leak flow state changed
-        if (Time.unscaledTime - _lastEvaluateTime > 0.25f)
+        if (Time.time - _lastEvaluateTime > 0.25f)
         {
-            _lastEvaluateTime = Time.unscaledTime;
+            _lastEvaluateTime = Time.time;
             EvaluateLeakState();
         }
     }
@@ -245,6 +260,7 @@ public class OxygenLeak : MonoBehaviour
     private void HandleTouchInput()
     {
         if (_isRepaired) return;
+        if (UIInputGuard.IsWorldInputBlocked()) return;
 
         if (Input.touchCount > 0)
         {
@@ -282,12 +298,14 @@ public class OxygenLeak : MonoBehaviour
 
     private void OnTileTapped()
     {
+        if (Time.timeScale == 0f) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
         if (Time.frameCount == _lastTapFrame) return;
         _lastTapFrame = Time.frameCount;
 
         if (_isRepaired)
         {
-            ShowFloatingFeedback("<color=#00FFFF>🔧 SECURED</color>");
+            ShowFloatingFeedback("<color=#5CE1E6>SECURED</color>");
             return;
         }
 
@@ -302,7 +320,7 @@ public class OxygenLeak : MonoBehaviour
         else
         {
             AudioManager.Instance?.PlayButtonClick();
-            ShowFloatingFeedback($"<color=#38BDF8>🔧 {_currentTaps}/{tapsToRepair}</color>");
+            ShowFloatingFeedback($"<color=#38BDF8>REPAIR {_currentTaps}/{tapsToRepair}</color>");
         }
     }
 
@@ -328,7 +346,7 @@ public class OxygenLeak : MonoBehaviour
         UpdateVisuals(immediate: false);
 
         AudioManager.Instance?.PlayWaterFlow();
-        ShowFloatingFeedback("<color=#00FFFF>🔧 SEALED</color>");
+        ShowFloatingFeedback("<color=#5CE1E6>SEALED</color>");
 
         // Inform DeepOceanPressureManager to remove pressure penalty immediately
         if (DeepOceanPressureManager.Instance != null)
@@ -354,6 +372,12 @@ public class OxygenLeak : MonoBehaviour
                 _bubbleAnimCoroutine = StartCoroutine(AnimateBubblesRoutine());
             }
             if (warningGlow != null) warningGlow.gameObject.SetActive(true);
+            if (!_hasShownLeakWarning)
+            {
+                _hasShownLeakWarning = true;
+                ShowFloatingFeedback($"<color=#FF8844>LEAK! -{Mathf.RoundToInt(pressureLoss)} PSI</color>");
+                DeepOceanPressureManager.Instance?.EvaluatePressure();
+            }
         }
         else
         {
@@ -379,18 +403,24 @@ public class OxygenLeak : MonoBehaviour
             if (warningGlow != null) warningGlow.gameObject.SetActive(false);
             if (damageOverlay != null)
             {
-                damageOverlay.color = new Color(crackColor.r, crackColor.g, crackColor.b, 0.3f);
+                damageOverlay.gameObject.SetActive(false);
             }
             if (repairPatch != null)
             {
                 repairPatch.gameObject.SetActive(true);
-                repairPatch.color = repairPatchColor;
+                repairPatch.sprite = Resources.Load<Sprite>("Sprites/icon_unlocked") ?? repairPatch.sprite;
+                repairPatch.color = new Color(0.2f, 1.0f, 0.45f, 1f);
+                repairPatch.transform.localScale = Vector3.one * 1.4f;
             }
         }
         else
         {
             if (repairPatch != null) repairPatch.gameObject.SetActive(false);
-            if (damageOverlay != null) damageOverlay.color = crackColor;
+            if (damageOverlay != null)
+            {
+                damageOverlay.gameObject.SetActive(true);
+                damageOverlay.color = crackColor;
+            }
             EvaluateLeakState();
         }
     }

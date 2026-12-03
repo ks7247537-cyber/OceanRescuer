@@ -113,10 +113,10 @@ public class AbyssalDarknessController : MonoBehaviour
             }
         }
 
-        // Position slightly in front of background/pipes, behind UI canvas (Z = -0.15f)
-        vignetteRenderer.transform.localPosition = new Vector3(0f, 0f, -0.15f);
+        // Position behind interactive pipes/valves/obstacles (sortingOrder >= 5), ahead of background
+        vignetteRenderer.transform.localPosition = new Vector3(0f, 0f, -0.05f);
         vignetteRenderer.transform.localScale = new Vector3(22f, 13f, 1f); // Covers 1920x1080 orthographic viewport
-        vignetteRenderer.sortingOrder = 6; // Between pipe layer (0) and HUD UI (100+)
+        vignetteRenderer.sortingOrder = 3; // Behind pipes/obstacles/locks so nothing gets dimmed or blurry
 
         if (vignetteRenderer.sprite == null)
         {
@@ -178,7 +178,7 @@ public class AbyssalDarknessController : MonoBehaviour
         var sr = spotObj.AddComponent<SpriteRenderer>();
         sr.sprite = GenerateRadialGlowSprite();
         sr.color = glowColor;
-        sr.sortingOrder = 5;
+        sr.sortingOrder = 2;
 
         _spotlights.Add(spotObj.transform);
     }

@@ -181,15 +181,6 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: 0
-  - gridPos: {x: 6, y: 4}
-    gateType: 3
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 1
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
   - gridPos: {x: 5, y: 2}
     gateType: 2
     isInitiallyOpen: 0
@@ -199,10 +190,7 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: 0
-  boosters:
-  - gridPos: {x: 2, y: 1}
-    boostDirection: 2
-    pressureRelief: 15.0
+  boosters: []
   oxygenLeaks:
   - gridPos: {x: 4, y: 1}
     pressureLoss: 15.0
@@ -219,9 +207,7 @@ MonoBehaviour:
   - gridPos: {x: 7, y: 3}
     restrictedDirection: 2
     hazardName: Abyssal Thermal Plume
-  beacons:
-  - gridPos: {x: 3, y: 0}
-    beaconName: Abyss Floor Beacon
+  beacons: []
   ancientRunes: []
   energyRelics: []
   ancientSeals: []

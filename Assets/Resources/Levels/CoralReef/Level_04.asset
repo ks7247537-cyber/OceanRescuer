@@ -185,15 +185,6 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: 0
-  - gridPos: {x: 4, y: 3}
-    gateType: 2
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 0
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
   boosters: []
   oxygenLeaks: []
   abyssalDarkness: 0

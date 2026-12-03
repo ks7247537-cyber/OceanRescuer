@@ -291,29 +291,75 @@ public class DeepOceanPressureHUD : MonoBehaviour
             pressureValueText.color = _initialValueTextColor;
         }
 
-        // 4. Update Pressure State Description
+        // 4. Update Pressure State Description (include active PressureLockGate safe window if present)
+        float minSafe = 35f;
+        float maxSafe = 75f;
+        bool hasWindow = DeepOceanPressureManager.Instance != null
+                      && DeepOceanPressureManager.Instance.TryGetActivePressureWindow(out minSafe, out maxSafe);
+        bool outOfRange = hasWindow && (_displayedPressure < minSafe || _displayedPressure > maxSafe);
+
         if (pressureStateText != null)
         {
-            pressureStateText.text = GetStateDescription(_currentState);
-            pressureStateText.color = GetStateColor(_currentState);
+            if (hasWindow)
+            {
+                if (_displayedPressure < minSafe)
+                    pressureStateText.text = $"<color=#00C8FF>LOW (<{minSafe:F0} PSI)</color>";
+                else if (_displayedPressure > maxSafe)
+                    pressureStateText.text = $"<color=#FF3333>HIGH (>{maxSafe:F0} PSI)</color>";
+                else
+                    pressureStateText.text = $"<color=#33FF88>SAFE ({minSafe:F0}-{maxSafe:F0})</color>";
+            }
+            else
+            {
+                pressureStateText.text = GetStateDescription(_currentState);
+                pressureStateText.color = GetStateColor(_currentState);
+            }
         }
 
         // 5. Update Warning Icon & Feedback
-        bool isWarning = _currentState == DeepOceanPressureManager.PressureState.Warning || _currentState == DeepOceanPressureManager.PressureState.High;
+        bool isWarning = _currentState == DeepOceanPressureManager.PressureState.Warning
+                      || _currentState == DeepOceanPressureManager.PressureState.High
+                      || outOfRange;
         if (pressureWarningIcon != null)
         {
             pressureWarningIcon.gameObject.SetActive(isWarning);
             if (isWarning)
             {
-                pressureWarningIcon.color = (_currentState == DeepOceanPressureManager.PressureState.Warning)
+                pressureWarningIcon.color = (_currentState == DeepOceanPressureManager.PressureState.Warning || (hasWindow && _displayedPressure > maxSafe))
                     ? warningColor
-                    : highColor;
+                    : (_displayedPressure < minSafe ? lowColor : highColor);
             }
         }
 
-        if (pressureFeedbackEffect != null)
+        if (pressureFeedbackEffect != null && !_isPulsingFeedback)
         {
             pressureFeedbackEffect.SetActive(isWarning);
+        }
+    }
+
+    private bool _isPulsingFeedback = false;
+    private Coroutine _pulseFeedbackCoroutine;
+
+    /// <summary>
+    /// Briefly flashes the pressure HUD when a valve, leak repair, or current booster alters PSI.
+    /// </summary>
+    public void TriggerPulseFeedback()
+    {
+        if (!gameObject.activeInHierarchy) return;
+        if (_pulseFeedbackCoroutine != null) StopCoroutine(_pulseFeedbackCoroutine);
+        _pulseFeedbackCoroutine = StartCoroutine(PulseFeedbackRoutine());
+    }
+
+    private IEnumerator PulseFeedbackRoutine()
+    {
+        _isPulsingFeedback = true;
+        if (pressureFeedbackEffect != null) pressureFeedbackEffect.SetActive(true);
+        yield return new WaitForSecondsRealtime(0.45f);
+        _isPulsingFeedback = false;
+        if (pressureFeedbackEffect != null)
+        {
+            bool keep = _currentState == DeepOceanPressureManager.PressureState.Warning || _currentState == DeepOceanPressureManager.PressureState.High;
+            pressureFeedbackEffect.SetActive(keep);
         }
     }
 

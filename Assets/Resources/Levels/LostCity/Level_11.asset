@@ -22,8 +22,8 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 0}
   sinkCell: {x: 8, y: 4}
-  maxMoves: 41
-  targetMovesFor3Stars: 39
+  maxMoves: 39
+  targetMovesFor3Stars: 38
   pipeTypes:
   - 0
   - 2
@@ -45,9 +45,9 @@ MonoBehaviour:
   - 1
   - 2
   - 0
-  - -1
-  - 0
-  - -1
+  - 2
+  - 3
+  - 2
   - 0
   - -1
   - 0
@@ -91,17 +91,17 @@ MonoBehaviour:
   - 3
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 3
   - 0
   - 2
   - 0
-  - 2
+  - 0
+  - 0
+  - 3
+  - 0
+  - 3
+  - 0
+  - 3
   - 0
   - 3
   - 0
@@ -137,17 +137,17 @@ MonoBehaviour:
   - 3
   - 0
   - 1
-  - 0
-  - 1
-  - 0
-  - 1
-  - 0
-  - 1
-  - 0
+  - 3
   - 0
   - 2
+  - 1
   - 0
-  - 2
+  - 1
+  - 3
+  - 0
+  - 3
+  - 0
+  - 3
   - 0
   - 3
   - 0
@@ -236,7 +236,7 @@ MonoBehaviour:
   energyRelics:
   - gridPos: {x: 5, y: 2}
     relicName: Celestial Astrolabe
-    bonusMoves: 3
+    bonusMoves: 1
   ancientSeals:
   - gridPos: {x: 5, y: 4}
     linkedDoorPos: {x: 7, y: 2}

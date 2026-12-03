@@ -58,21 +58,16 @@ public class CreatureAbilityController : MonoBehaviour
             _cooldownTimer -= Time.deltaTime;
         }
 
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         Vector2? clickPos = null;
         if (Input.GetMouseButtonDown(0))
         {
-            if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
-            {
-                clickPos = Input.mousePosition;
-            }
+            clickPos = Input.mousePosition;
         }
         else if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
         {
-            int touchId = Input.GetTouch(0).fingerId;
-            if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject(touchId))
-            {
-                clickPos = Input.GetTouch(0).position;
-            }
+            clickPos = Input.GetTouch(0).position;
         }
 
         if (clickPos.HasValue && Camera.main != null)
@@ -128,14 +123,18 @@ public class CreatureAbilityController : MonoBehaviour
         {
             if (activeCreature == CreatureType.Turtle)
             {
-                if (!CanUseAbility) return false;
+                if (!CanUseAbility)
+                {
+                    gate.ShowHint(abilityUsesRemaining <= 0 ? "No Charges Left! (Undo/Restart)" : "Recharging...");
+                    return false;
+                }
                 ConsumeUse(gate);
                 StartCoroutine(TurtleSmashRoutine(gate));
                 return true;
             }
             else
             {
-                gate.ShowHint("Requires Turtle to Break! 🐢");
+                gate.ShowHint("Solid Rock! Route Around");
                 return false;
             }
         }
@@ -145,14 +144,18 @@ public class CreatureAbilityController : MonoBehaviour
         {
             if (activeCreature == CreatureType.Octopus)
             {
-                if (!CanUseAbility) return false;
+                if (!CanUseAbility)
+                {
+                    gate.ShowHint(abilityUsesRemaining <= 0 ? "No Charges Left! (Undo/Restart)" : "Recharging...");
+                    return false;
+                }
                 ConsumeUse(gate);
                 StartCoroutine(OctopusInkRoutine(gate));
                 return true;
             }
             else
             {
-                gate.ShowHint("Requires Octopus Ink Clear! 🐙");
+                gate.ShowHint("Ink Barrier! Route Around");
                 return false;
             }
         }
@@ -162,14 +165,18 @@ public class CreatureAbilityController : MonoBehaviour
         {
             if (activeCreature == CreatureType.Jellyfish)
             {
-                if (!CanUseAbility) return false;
+                if (!CanUseAbility)
+                {
+                    gate.ShowHint(abilityUsesRemaining <= 0 ? "No Charges Left! (Undo/Restart)" : "Recharging...");
+                    return false;
+                }
                 ConsumeUse(gate);
                 StartCoroutine(JellyfishElectricRoutine(gate));
                 return true;
             }
             else
             {
-                gate.ShowHint("Requires Jellyfish Shock! ⚡");
+                gate.ShowHint("Electric Barrier! Route Around");
                 return false;
             }
         }

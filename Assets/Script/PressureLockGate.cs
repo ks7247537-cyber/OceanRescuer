@@ -39,11 +39,11 @@ public class PressureLockGate : GateComponent
     public float requiredStableDuration = 0.35f;
 
     [Header("Visual Colors (Inspector Editable)")]
-    public Color lockedBaseColor      = new Color(0.25f, 0.38f, 0.48f, 1.0f); // Heavy metallic slate
-    public Color lockedBarsColor      = new Color(0.95f, 0.75f, 0.25f, 1.0f); // Golden brass
-    public Color activatingGlowColor  = new Color(0.0f, 1.0f, 1.0f, 0.95f);   // Cyan hydraulic glow
-    public Color overpressureColor    = new Color(1.0f, 0.25f, 0.2f, 1.0f);   // Warning red
-    public Color unlockedColor        = new Color(0.2f, 1.0f, 0.5f, 0.25f);   // Retracted translucent
+    public Color lockedBaseColor      = new Color(0.35f, 0.55f, 0.72f, 1.0f); // Crisp oceanic steel
+    public Color lockedBarsColor      = new Color(1.00f, 0.82f, 0.28f, 1.0f); // Bright warm gold
+    public Color activatingGlowColor  = new Color(0.10f, 0.95f, 1.0f, 0.95f); // Cyan hydraulic glow
+    public Color overpressureColor    = new Color(1.00f, 0.35f, 0.30f, 1.0f); // Warning red
+    public Color unlockedColor        = new Color(0.22f, 0.95f, 0.55f, 0.25f);// Retracted translucent
 
     [Header("Child References")]
     public SpriteRenderer gateBase;
@@ -85,7 +85,7 @@ public class PressureLockGate : GateComponent
             var box = gameObject.AddComponent<BoxCollider2D>();
             box.size = new Vector2(0.9f, 0.9f);
         }
-        transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+        transform.localScale = new Vector3(0.29f, 0.29f, 1f);
 
         // 1. GateBase (Heavy Reinforced Frame)
         if (gateBase == null)
@@ -125,9 +125,9 @@ public class PressureLockGate : GateComponent
                 gateBars = barsObj.GetComponent<SpriteRenderer>();
             }
         }
-        if (gateBars.sprite == null)
-            gateBars.sprite = Resources.Load<Sprite>("Sprites/obstacle") 
-                           ?? Resources.Load<Sprite>("Sprites/icon_locked");
+        // Ensure PressureLockGate always displays as a gold pressure lock (not a red valve)
+        gateBars.sprite = Resources.Load<Sprite>("Sprites/icon_locked_gold_shield") 
+                       ?? Resources.Load<Sprite>("Sprites/icon_locked");
         gateBars.color = lockedBarsColor;
         gateBars.sortingOrder = 7;
 
@@ -175,7 +175,7 @@ public class PressureLockGate : GateComponent
         hydraulicGlow.sortingOrder = 9;
         hydraulicGlow.gameObject.SetActive(false);
 
-        // 5. StatusBadgeText (Target PSI range display)
+        // 5. StatusBadgeText (Target PSI range display — crisp, no rectangle box)
         if (statusBadgeText == null)
         {
             var textObj = transform.Find("StatusBadgeText");
@@ -183,7 +183,6 @@ public class PressureLockGate : GateComponent
             {
                 var go = new GameObject("StatusBadgeText");
                 go.transform.SetParent(transform, false);
-                go.transform.localPosition = new Vector3(0f, -0.65f, -0.15f);
                 statusBadgeText = go.AddComponent<TextMeshPro>();
             }
             else
@@ -191,10 +190,16 @@ public class PressureLockGate : GateComponent
                 statusBadgeText = textObj.GetComponent<TextMeshPro>();
             }
         }
-        statusBadgeText.fontSize = 2.0f;
+        statusBadgeText.transform.localScale = Vector3.one / 0.29f;
+        statusBadgeText.transform.localPosition = new Vector3(0f, -0.34f / 0.29f, -0.15f);
+        statusBadgeText.fontSize = 1.55f;
         statusBadgeText.fontStyle = FontStyles.Bold;
         statusBadgeText.alignment = TextAlignmentOptions.Center;
-        statusBadgeText.sortingOrder = 10;
+        statusBadgeText.enableWordWrapping = false;
+        statusBadgeText.overflowMode = TextOverflowModes.Overflow;
+        statusBadgeText.sortingOrder = 15;
+        statusBadgeText.outlineWidth = 0.28f;
+        statusBadgeText.outlineColor = new Color32(4, 16, 40, 245);
         statusBadgeText.text = $"{minActivationPressure:F0}-{maxActivationPressure:F0} PSI";
 
         // 6. InteractionFeedback (Floating feedback)
@@ -205,7 +210,6 @@ public class PressureLockGate : GateComponent
             {
                 var go = new GameObject("InteractionFeedback");
                 go.transform.SetParent(transform, false);
-                go.transform.localPosition = new Vector3(0f, 0.95f, -0.2f);
                 feedbackText = go.AddComponent<TextMeshPro>();
             }
             else
@@ -213,9 +217,15 @@ public class PressureLockGate : GateComponent
                 feedbackText = fbObj.GetComponent<TextMeshPro>();
             }
         }
-        feedbackText.fontSize = 2.4f;
+        feedbackText.transform.localScale = Vector3.one / 0.29f;
+        feedbackText.transform.localPosition = new Vector3(0f, 0.45f / 0.29f, -0.2f);
+        feedbackText.fontSize = 2.1f;
         feedbackText.fontStyle = FontStyles.Bold;
         feedbackText.alignment = TextAlignmentOptions.Center;
+        feedbackText.enableWordWrapping = false;
+        feedbackText.overflowMode = TextOverflowModes.Overflow;
+        feedbackText.outlineWidth = 0.28f;
+        feedbackText.outlineColor = new Color32(4, 16, 40, 245);
         feedbackText.sortingOrder = 22;
         feedbackText.gameObject.SetActive(false);
     }
@@ -223,6 +233,8 @@ public class PressureLockGate : GateComponent
     private void Update()
     {
         if (isOpen || _isUnlocking) return;
+        if (Time.timeScale == 0f) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         HandleTouchInput();
         EvaluatePressureActivation();
@@ -230,6 +242,8 @@ public class PressureLockGate : GateComponent
 
     private void HandleTouchInput()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -258,11 +272,11 @@ public class PressureLockGate : GateComponent
     {
         if (!isOpen)
         {
-            ShowFloatingFeedback($"<color=#FFD700>⚡ NEED {minActivationPressure:F0}-{maxActivationPressure:F0} PSI</color>");
+            ShowFloatingFeedback($"<color=#FFE66D>Need {minActivationPressure:F0}-{maxActivationPressure:F0} PSI</color>");
         }
         else
         {
-            ShowFloatingFeedback("<color=#00FFFF>🔓 OPEN</color>");
+            ShowFloatingFeedback("<color=#5CE1E6>OPEN</color>");
         }
 
         RotatePipeUnderneath();
@@ -300,7 +314,7 @@ public class PressureLockGate : GateComponent
 
             if (statusBadgeText != null)
             {
-                statusBadgeText.text = $"⚡ {p:F0} PSI ({ActivationProgress:P0})";
+                statusBadgeText.text = $"{p:F0} PSI ({ActivationProgress:P0})";
                 statusBadgeText.color = Color.cyan;
             }
 
@@ -322,7 +336,7 @@ public class PressureLockGate : GateComponent
             {
                 if (p > maxActivationPressure)
                 {
-                    statusBadgeText.text = $"⚠️ {p:F0} PSI (HIGH)";
+                    statusBadgeText.text = $"{p:F0} PSI (HIGH)";
                     statusBadgeText.color = overpressureColor;
                 }
                 else
@@ -347,7 +361,7 @@ public class PressureLockGate : GateComponent
     private IEnumerator AnimateGateOpenRoutine()
     {
         AudioManager.Instance?.PlayWaterFlow();
-        ShowFloatingFeedback("<color=#00FFFF>🔓 UNLOCKED</color>");
+        ShowFloatingFeedback("<color=#5CE1E6>UNLOCKED</color>");
 
         // Disable collider so clicks hit the pipe directly
         var col = GetComponent<Collider2D>();
@@ -385,11 +399,11 @@ public class PressureLockGate : GateComponent
             gateBars.sprite = Resources.Load<Sprite>("Sprites/icon_unlocked");
             gateBars.color  = new Color(0.2f, 1.0f, 0.45f, 1.0f); // Radiant Emerald Green Unlocked!
             gateBars.sortingOrder = 10;
-            gateBars.transform.localScale = Vector3.one * 0.95f;
+            gateBars.transform.localScale = Vector3.one * 0.9f;
         }
         if (gateBase != null)
         {
-            gateBase.color = new Color(0.3f, 1.0f, 0.7f, 0.45f);
+            gateBase.enabled = false;
         }
         if (hydraulicGlow != null) hydraulicGlow.gameObject.SetActive(false);
         if (statusBadgeText != null) statusBadgeText.gameObject.SetActive(false);

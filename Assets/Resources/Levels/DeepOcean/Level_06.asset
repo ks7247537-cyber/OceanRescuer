@@ -172,24 +172,6 @@ MonoBehaviour:
     isInitiallyOpen: 1
     allowedDirection: 2
   gates:
-  - gridPos: {x: 5, y: 0}
-    gateType: 3
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 1
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
-  - gridPos: {x: 5, y: 4}
-    gateType: 4
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 1
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
   - gridPos: {x: 5, y: 2}
     gateType: 2
     isInitiallyOpen: 0
@@ -199,10 +181,7 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: 0
-  boosters:
-  - gridPos: {x: 3, y: 4}
-    boostDirection: 1
-    pressureRelief: 15.0
+  boosters: []
   oxygenLeaks: []
   abyssalDarkness: 0.4
   tremors:
@@ -215,9 +194,7 @@ MonoBehaviour:
   - gridPos: {x: 3, y: 2}
     restrictedDirection: 1
     hazardName: East Obsidian Vent
-  beacons:
-  - gridPos: {x: 2, y: 4}
-    beaconName: Obsidian Ridge Beacon
+  beacons: []
   ancientRunes: []
   energyRelics: []
   ancientSeals: []

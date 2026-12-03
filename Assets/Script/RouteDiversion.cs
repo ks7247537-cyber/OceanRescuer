@@ -90,7 +90,7 @@ public class RouteDiversion : MonoBehaviour
             box.size = new Vector2(0.9f, 0.9f);
             box.isTrigger = true;
         }
-        transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+        transform.localScale = new Vector3(0.25f, 0.25f, 1f);
 
         // 1. VentBase
         if (ventBase == null)
@@ -192,6 +192,8 @@ public class RouteDiversion : MonoBehaviour
 
     private void HandleInput()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -237,7 +239,7 @@ public class RouteDiversion : MonoBehaviour
         };
 
         AudioManager.Instance?.PlayButtonClick();
-        ShowFeedback($"<color=#FFA500>🌋 {hazardName.ToUpper()}</color>\n<size=75%>Flow Blocked: {dirStr}\nRoute Around Hazard</size>");
+        ShowFeedback($"<color=#FFA500>{hazardName.ToUpper()}</color>\n<size=75%>Flow Blocked: {dirStr}\nRoute Around Hazard</size>");
     }
 
     /// <summary>

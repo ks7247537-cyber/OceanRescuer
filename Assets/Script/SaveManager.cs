@@ -11,10 +11,12 @@ using UnityEngine;
 /// </summary>
 public static class SaveManager
 {
-    private const string KEY_COINS       = "Coins";
-    private const string KEY_GEMS        = "Gems";
-    private const string KEY_INITIALIZED = "SaveInitialized";
-    private const string KEY_SAVE_VERSION = "SaveVersion_v5_StrictCampaignProgress";
+    private const string KEY_COINS          = "Coins";
+    private const string KEY_GEMS           = "Gems";
+    private const string KEY_INITIALIZED    = "SaveInitialized";
+    private const string KEY_SAVE_VERSION   = "SaveVersion_v6_StrictSequentialProgress";
+    private const string KEY_GAME_COMPLETED = "GameCompleted";
+    public  const int    LEVELS_PER_WORLD   = 12;
 
     // ── Energy Keys ─────────────────────────────────────────────────────────
     private const string KEY_ENERGY_CURRENT       = "Energy_Current";
@@ -99,23 +101,47 @@ public static class SaveManager
 
     public static bool IsLevelUnlocked(int worldIndex, int levelIndex)
     {
+        if (worldIndex < 0 || worldIndex >= WorldConfig.TOTAL_WORLDS) return false;
+        if (levelIndex < 0 || levelIndex >= LEVELS_PER_WORLD) return false;
         if (!IsWorldUnlocked(worldIndex)) return false;
-        if (worldIndex == 0 && levelIndex == 0) return true;
+        if (levelIndex == 0) return true;
         return PlayerPrefs.GetInt(LevelUnlockKey(worldIndex, levelIndex), 0) == 1;
+    }
+
+    public static bool AreAllLevelsCompleted(int worldIndex)
+    {
+        if (worldIndex < 0 || worldIndex >= WorldConfig.TOTAL_WORLDS) return false;
+        for (int l = 0; l < LEVELS_PER_WORLD; l++)
+        {
+            if (GetLevelStars(worldIndex, l) <= 0) return false;
+        }
+        return true;
     }
 
     public static void UnlockLevel(int worldIndex, int levelIndex)
     {
-        // Completing level 12 (index 11) unlocks next world and its level 1
-        if (levelIndex >= 12)
+        if (worldIndex < 0 || worldIndex >= WorldConfig.TOTAL_WORLDS || levelIndex < 0) return;
+
+        // Never unlock levels inside a locked world
+        if (!IsWorldUnlocked(worldIndex)) return;
+
+        // Completing level 12 (next index >= 12) unlocks next world ONLY when all 12 levels of this world are completed
+        if (levelIndex >= LEVELS_PER_WORLD)
         {
+            if (!AreAllLevelsCompleted(worldIndex)) return;
+
             int nextWorld = worldIndex + 1;
             if (nextWorld < WorldConfig.TOTAL_WORLDS)
             {
                 UnlockWorld(nextWorld);
                 PlayerPrefs.SetInt(LevelUnlockKey(nextWorld, 0), 1);
                 PlayerPrefs.Save();
-                Debug.Log($"[SaveManager] World {nextWorld + 1} and Level 1 unlocked!");
+                Debug.Log($"[SaveManager] All 12 levels of World {worldIndex + 1} completed! World {nextWorld + 1} Level 1 unlocked.");
+            }
+            else
+            {
+                SetGameCompleted(true);
+                Debug.Log("[SaveManager] Final world completed! Campaign completion state saved.");
             }
             return;
         }
@@ -128,15 +154,26 @@ public static class SaveManager
     public static bool IsWorldUnlocked(int worldIndex)
     {
         if (worldIndex <= 0) return true;
+        if (worldIndex >= WorldConfig.TOTAL_WORLDS) return false;
         return PlayerPrefs.GetInt($"World_Unlocked_{worldIndex}", 0) == 1;
     }
 
     public static void UnlockWorld(int worldIndex)
     {
+        if (worldIndex < 0 || worldIndex >= WorldConfig.TOTAL_WORLDS) return;
         PlayerPrefs.SetInt($"World_Unlocked_{worldIndex}", 1);
         PlayerPrefs.SetInt(LevelUnlockKey(worldIndex, 0), 1);
         PlayerPrefs.Save();
         Debug.Log($"[SaveManager] World unlocked: World {worldIndex + 1}");
+    }
+
+    public static bool IsGameCompleted()
+        => PlayerPrefs.GetInt(KEY_GAME_COMPLETED, 0) == 1;
+
+    public static void SetGameCompleted(bool completed)
+    {
+        PlayerPrefs.SetInt(KEY_GAME_COMPLETED, completed ? 1 : 0);
+        PlayerPrefs.Save();
     }
 
     public static void SaveCoins(int coins) { PlayerPrefs.SetInt(KEY_COINS, Mathf.Max(0, coins)); PlayerPrefs.Save(); }
@@ -264,6 +301,8 @@ public static class SaveManager
             PlayerPrefs.SetInt(KEY_COINS, 0);
             PlayerPrefs.SetInt(KEY_GEMS,  0);
         }
+
+        PlayerPrefs.DeleteKey(KEY_GAME_COMPLETED);
 
         // Only World 0 (Coral Reef), Level 0 (Level 1) is unlocked
         PlayerPrefs.SetInt("World_Unlocked_0", 1);

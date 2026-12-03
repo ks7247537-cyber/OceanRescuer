@@ -21,9 +21,9 @@ MonoBehaviour:
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 3}
-  sinkCell: {x: 8, y: 0}
-  maxMoves: 36
-  targetMovesFor3Stars: 34
+  sinkCell: {x: 8, y: 3}
+  maxMoves: 37
+  targetMovesFor3Stars: 36
   pipeTypes:
   - -1
   - -1
@@ -31,36 +31,36 @@ MonoBehaviour:
   - -1
   - -1
   - 1
-  - 2
   - 0
   - 0
+  - 1
   - -1
   - 2
   - 0
   - -1
-  - -1
-  - 0
+  - 2
+  - 3
   - 0
   - 2
-  - -1
+  - 0
   - -1
   - 0
   - 1
   - 0
   - 2
   - 2
-  - 2
   - 1
   - -1
+  - 0
   - 0
   - 2
   - 0
   - 2
   - 1
   - -1
+  - 2
   - -1
-  - -1
-  - -1
+  - 1
   - -1
   - -1
   - -1
@@ -79,40 +79,40 @@ MonoBehaviour:
   - 3
   - 0
   - 1
-  - 0
-  - 0
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 3
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
-  - 1
-  - 0
-  - 0
-  - 3
-  - 0
-  - 0
-  - 3
-  - 0
-  - 1
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 1
   - 2
+  - 0
+  - 2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 1
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 3
+  - 0
+  - 3
+  - 2
+  - 0
+  - 3
+  - 0
+  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 3
   - 0
   - 0
   - 0
@@ -125,40 +125,40 @@ MonoBehaviour:
   - 2
   - 0
   - 0
-  - 0
-  - 0
-  - 1
   - 1
   - 0
-  - 0
-  - 1
-  - 1
   - 3
+  - 1
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 1
-  - 3
   - 0
-  - 0
-  - 2
-  - 0
+  - 1
   - 3
   - 0
   - 0
   - 2
   - 0
   - 0
+  - 1
   - 0
-  - 0
-  - 0
-  - 0
+  - 2
   - 0
   - 0
   - 0
   - 0
   - 3
   - 0
-  - 2
+  - 3
+  - 0
+  - 0
+  - 0
+  - 3
+  - 0
+  - 3
   - 0
   - 0
   - 0
@@ -207,15 +207,6 @@ MonoBehaviour:
     minPressure: 40
     maxPressure: 78
     requiredRuneId: -1
-  - gridPos: {x: 6, y: 2}
-    gateType: 3
-    isInitiallyOpen: 0
-    requiredPressure: 5
-    linkedValvePos: {x: -1, y: -1}
-    isConcealed: 0
-    minPressure: 40
-    maxPressure: 78
-    requiredRuneId: 0
   - gridPos: {x: 5, y: 0}
     gateType: 4
     isInitiallyOpen: 0
@@ -241,7 +232,7 @@ MonoBehaviour:
   energyRelics:
   - gridPos: {x: 2, y: 1}
     relicName: Orb of Tides
-    bonusMoves: 3
+    bonusMoves: 1
   ancientSeals:
   - gridPos: {x: 3, y: 0}
     linkedDoorPos: {x: 7, y: 0}

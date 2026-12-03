@@ -40,8 +40,12 @@ public class GateComponent : MonoBehaviour
     private Sprite _spriteUnlocked;
     private Sprite _spriteGoldShield;
     private Sprite _spriteBlueShield;
+    private Sprite _spriteLightning;
     private Sprite _spriteBarrier;
+    private Sprite _spriteRedObstacle;
     private Sprite _spriteRocks;
+    private Coroutine _animCoroutine;
+    private Coroutine _hintCoroutine;
 
     public bool IsOpen => isOpen;
 
@@ -59,12 +63,14 @@ public class GateComponent : MonoBehaviour
     {
         if (lockedSprite == null)   lockedSprite   = Resources.Load<Sprite>("Sprites/icon_locked");
         if (unlockedSprite == null) unlockedSprite = Resources.Load<Sprite>("Sprites/icon_unlocked");
-        _spriteLocked     = lockedSprite;
-        _spriteUnlocked   = unlockedSprite;
-        _spriteGoldShield = Resources.Load<Sprite>("Sprites/icon_locked_gold_shield");
-        _spriteBlueShield = Resources.Load<Sprite>("Sprites/icon_locked_blue_shield");
-        _spriteBarrier    = Resources.Load<Sprite>("Sprites/obstacle");
-        _spriteRocks      = Resources.Load<Sprite>("Sprites/rocks_blue");
+        _spriteLocked      = lockedSprite;
+        _spriteUnlocked    = unlockedSprite;
+        _spriteGoldShield  = Resources.Load<Sprite>("Sprites/icon_locked_gold_shield");
+        _spriteBlueShield  = Resources.Load<Sprite>("Sprites/icon_locked_blue_shield");
+        _spriteLightning   = Resources.Load<Sprite>("Sprites/powerup_lightning");
+        _spriteBarrier     = Resources.Load<Sprite>("Sprites/obstacle");
+        _spriteRedObstacle = Resources.Load<Sprite>("Sprites/red_obstacle");
+        _spriteRocks       = Resources.Load<Sprite>("Sprites/rocks_blue");
 
         // Collider for touch / tap interaction on Android & mouse
         var col = GetComponent<Collider2D>();
@@ -78,8 +84,8 @@ public class GateComponent : MonoBehaviour
         if (barrierRenderer == null) barrierRenderer = GetComponent<SpriteRenderer>();
         if (barrierRenderer == null) barrierRenderer = gameObject.AddComponent<SpriteRenderer>();
         barrierRenderer.sortingOrder = 7;
-        // Compact scale: ~38% of tile so it sits neatly on the pipe coupling without covering the pipe
-        transform.localScale = new Vector3(0.38f, 0.38f, 1f);
+        // Compact scale: ~25% of tile so it sits neatly on the pipe coupling without covering the pipe
+        transform.localScale = new Vector3(0.25f, 0.25f, 1f);
 
         // Assign sprite depending on type
         if (gateType == GateType.BreakableRock)
@@ -107,8 +113,13 @@ public class GateComponent : MonoBehaviour
             badgeRenderer = badgeObj.GetComponent<SpriteRenderer>();
         }
 
-        // Pressure text display
-        if (gateType == GateType.PressureGate)
+        EnsurePressureText();
+    }
+
+    private void EnsurePressureText()
+    {
+        if (gateType != GateType.PressureGate) return;
+        if (_pressureText == null)
         {
             var textObj = transform.Find("PressureText");
             if (textObj == null)
@@ -116,13 +127,27 @@ public class GateComponent : MonoBehaviour
                 var tgo = new GameObject("PressureText");
                 tgo.transform.SetParent(transform, false);
                 _pressureText = tgo.AddComponent<TextMeshPro>();
-                _pressureText.fontSize = 2.5f;
-                _pressureText.alignment = TextAlignmentOptions.Center;
-                _pressureText.sortingOrder = 9;
-                _pressureText.color = Color.white;
-                tgo.transform.localPosition = new Vector3(0f, -0.45f, -0.2f);
-                _pressureText.text = $"P:{requiredPressure}";
             }
+            else
+            {
+                _pressureText = textObj.GetComponent<TextMeshPro>();
+            }
+        }
+        if (_pressureText != null)
+        {
+            float inv = transform.localScale.x > 0.01f ? (1f / transform.localScale.x) : 1f;
+            _pressureText.transform.localScale = Vector3.one * inv;
+            _pressureText.transform.localPosition = new Vector3(0f, -0.34f * inv, -0.25f);
+            _pressureText.fontSize = 1.65f;
+            _pressureText.fontStyle = FontStyles.Bold;
+            _pressureText.alignment = TextAlignmentOptions.Center;
+            _pressureText.enableWordWrapping = false;
+            _pressureText.overflowMode = TextOverflowModes.Overflow;
+            _pressureText.sortingOrder = 15;
+            _pressureText.color = new Color(1f, 0.92f, 0.45f, 1f);
+            _pressureText.outlineWidth = 0.28f;
+            _pressureText.outlineColor = new Color32(4, 16, 40, 245);
+            _pressureText.text = $"P:{requiredPressure}";
         }
     }
 
@@ -134,6 +159,7 @@ public class GateComponent : MonoBehaviour
     private void HandleTouchInput()
     {
         if (isOpen) return;
+        if (UIInputGuard.IsWorldInputBlocked()) return;
 
         Vector2? inputPos = null;
         if (Input.touchCount > 0)
@@ -141,18 +167,12 @@ public class GateComponent : MonoBehaviour
             var touch = Input.GetTouch(0);
             if (touch.phase == TouchPhase.Began)
             {
-                if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject(touch.fingerId))
-                {
-                    inputPos = touch.position;
-                }
+                inputPos = touch.position;
             }
         }
         else if (Input.GetMouseButtonDown(0))
         {
-            if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
-            {
-                inputPos = Input.mousePosition;
-            }
+            inputPos = Input.mousePosition;
         }
 
         if (inputPos.HasValue && Camera.main != null)
@@ -168,8 +188,7 @@ public class GateComponent : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (Time.timeScale == 0f) return;
-        if (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return;
+        if (UIInputGuard.IsWorldInputBlocked()) return;
 
         OnGateTapped();
     }
@@ -197,11 +216,11 @@ public class GateComponent : MonoBehaviour
 
         if (gateType == GateType.PressureGate)
         {
-            ShowHint($"<color=#FFD700>🌊 NEED P:{requiredPressure}</color>");
+            ShowHint($"<color=#FFE66D>Flow Needed: {requiredPressure} Pipes</color>");
         }
         else if (gateType == GateType.LockedGate)
         {
-            ShowHint("<color=#FF6666>🔒 OPEN LINKED VALVE</color>");
+            ShowHint("<color=#FF7B7B>Open Linked Red Valve!</color>");
         }
 
         RotatePipeUnderneath();
@@ -215,27 +234,27 @@ public class GateComponent : MonoBehaviour
         {
             case GateType.BreakableRock:
                 AudioManager.Instance?.PlayButtonClick();
-                ShowHint("<color=#00FFFF>💥 ROCK SMASHED!</color>");
+                ShowHint("<color=#5CE1E6>Rock Smashed!</color>");
                 break;
             case GateType.ElectricGate:
                 AudioManager.Instance?.PlayButtonClick();
-                ShowHint("<color=#00FFFF>⚡ GATE DISCHARGED!</color>");
+                ShowHint("<color=#5CE1E6>Gate Discharged!</color>");
                 break;
             case GateType.LockedGate:
                 AudioManager.Instance?.PlayWaterFlow();
-                ShowHint("<color=#00FFFF>🔓 GATE UNLOCKED!</color>");
+                ShowHint("<color=#5CE1E6>Gate Unlocked!</color>");
                 break;
             case GateType.PressureGate:
                 AudioManager.Instance?.PlayWaterFlow();
-                ShowHint("<color=#00FFFF>🌊 PRESSURE RELEASED!</color>");
+                ShowHint("<color=#5CE1E6>Pressure Released!</color>");
                 break;
             case GateType.InkedHazard:
                 AudioManager.Instance?.PlayWaterFlow();
-                ShowHint("<color=#00FFFF>✨ HAZARD CLEARED!</color>");
+                ShowHint("<color=#5CE1E6>Hazard Cleared!</color>");
                 break;
             default:
                 AudioManager.Instance?.PlayWaterFlow();
-                ShowHint("<color=#00FFFF>🔓 UNLOCKED!</color>");
+                ShowHint("<color=#5CE1E6>Unlocked!</color>");
                 break;
         }
 
@@ -269,8 +288,9 @@ public class GateComponent : MonoBehaviour
 
     public void ShowHint(string message)
     {
-        StopCoroutine(nameof(ShowHintRoutine));
-        StartCoroutine(ShowHintRoutine(message));
+        if (!gameObject.activeInHierarchy) return;
+        if (_hintCoroutine != null) StopCoroutine(_hintCoroutine);
+        _hintCoroutine = StartCoroutine(ShowHintRoutine(message));
     }
 
     private IEnumerator ShowHintRoutine(string message)
@@ -279,18 +299,43 @@ public class GateComponent : MonoBehaviour
         {
             var hgo = new GameObject("HintText");
             hgo.transform.SetParent(transform, false);
-            hgo.transform.localPosition = new Vector3(0f, 0.55f, -0.3f);
+            float invScale = transform.localScale.x > 0.01f ? (1f / transform.localScale.x) : 1f;
+            hgo.transform.localScale = Vector3.one * invScale;
+            hgo.transform.localPosition = new Vector3(0f, 0.55f * invScale, -0.45f);
             _hintText = hgo.AddComponent<TextMeshPro>();
-            _hintText.fontSize = 2.4f;
+            _hintText.fontSize = 3.0f;
+            _hintText.fontStyle = FontStyles.Bold;
             _hintText.alignment = TextAlignmentOptions.Center;
-            _hintText.sortingOrder = 20;
+            _hintText.enableWordWrapping = false;
+            _hintText.overflowMode = TextOverflowModes.Overflow;
+            _hintText.sortingOrder = 32;
+            _hintText.outlineWidth = 0.28f;
+            _hintText.outlineColor = new Color32(4, 16, 40, 245);
         }
 
         _hintText.text = message;
-        _hintText.color = Color.yellow;
+        _hintText.color = new Color(1f, 0.92f, 0.4f, 1f);
         _hintText.gameObject.SetActive(true);
 
-        yield return new WaitForSeconds(1.2f);
+        float inv = transform.localScale.x > 0.01f ? (1f / transform.localScale.x) : 1f;
+        Vector3 startPos = new Vector3(0f, 0.55f * inv, -0.45f);
+        Vector3 endPos = new Vector3(0f, 0.85f * inv, -0.45f);
+        float duration = 1.6f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            if (_hintText != null)
+            {
+                _hintText.transform.localPosition = Vector3.Lerp(startPos, endPos, t);
+                float alpha = t < 0.7f ? 1f : Mathf.Clamp01(1f - (t - 0.7f) / 0.3f);
+                _hintText.color = new Color(1f, 0.92f, 0.4f, alpha);
+            }
+            yield return null;
+        }
+
         if (_hintText != null) _hintText.gameObject.SetActive(false);
     }
 
@@ -311,7 +356,7 @@ public class GateComponent : MonoBehaviour
         if (_pressureText != null)
         {
             _pressureText.text = satisfied 
-                ? $"P:{currentPressure}/{requiredPressure} ✓" 
+                ? $"P:{currentPressure}/{requiredPressure} OK" 
                 : $"P:{currentPressure}/{requiredPressure}";
             _pressureText.color = satisfied ? Color.cyan : Color.yellow;
         }
@@ -328,96 +373,104 @@ public class GateComponent : MonoBehaviour
 
         if (isOpen)
         {
-            // Whenever any gate/obstacle is unlocked, proudly display the vibrant green UNLOCKED icon!
+            // Hide the barrier square completely so unlocked pipes stay crisp and unblurred
+            _barrierSr.enabled = false;
+            if (_pressureText != null) _pressureText.gameObject.SetActive(false);
+
             if (_badgeSr != null)
             {
+                _badgeSr.enabled = true;
                 _badgeSr.sprite = _spriteUnlocked != null ? _spriteUnlocked : Resources.Load<Sprite>("Sprites/icon_unlocked");
                 _badgeSr.color  = new Color(0.2f, 1.0f, 0.45f, 1.0f); // Radiant Emerald Green
                 _badgeSr.sortingOrder = 10;
-                _badgeSr.transform.localScale = Vector3.one * 1.15f;
-            }
-            if (_barrierSr != null)
-            {
-                _barrierSr.color = new Color(0.3f, 1.0f, 0.7f, 0.45f); // Glowing translucent base
+                _badgeSr.transform.localScale = Vector3.one * 0.9f;
             }
             return;
         }
 
+        _barrierSr.enabled = true;
+        if (gateType == GateType.PressureGate) EnsurePressureText();
+        if (_pressureText != null) _pressureText.gameObject.SetActive(gateType == GateType.PressureGate);
+
         switch (gateType)
         {
             case GateType.LockedGate:
-                if (_barrierSr != null) _barrierSr.sprite = _spriteBarrier != null ? _spriteBarrier : _spriteLocked;
+                _barrierSr.sprite = _spriteBarrier != null ? _spriteBarrier : _spriteLocked;
                 if (_badgeSr != null)
                 {
+                    _badgeSr.enabled = true;
                     _badgeSr.sprite = _spriteLocked;
                     _badgeSr.sortingOrder = 8;
                     _badgeSr.transform.localScale = Vector3.one;
                 }
-                ApplyBarrierColor(Color.white, immediate);
+                ApplyVisualColors(Color.white, Color.white, immediate);
                 break;
 
             case GateType.PressureGate:
+                _barrierSr.sprite = _spriteBarrier;
                 if (_badgeSr != null)
                 {
+                    _badgeSr.enabled = true;
                     _badgeSr.sprite = _spriteGoldShield;
-                    _badgeSr.color  = Color.gold;
                     _badgeSr.sortingOrder = 8;
                     _badgeSr.transform.localScale = Vector3.one;
                 }
-                ApplyBarrierColor(new Color(0.9f, 0.7f, 0.2f, 0.95f), immediate);
+                ApplyVisualColors(new Color(0.95f, 0.72f, 0.2f, 1f), Color.white, immediate);
                 break;
 
             case GateType.ElectricGate:
+                _barrierSr.sprite = _spriteBarrier;
                 if (_badgeSr != null)
                 {
-                    _badgeSr.sprite = _spriteBlueShield;
-                    _badgeSr.color  = Color.yellow;
+                    _badgeSr.enabled = true;
+                    _badgeSr.sprite = _spriteLightning != null ? _spriteLightning : (_spriteBlueShield != null ? _spriteBlueShield : _spriteLocked);
                     _badgeSr.sortingOrder = 8;
                     _badgeSr.transform.localScale = Vector3.one;
                 }
-                ApplyBarrierColor(new Color(0.5f, 0.8f, 1f, 0.95f), immediate);
+                ApplyVisualColors(new Color(0.20f, 0.80f, 1f, 1f), new Color(1f, 0.92f, 0.30f, 1f), immediate);
                 break;
 
             case GateType.BreakableRock:
-                if (_barrierSr != null) _barrierSr.sprite = _spriteRocks != null ? _spriteRocks : _spriteBarrier;
+                _barrierSr.sprite = _spriteRocks != null ? _spriteRocks : _spriteBarrier;
                 if (_badgeSr != null)
                 {
-                    _badgeSr.sprite = _spriteLocked;
-                    _badgeSr.color  = new Color(1f, 0.8f, 0.4f, 0.8f);
-                    _badgeSr.sortingOrder = 8;
-                    _badgeSr.transform.localScale = Vector3.one;
+                    // Keep rocks crisp without a confusing padlock icon overlaid on top
+                    _badgeSr.enabled = false;
                 }
-                ApplyBarrierColor(new Color(0.7f, 0.7f, 0.75f, 1f), immediate);
+                ApplyVisualColors(Color.white, Color.white, immediate);
                 break;
 
             case GateType.InkedHazard:
+                _barrierSr.sprite = _spriteRedObstacle != null ? _spriteRedObstacle : _spriteBarrier;
                 if (_badgeSr != null)
                 {
+                    bool canOctopusClear = CreatureAbilityController.Instance != null
+                        && CreatureAbilityController.Instance.activeCreature == CreatureType.Octopus;
+                    _badgeSr.enabled = canOctopusClear && _spriteLocked != null;
                     _badgeSr.sprite = _spriteLocked;
-                    _badgeSr.color  = new Color(0.8f, 0.2f, 0.9f, 0.9f);
                     _badgeSr.sortingOrder = 8;
                     _badgeSr.transform.localScale = Vector3.one;
                 }
-                ApplyBarrierColor(new Color(0.8f, 0.15f, 0.3f, 0.95f), immediate);
+                ApplyVisualColors(new Color(0.95f, 0.32f, 0.40f, 1f), Color.white, immediate);
                 break;
         }
     }
 
-    private void ApplyBarrierColor(Color targetColor, bool immediate)
+    private void ApplyVisualColors(Color barrierColor, Color badgeColor, bool immediate)
     {
-        if (immediate)
+        if (immediate || !gameObject.activeInHierarchy)
         {
-            if (_barrierSr != null) _barrierSr.color = targetColor;
-            if (_badgeSr != null)   _badgeSr.color   = targetColor;
+            if (_barrierSr != null) _barrierSr.color = barrierColor;
+            if (_badgeSr != null)   _badgeSr.color   = badgeColor;
         }
         else
         {
-            StopAllCoroutines();
-            StartCoroutine(AnimateBarrier(targetColor));
+            if (_animCoroutine != null) StopCoroutine(_animCoroutine);
+            _animCoroutine = StartCoroutine(AnimateBarrier(barrierColor, badgeColor));
         }
     }
 
-    private IEnumerator AnimateBarrier(Color targetColor)
+    private IEnumerator AnimateBarrier(Color barrierTarget, Color badgeTarget)
     {
         Color start = _barrierSr != null ? _barrierSr.color : Color.white;
         Color badgeStart = _badgeSr != null ? _badgeSr.color : Color.white;
@@ -428,12 +481,12 @@ public class GateComponent : MonoBehaviour
         {
             elapsed += Time.deltaTime;
             float t = elapsed / duration;
-            if (_barrierSr != null) _barrierSr.color = Color.Lerp(start, targetColor, t);
-            if (_badgeSr != null)   _badgeSr.color   = Color.Lerp(badgeStart, targetColor, t);
+            if (_barrierSr != null) _barrierSr.color = Color.Lerp(start, barrierTarget, t);
+            if (_badgeSr != null)   _badgeSr.color   = Color.Lerp(badgeStart, badgeTarget, t);
             yield return null;
         }
 
-        if (_barrierSr != null) _barrierSr.color = targetColor;
-        if (_badgeSr != null)   _badgeSr.color   = targetColor;
+        if (_barrierSr != null) _barrierSr.color = barrierTarget;
+        if (_badgeSr != null)   _badgeSr.color   = badgeTarget;
     }
 }

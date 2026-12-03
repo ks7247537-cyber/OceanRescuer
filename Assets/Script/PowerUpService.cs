@@ -69,9 +69,7 @@ public class PowerUpService : MonoBehaviour
 
     public int GetExtraMovesCount()
     {
-        int count = SaveManager.GetPowerUpCount(POWERUP_EXTRA_MOVES);
-        if (count <= 0) count += SaveManager.GetPowerUpCount(POWERUP_LIFEBUOY);
-        return count;
+        return SaveManager.GetPowerUpCount(POWERUP_EXTRA_MOVES) + SaveManager.GetPowerUpCount(POWERUP_LIFEBUOY);
     }
 
     public int GetPowerUpCount(string powerUpId)

@@ -79,44 +79,16 @@ public class SettingsManager : MonoBehaviour
 
     private void Start()
     {
-        // Hook up Dual ON / OFF buttons
-        if (soundOnButton != null)
-        {
-            soundOnButton.onClick.RemoveListener(OnSoundOnClicked);
-            soundOnButton.onClick.AddListener(OnSoundOnClicked);
-        }
-        if (soundOffButton != null)
-        {
-            soundOffButton.onClick.RemoveListener(OnSoundOffClicked);
-            soundOffButton.onClick.AddListener(OnSoundOffClicked);
-        }
-        if (musicOnButton != null)
-        {
-            musicOnButton.onClick.RemoveListener(OnMusicOnClicked);
-            musicOnButton.onClick.AddListener(OnMusicOnClicked);
-        }
-        if (musicOffButton != null)
-        {
-            musicOffButton.onClick.RemoveListener(OnMusicOffClicked);
-            musicOffButton.onClick.AddListener(OnMusicOffClicked);
-        }
+        // Hook up Dual ON / OFF buttons without duplicating Inspector persistent calls
+        UIInputGuard.BindButtonSingle(soundOnButton, this, nameof(OnSoundOnClicked), OnSoundOnClicked);
+        UIInputGuard.BindButtonSingle(soundOffButton, this, nameof(OnSoundOffClicked), OnSoundOffClicked);
+        UIInputGuard.BindButtonSingle(musicOnButton, this, nameof(OnMusicOnClicked), OnMusicOnClicked);
+        UIInputGuard.BindButtonSingle(musicOffButton, this, nameof(OnMusicOffClicked), OnMusicOffClicked);
 
         // Hook up legacy single buttons
-        if (musicButton != null)
-        {
-            musicButton.onClick.RemoveListener(OnMusicToggle);
-            musicButton.onClick.AddListener(OnMusicToggle);
-        }
-        if (soundButton != null)
-        {
-            soundButton.onClick.RemoveListener(OnSoundToggle);
-            soundButton.onClick.AddListener(OnSoundToggle);
-        }
-        if (closeButton != null)
-        {
-            closeButton.onClick.RemoveListener(CloseSettings);
-            closeButton.onClick.AddListener(CloseSettings);
-        }
+        UIInputGuard.BindButtonSingle(musicButton, this, nameof(OnMusicToggle), OnMusicToggle);
+        UIInputGuard.BindButtonSingle(soundButton, this, nameof(OnSoundToggle), OnSoundToggle);
+        UIInputGuard.BindButtonSingle(closeButton, this, nameof(CloseSettings), CloseSettings);
     }
 
     private void AutoFindReferences()

@@ -291,6 +291,12 @@ public class PowerUpDockUI : MonoBehaviour
 
     private bool CanTriggerAction(out string blockedReason)
     {
+        if (Time.timeScale == 0f || GameplayHUD.IsGameplayBlocked)
+        {
+            blockedReason = null;
+            return false;
+        }
+
         if (Time.unscaledTime - _lastActionTime < debounceCooldown)
         {
             blockedReason = null; // silently ignore rapid spam

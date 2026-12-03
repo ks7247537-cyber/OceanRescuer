@@ -82,7 +82,7 @@ public class AncientRune : MonoBehaviour
             box.size = new Vector2(0.9f, 0.9f);
             box.isTrigger = true;
         }
-        transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+        transform.localScale = new Vector3(0.26f, 0.26f, 1f);
 
         // 1. RuneBase (Carved Ancient Stone)
         if (runeBase == null)
@@ -190,6 +190,8 @@ public class AncientRune : MonoBehaviour
 
     private void HandleInput()
     {
+        if (UIInputGuard.IsWorldInputBlocked()) return;
+
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -341,8 +343,8 @@ public class AncientRune : MonoBehaviour
 
     private IEnumerator AnimateFlare()
     {
-        Vector3 baseScale = new Vector3(0.42f, 0.42f, 1f);
-        Vector3 flareScale = new Vector3(0.55f, 0.55f, 1f);
+        Vector3 baseScale = new Vector3(0.26f, 0.26f, 1f);
+        Vector3 flareScale = new Vector3(0.33f, 0.33f, 1f);
         float elapsed = 0f;
         float duration = 0.4f;
 

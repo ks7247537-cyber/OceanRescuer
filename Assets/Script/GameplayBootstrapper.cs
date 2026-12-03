@@ -27,10 +27,10 @@ public class GameplayBootstrapper : MonoBehaviour
     /// </summary>
     public static LevelData CurrentLevelData { get; private set; }
 
-    // Per-type scale calibrated to tileSize=1.0 (Elbow calibrated to 0.85f so flanges meet seamlessly with zero gaps)
-    private static readonly float[] PIPE_SCALE = { 1.0f, 0.85f, 0.97f, 1.0f };
+    // Per-type scale calibrated to tileSize=1.0 so all pipe types share matching tube thickness and meet with zero gaps
+    private static readonly float[] PIPE_SCALE = { 1.03f, 0.90f, 1.08f, 1.03f };
 
-    private static readonly int[] DEFAULT_MAX_MOVES = { 11, 14, 14, 16, 16, 19, 19, 26, 25, 25, 26, 31 };
+    private static readonly int[] DEFAULT_MAX_MOVES = { 13, 14, 18, 16, 21, 19, 24, 26, 23, 25, 26, 31 };
 
     public static int GetDefaultMaxMoves(int levelIndex)
     {
@@ -700,7 +700,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 var prObj = new GameObject($"PressureReleaseValve_{vc.gridPos.x}_{vc.gridPos.y}");
                 prObj.transform.SetParent(valveFolder, false);
                 prObj.transform.position = new Vector3(ox + vc.gridPos.x * tileSize, oy + vc.gridPos.y * tileSize, -0.25f);
-                prObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                prObj.transform.localScale = new Vector3(0.28f, 0.28f, 1f);
 
                 var prv = prObj.AddComponent<PressureReleaseValve>();
                 prv.gridPos = vc.gridPos;
@@ -711,7 +711,7 @@ public class GameplayBootstrapper : MonoBehaviour
             var vObj = new GameObject($"Valve_{vc.gridPos.x}_{vc.gridPos.y}");
             vObj.transform.SetParent(valveFolder, false);
             vObj.transform.position = new Vector3(ox + vc.gridPos.x * tileSize, oy + vc.gridPos.y * tileSize, -0.2f);
-            vObj.transform.localScale = new Vector3(0.38f, 0.38f, 1f);
+            vObj.transform.localScale = new Vector3(0.28f, 0.28f, 1f);
             
             var valve = vObj.AddComponent<WaterValve>();
             valve.gridPos = vc.gridPos;
@@ -751,7 +751,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 plObj.transform.position = new Vector3(ox + gc.gridPos.x * tileSize, oy + gc.gridPos.y * tileSize, -0.3f);
-                plObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                plObj.transform.localScale = new Vector3(0.29f, 0.29f, 1f);
 
                 var plGate = plObj.GetComponent<PressureLockGate>();
                 if (plGate == null) plGate = plObj.AddComponent<PressureLockGate>();
@@ -780,7 +780,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 tdObj.transform.position = new Vector3(ox + gc.gridPos.x * tileSize, oy + gc.gridPos.y * tileSize, -0.3f);
-                tdObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                tdObj.transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
                 var tdGate = tdObj.GetComponent<TempleDoor>();
                 if (tdGate == null) tdGate = tdObj.AddComponent<TempleDoor>();
@@ -808,7 +808,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 sbObj.transform.position = new Vector3(ox + gc.gridPos.x * tileSize, oy + gc.gridPos.y * tileSize, -0.3f);
-                sbObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                sbObj.transform.localScale = new Vector3(0.24f, 0.24f, 1f);
 
                 var sbGate = sbObj.GetComponent<StoneBridge>();
                 if (sbGate == null) sbGate = sbObj.AddComponent<StoneBridge>();
@@ -889,7 +889,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 bObj.transform.position = new Vector3(ox + bc.gridPos.x * tileSize, oy + bc.gridPos.y * tileSize, -0.2f);
-                bObj.transform.localScale = new Vector3(0.85f, 0.85f, 1f);
+                bObj.transform.localScale = new Vector3(0.46f, 0.46f, 1f);
 
                 var booster = bObj.GetComponent<CurrentBooster>();
                 if (booster == null) booster = bObj.AddComponent<CurrentBooster>();
@@ -929,7 +929,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 lObj.transform.position = new Vector3(ox + lc.gridPos.x * tileSize, oy + lc.gridPos.y * tileSize, -0.25f);
-                lObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                lObj.transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
                 var leak = lObj.GetComponent<OxygenLeak>();
                 if (leak == null) leak = lObj.AddComponent<OxygenLeak>();
@@ -1001,7 +1001,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 tObj.transform.position = new Vector3(ox + tc.gridPos.x * tileSize, oy + tc.gridPos.y * tileSize, -0.25f);
-                tObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                tObj.transform.localScale = new Vector3(0.25f, 0.25f, 1f);
 
                 var tremor = tObj.GetComponent<TremorZone>();
                 if (tremor == null) tremor = tObj.AddComponent<TremorZone>();
@@ -1042,7 +1042,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 dObj.transform.position = new Vector3(ox + dc.gridPos.x * tileSize, oy + dc.gridPos.y * tileSize, -0.22f);
-                dObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                dObj.transform.localScale = new Vector3(0.25f, 0.25f, 1f);
 
                 var diversion = dObj.GetComponent<RouteDiversion>();
                 if (diversion == null) diversion = dObj.AddComponent<RouteDiversion>();
@@ -1082,7 +1082,7 @@ public class GameplayBootstrapper : MonoBehaviour
                 }
 
                 bObj.transform.position = new Vector3(ox + bc.gridPos.x * tileSize, oy + bc.gridPos.y * tileSize, -0.22f);
-                bObj.transform.localScale = new Vector3(0.44f, 0.44f, 1f);
+                bObj.transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
                 var beacon = bObj.GetComponent<AbyssalBeacon>();
                 if (beacon == null) beacon = bObj.AddComponent<AbyssalBeacon>();
@@ -1120,7 +1120,7 @@ public class GameplayBootstrapper : MonoBehaviour
                     }
 
                     rObj.transform.position = new Vector3(ox + rc.gridPos.x * tileSize, oy + rc.gridPos.y * tileSize, -0.2f);
-                    rObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                    rObj.transform.localScale = new Vector3(0.26f, 0.26f, 1f);
 
                     var rune = rObj.GetComponent<AncientRune>();
                     if (rune == null) rune = rObj.AddComponent<AncientRune>();
@@ -1156,7 +1156,7 @@ public class GameplayBootstrapper : MonoBehaviour
                     }
 
                     eObj.transform.position = new Vector3(ox + ec.gridPos.x * tileSize, oy + ec.gridPos.y * tileSize, -0.25f);
-                    eObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                    eObj.transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
                     var relic = eObj.GetComponent<EnergyRelic>();
                     if (relic == null) relic = eObj.AddComponent<EnergyRelic>();
@@ -1192,7 +1192,7 @@ public class GameplayBootstrapper : MonoBehaviour
                     }
 
                     sObj.transform.position = new Vector3(ox + sc.gridPos.x * tileSize, oy + sc.gridPos.y * tileSize, -0.2f);
-                    sObj.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+                    sObj.transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 
                     var seal = sObj.GetComponent<AncientSeal>();
                     if (seal == null) seal = sObj.AddComponent<AncientSeal>();

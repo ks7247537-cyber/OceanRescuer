@@ -238,7 +238,7 @@ public class MoveManager : MonoBehaviour
     // ─────────────────────────────────────────────────────────────────────────
     // Undo last move / action
     // ─────────────────────────────────────────────────────────────────────────
-    public bool CanUndo => _undoStack.Count > 0 && (GameManager.Instance == null || !GameManager.Instance.IsGameOver);
+    public bool CanUndo => _undoStack.Count > 0 && Time.timeScale > 0f && !GameplayHUD.IsGameplayBlocked && (GameManager.Instance == null || !GameManager.Instance.IsGameOver);
     public int UndosLeft => _undoStack.Count;
 
     public void Undo()

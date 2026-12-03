@@ -56,11 +56,17 @@ public class LevelSelectionManager : MonoBehaviour
 
     private static readonly string[] WORLD_NAMES = { "Coral Reef", "Deep Ocean", "Lost City" };
     private Coroutine _energyCountdownCoroutine;
+    private bool _hasStarted = false;
 
     private void Start()
     {
         SaveManager.EnsureInitialized();
         worldIndex = Mathf.Clamp(SaveManager.GetSelectedWorld(), 0, WorldConfig.TOTAL_WORLDS - 1);
+        if (!SaveManager.IsWorldUnlocked(worldIndex))
+        {
+            worldIndex = 0;
+            SaveManager.SetSelectedWorld(0);
+        }
 
         WorldConfig config = WorldConfig.GetConfig(worldIndex);
 
@@ -70,11 +76,7 @@ public class LevelSelectionManager : MonoBehaviour
             worldTitleText.text = config.displayName;
         }
 
-        if (backButton != null)
-        {
-            backButton.onClick.RemoveAllListeners();
-            backButton.onClick.AddListener(OnBackClicked);
-        }
+        UIInputGuard.BindButtonSingle(backButton, this, nameof(OnBackClicked), OnBackClicked);
 
         // Apply world-specific background in Level Selection
         var canvas = GetLocalCanvas();
@@ -120,6 +122,23 @@ public class LevelSelectionManager : MonoBehaviour
 
         EnergyManager.OnEnergyChanged += UpdateEnergyUI;
         UpdateEnergyUI();
+        _hasStarted = true;
+    }
+
+    private void OnEnable()
+    {
+        if (_hasStarted)
+        {
+            worldIndex = Mathf.Clamp(SaveManager.GetSelectedWorld(), 0, WorldConfig.TOTAL_WORLDS - 1);
+            if (!SaveManager.IsWorldUnlocked(worldIndex))
+            {
+                worldIndex = 0;
+                SaveManager.SetSelectedWorld(0);
+            }
+            SetupWorldNavigation();
+            PopulateLevelButtons();
+            UpdateEnergyUI();
+        }
     }
 
     private GameObject _headerObj;
@@ -321,6 +340,13 @@ public class LevelSelectionManager : MonoBehaviour
             if (canvas != null)
             {
                 var tr = canvas.transform.Find("InsufficientEnergyDialog");
+                if (tr == null)
+                {
+                    foreach (var child in canvas.GetComponentsInChildren<Transform>(true))
+                    {
+                        if (child.name == "InsufficientEnergyDialog") { tr = child; break; }
+                    }
+                }
                 if (tr != null) energyDialogObject = tr.gameObject;
             }
         }
@@ -400,15 +426,28 @@ public class LevelSelectionManager : MonoBehaviour
         if (energyTimerCountdownText != null && EnergyManager.Instance != null)
         {
             string timer = EnergyManager.Instance.GetFormattedTimer();
-            energyTimerCountdownText.text = string.IsNullOrEmpty(timer) ? "Full" : $"+1 in {timer}";
+            energyTimerCountdownText.text = string.IsNullOrEmpty(timer)
+                ? "Full"
+                : (timer.StartsWith("+1") || timer == "Full" ? timer : $"+1 in {timer}");
         }
 
         if (energyStatusNoticeText != null)
         {
-            energyStatusNoticeText.text = "Refill with Coins or in Shop to keep playing!";
-            energyStatusNoticeText.color = new Color(0.82f, 0.91f, 1f);
+            if (!_hasCachedEnergyStatus)
+            {
+                _cachedEnergyStatusColor = energyStatusNoticeText.color;
+                if (!string.IsNullOrEmpty(energyStatusNoticeText.text))
+                    _cachedEnergyStatusText = energyStatusNoticeText.text;
+                _hasCachedEnergyStatus = true;
+            }
+            energyStatusNoticeText.text = _cachedEnergyStatusText;
+            energyStatusNoticeText.color = _cachedEnergyStatusColor;
         }
     }
+
+    private bool _hasCachedEnergyStatus = false;
+    private Color _cachedEnergyStatusColor = new Color(1f, 0.843f, 0f, 1f);
+    private string _cachedEnergyStatusText = "Refill with Coins or in Shop to keep playing!";
 
     private System.Collections.IEnumerator EnergyDialogCountdownRoutine()
     {
@@ -417,7 +456,9 @@ public class LevelSelectionManager : MonoBehaviour
             if (energyTimerCountdownText != null && EnergyManager.Instance != null)
             {
                 string timer = EnergyManager.Instance.GetFormattedTimer();
-                energyTimerCountdownText.text = string.IsNullOrEmpty(timer) ? "Full" : $"+1 in {timer}";
+                energyTimerCountdownText.text = string.IsNullOrEmpty(timer)
+                    ? "Full"
+                    : (timer.StartsWith("+1") || timer == "Full" ? timer : $"+1 in {timer}");
             }
 
             if (energyCurrentValueText != null && EnergyManager.Instance != null)

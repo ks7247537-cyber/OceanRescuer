@@ -35,7 +35,7 @@ public class ShopManager : MonoBehaviour
     public static readonly ShopItemData[] ITEMS_CATALOG = new[]
     {
         new ShopItemData { itemId = "item_magnet",    displayName = "Coin Magnet",   description = "Attracts nearby coins", coinCost = 100, rewardPowerUp = "Magnet", rewardPowerUpCount = 1 },
-        new ShopItemData { itemId = "item_freeze",    displayName = "Freeze Timer",  description = "Freezes level timer",   coinCost = 100, rewardPowerUp = "Freeze", rewardPowerUpCount = 1 },
+        new ShopItemData { itemId = "item_moves",     displayName = "Extra Moves",   description = "+5 Extra Moves",        coinCost = 100, rewardPowerUp = "ExtraMoves", rewardPowerUpCount = 1 },
         new ShopItemData { itemId = "item_wrench",    displayName = "Super Wrench",  description = "Auto-rotates next pipe",coinCost = 150, rewardPowerUp = "Wrench", rewardPowerUpCount = 1 },
         new ShopItemData { itemId = "item_hint",      displayName = "Path Hint",     description = "Highlights flow path",  coinCost = 50,  rewardPowerUp = "Hint",   rewardPowerUpCount = 1 },
         new ShopItemData { itemId = "item_bubble",    displayName = "Bubble Shield", description = "Shields water pipes",   coinCost = 100, rewardPowerUp = "Bubble", rewardPowerUpCount = 1 },
@@ -108,12 +108,12 @@ public class ShopManager : MonoBehaviour
 
     private void Start()
     {
-        // Wire listeners if not already wired in editor
-        if (tabItems != null) tabItems.onClick.AddListener(OnTabItemsClicked);
-        if (tabEnergy != null) tabEnergy.onClick.AddListener(OnTabEnergyClicked);
-        if (tabRewards != null) tabRewards.onClick.AddListener(OnTabRewardsClicked);
-        if (tabGems != null) tabGems.onClick.AddListener(OnTabGemsClicked);
-        if (closeButton != null) closeButton.onClick.AddListener(CloseShop);
+        // Wire listeners only if not already wired persistently in the scene
+        UIInputGuard.BindButtonSingle(tabItems, this, nameof(OnTabItemsClicked), OnTabItemsClicked);
+        UIInputGuard.BindButtonSingle(tabEnergy, this, nameof(OnTabEnergyClicked), OnTabEnergyClicked);
+        UIInputGuard.BindButtonSingle(tabRewards, this, nameof(OnTabRewardsClicked), OnTabRewardsClicked);
+        UIInputGuard.BindButtonSingle(tabGems, this, nameof(OnTabGemsClicked), OnTabGemsClicked);
+        UIInputGuard.BindButtonSingle(closeButton, this, nameof(CloseShop), CloseShop);
     }
 
     // ── Category Switching ────────────────────────────────────────────────────

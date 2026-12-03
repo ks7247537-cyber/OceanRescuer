@@ -53,6 +53,18 @@ public class UIPanelTransition : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        if (_rectTransform != null && _originalScale != Vector3.zero)
+        {
+            _rectTransform.localScale = _originalScale;
+        }
+        if (_canvasGroup != null)
+        {
+            _canvasGroup.alpha = 1f;
+        }
+    }
+
     /// <summary>
     /// Play juicy cartoon bounce-in animation.
     /// </summary>
