@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: 333af5c7b14354a4e80c2873789f5f1e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3748036591110902809
+    second: Open Treasure Chest and Gem Hoard_0
+  - first:
+      213: -858962629966362256
+    second: Open Treasure Chest and Gem Hoard_1
+  - first:
+      213: -3054272183813421090
+    second: Open Treasure Chest and Gem Hoard_2
+  - first:
+      213: -217235536485557673
+    second: Open Treasure Chest and Gem Hoard_3
+  - first:
+      213: 2470145526620310299
+    second: Open Treasure Chest and Gem Hoard_4
+  - first:
+      213: -5493892534013320244
+    second: Open Treasure Chest and Gem Hoard_5
+  - first:
+      213: 2717780518202318002
+    second: Open Treasure Chest and Gem Hoard_6
+  - first:
+      213: 7479527653986328083
+    second: Open Treasure Chest and Gem Hoard_7
+  - first:
+      213: -911704839761780937
+    second: Open Treasure Chest and Gem Hoard_8
+  - first:
+      213: -3329360736823062872
+    second: Open Treasure Chest and Gem Hoard_9
+  - first:
+      213: 1102275301076161750
+    second: Open Treasure Chest and Gem Hoard_10
+  - first:
+      213: -1687233109882768182
+    second: Open Treasure Chest and Gem Hoard_11
+  - first:
+      213: 7300815484532493990
+    second: Open Treasure Chest and Gem Hoard_12
+  - first:
+      213: -2757705346606687836
+    second: Open Treasure Chest and Gem Hoard_13
+  - first:
+      213: -2964259126447112114
+    second: Open Treasure Chest and Gem Hoard_14
+  - first:
+      213: 7288525417659040097
+    second: Open Treasure Chest and Gem Hoard_15
+  - first:
+      213: -906971794315794007
+    second: Open Treasure Chest and Gem Hoard_16
+  - first:
+      213: -5552675656537696325
+    second: Open Treasure Chest and Gem Hoard_17
+  - first:
+      213: -3754365237291877445
+    second: Open Treasure Chest and Gem Hoard_18
+  - first:
+      213: 6643782071708134806
+    second: Open Treasure Chest and Gem Hoard_19
+  - first:
+      213: 3291830996950025451
+    second: Open Treasure Chest and Gem Hoard_20
+  - first:
+      213: 3879168197465680569
+    second: Open Treasure Chest and Gem Hoard_21
+  - first:
+      213: -1715649175004488348
+    second: Open Treasure Chest and Gem Hoard_22
+  - first:
+      213: -8368577080912571867
+    second: Open Treasure Chest and Gem Hoard_23
+  - first:
+      213: 672854436930761450
+    second: Open Treasure Chest and Gem Hoard_24
+  - first:
+      213: 128363234896520355
+    second: Open Treasure Chest and Gem Hoard_25
+  - first:
+      213: 7804925103302360038
+    second: Open Treasure Chest and Gem Hoard_26
+  - first:
+      213: 9202985328963291694
+    second: Open Treasure Chest and Gem Hoard_27
+  - first:
+      213: -835619978924486821
+    second: Open Treasure Chest and Gem Hoard_28
+  - first:
+      213: -1492590164642947405
+    second: Open Treasure Chest and Gem Hoard_29
+  - first:
+      213: -4932126783372834970
+    second: Open Treasure Chest and Gem Hoard_30
+  - first:
+      213: -1993619426870093651
+    second: Open Treasure Chest and Gem Hoard_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1217
+        height: 1238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb2bad049c4cfbc0800000000000000
+      internalID: -3748036591110902809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 53
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079058df90a5414f0800000000000000
+      internalID: -858962629966362256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 87
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed7c17c81ab0d95d0800000000000000
+      internalID: -3054272183813421090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_3
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 127
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75adf273e693cfcf0800000000000000
+      internalID: -217235536485557673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_4
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 41
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b49b1e448b74220800000000000000
+      internalID: 2470145526620310299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_5
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 87
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc327f329d5c1c3b0800000000000000
+      internalID: -5493892534013320244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_6
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 65
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc1dec5bfe77b520800000000000000
+      internalID: 2717780518202318002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_7
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 101
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ed097e5ce9cc760800000000000000
+      internalID: 7479527653986328083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f9ef55749f853f0800000000000000
+      internalID: -911704839761780937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_9
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 15
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae4780bc0cbbc1d0800000000000000
+      internalID: -3329360736823062872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_10
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 23
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4d455db811c4f00800000000000000
+      internalID: 1102275301076161750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_11
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 24
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4f8280d6eb598e0800000000000000
+      internalID: -1687233109882768182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_12
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 144
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae0b367005b15560800000000000000
+      internalID: 7300815484532493990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_13
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 143
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a910542999aab9d0800000000000000
+      internalID: -2757705346606687836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_14
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 137
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4009e1a706dcd6d0800000000000000
+      internalID: -2964259126447112114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_15
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 135
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16109f7404b062560800000000000000
+      internalID: 7288525417659040097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_16
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 130
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9228a55f9c963f0800000000000000
+      internalID: -906971794315794007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_17
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 47
+        width: 40
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb79c13e8eee0f2b0800000000000000
+      internalID: -5552675656537696325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_18
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 62
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb742a45b0d5ebc0800000000000000
+      internalID: -3754365237291877445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_19
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 15
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69da54d0894733c50800000000000000
+      internalID: 6643782071708134806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_20
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 81
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be483d1d9deeead20800000000000000
+      internalID: 3291830996950025451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_21
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 51
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba2fe14ce295d530800000000000000
+      internalID: 3879168197465680569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_22
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 20
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d5aac4a2ac038e0800000000000000
+      internalID: -1715649175004488348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_23
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 49
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5221bb8cb77dcdb80800000000000000
+      internalID: -8368577080912571867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_24
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 46
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae2bdc2ab85765900800000000000000
+      internalID: 672854436930761450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_25
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 35
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a42a3a9ea908c100800000000000000
+      internalID: 128363234896520355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_26
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 149
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebbdd8770aa05c60800000000000000
+      internalID: 7804925103302360038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_27
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 163
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a0dfda56297bf70800000000000000
+      internalID: 9202985328963291694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_28
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 165
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f8cf47e084764f0800000000000000
+      internalID: -835619978924486821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_29
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 23
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be17314721494be0800000000000000
+      internalID: -1492590164642947405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_30
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 29
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6674fd172d09d8bb0800000000000000
+      internalID: -4932126783372834970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open Treasure Chest and Gem Hoard_31
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 67
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da81714a1bd3554e0800000000000000
+      internalID: -1993619426870093651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Open Treasure Chest and Gem Hoard_0: -3748036591110902809
+      Open Treasure Chest and Gem Hoard_1: -858962629966362256
+      Open Treasure Chest and Gem Hoard_10: 1102275301076161750
+      Open Treasure Chest and Gem Hoard_11: -1687233109882768182
+      Open Treasure Chest and Gem Hoard_12: 7300815484532493990
+      Open Treasure Chest and Gem Hoard_13: -2757705346606687836
+      Open Treasure Chest and Gem Hoard_14: -2964259126447112114
+      Open Treasure Chest and Gem Hoard_15: 7288525417659040097
+      Open Treasure Chest and Gem Hoard_16: -906971794315794007
+      Open Treasure Chest and Gem Hoard_17: -5552675656537696325
+      Open Treasure Chest and Gem Hoard_18: -3754365237291877445
+      Open Treasure Chest and Gem Hoard_19: 6643782071708134806
+      Open Treasure Chest and Gem Hoard_2: -3054272183813421090
+      Open Treasure Chest and Gem Hoard_20: 3291830996950025451
+      Open Treasure Chest and Gem Hoard_21: 3879168197465680569
+      Open Treasure Chest and Gem Hoard_22: -1715649175004488348
+      Open Treasure Chest and Gem Hoard_23: -8368577080912571867
+      Open Treasure Chest and Gem Hoard_24: 672854436930761450
+      Open Treasure Chest and Gem Hoard_25: 128363234896520355
+      Open Treasure Chest and Gem Hoard_26: 7804925103302360038
+      Open Treasure Chest and Gem Hoard_27: 9202985328963291694
+      Open Treasure Chest and Gem Hoard_28: -835619978924486821
+      Open Treasure Chest and Gem Hoard_29: -1492590164642947405
+      Open Treasure Chest and Gem Hoard_3: -217235536485557673
+      Open Treasure Chest and Gem Hoard_30: -4932126783372834970
+      Open Treasure Chest and Gem Hoard_31: -1993619426870093651
+      Open Treasure Chest and Gem Hoard_4: 2470145526620310299
+      Open Treasure Chest and Gem Hoard_5: -5493892534013320244
+      Open Treasure Chest and Gem Hoard_6: 2717780518202318002
+      Open Treasure Chest and Gem Hoard_7: 7479527653986328083
+      Open Treasure Chest and Gem Hoard_8: -911704839761780937
+      Open Treasure Chest and Gem Hoard_9: -3329360736823062872
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

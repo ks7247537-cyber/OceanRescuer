@@ -498,17 +498,19 @@ public class GameplayBootstrapper : MonoBehaviour
 
         LevelData levelData = LevelData.LoadLevel(worldIndex, levelIndex);
         CurrentLevelData = levelData;
+        DeepOceanSonarHUD.Instance?.RefreshSonarVisibility();
 
         WorldConfig config = WorldConfig.GetConfig(worldIndex);
 
-        // Apply world-specific background sprite (Coral Reef, Deep Ocean, Lost City)
+        // Apply shared clean gameplay background across all three worlds (keeping world-specific art in World/Level Selection)
         var bgObj = GameObject.Find("Background");
         if (bgObj != null)
         {
             var sr = bgObj.GetComponent<SpriteRenderer>();
             if (sr != null)
             {
-                Sprite bgSprite = config.backgroundSprite 
+                Sprite bgSprite = Resources.Load<Sprite>("Backgrounds/GameplayBackground")
+                    ?? config.backgroundSprite
                     ?? Resources.Load<Sprite>(WorldConfig.GetDefaultBackgroundPath(worldIndex));
                 if (bgSprite != null)
                 {

@@ -15,7 +15,7 @@ MonoBehaviour:
   levelNumber: 1
   levelName: Sunken Promenade
   worldName: Lost City
-  difficulty: Very Hard
+  difficulty: Easy
   activeCreature: 0
   abilityUses: 0
   cols: 9
@@ -165,7 +165,7 @@ MonoBehaviour:
   valves:
   - gridPos: {x: 5, y: 0}
     valveType: 0
-    isInitiallyOpen: 0
+    isInitiallyOpen: 1
     allowedDirection: 0
   - gridPos: {x: 5, y: 1}
     valveType: 1

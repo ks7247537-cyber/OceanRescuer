@@ -113,13 +113,17 @@ public class OxygenLeak : MonoBehaviour
 
     public void SetupComponents()
     {
-        // Collider for mobile touch interaction
+        // Collider for mobile touch interaction (~0.62u world box at 0.22f scale, stays within 1.0u tile)
         var col = GetComponent<Collider2D>();
         if (col == null)
         {
             var box = gameObject.AddComponent<BoxCollider2D>();
-            box.size = new Vector2(0.9f, 0.9f);
+            box.size = new Vector2(2.8f, 2.8f);
             box.isTrigger = true;
+        }
+        else if (col is BoxCollider2D existingBox && existingBox.size.x < 2.2f)
+        {
+            existingBox.size = new Vector2(2.8f, 2.8f);
         }
         transform.localScale = new Vector3(0.22f, 0.22f, 1f);
 

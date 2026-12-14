@@ -22,8 +22,8 @@ MonoBehaviour:
   rows: 5
   sourceCell: {x: 0, y: 2}
   sinkCell: {x: 8, y: 2}
-  maxMoves: 16
-  targetMovesFor3Stars: 14
+  maxMoves: 19
+  targetMovesFor3Stars: 17
   pipeTypes:
   - -1
   - -1

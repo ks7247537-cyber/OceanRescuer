@@ -15,7 +15,7 @@ MonoBehaviour:
   levelNumber: 3
   levelName: Sanctuary Portal
   worldName: Lost City
-  difficulty: Very Hard
+  difficulty: Moderate
   activeCreature: 1
   abilityUses: 1
   cols: 9

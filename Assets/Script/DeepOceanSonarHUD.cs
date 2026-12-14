@@ -57,21 +57,42 @@ public class DeepOceanSonarHUD : MonoBehaviour
     private float _cooldownRemaining = 0f;
     private Coroutine _feedbackCoroutine;
     private Color _initialButtonBgColor = Color.white;
+    private Vector3 _iconBaseScale = Vector3.one;
+
+    [Header("Idle Animation")]
+    [SerializeField] private bool pulseIconWhenReady = true;
 
     public bool IsInDeepOcean
     {
         get
         {
-            // LevelData world name check has highest authority if loaded
-            if (GameplayBootstrapper.CurrentLevelData != null && !string.IsNullOrEmpty(GameplayBootstrapper.CurrentLevelData.worldName))
-            {
-                return GameplayBootstrapper.CurrentLevelData.worldName.IndexOf("Deep", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            }
-
-            // SaveManager selected world check (World 1 = Deep Ocean)
-            int selectedWorld = SaveManager.GetSelectedWorld();
-            return (selectedWorld == 1);
+            return IsSonarSupportedInCurrentLevel();
         }
+    }
+
+    public bool IsSonarSupportedInCurrentLevel()
+    {
+        LevelData ld = GameplayBootstrapper.CurrentLevelData;
+        if (ld == null)
+        {
+            ld = LevelData.LoadLevel(SaveManager.GetSelectedWorld(), SaveManager.GetSelectedLevel());
+        }
+
+        if (ld != null)
+        {
+            bool hasConcealedGate = ld.gates != null && ld.gates.Exists(g => g != null && g.isConcealed);
+            bool hasConcealedLeak = ld.oxygenLeaks != null && ld.oxygenLeaks.Exists(l => l != null && l.isConcealed);
+            if (hasConcealedGate || hasConcealedLeak || ld.abyssalDarkness > 0.01f)
+                return true;
+
+            // Check if scene has active SonarTarget components
+            if (FindObjectOfType<SonarTarget>() != null)
+                return true;
+
+            return false;
+        }
+
+        return SaveManager.GetSelectedWorld() == 1;
     }
 
     public bool IsReady => _cooldownRemaining <= 0f;
@@ -83,11 +104,21 @@ public class DeepOceanSonarHUD : MonoBehaviour
 
         SetupReferences();
         if (buttonBackground != null) _initialButtonBgColor = buttonBackground.color;
+        if (sonarIcon != null) _iconBaseScale = sonarIcon.transform.localScale;
 
-        if (!IsInDeepOcean)
+        RefreshSonarVisibility();
+    }
+
+    public void RefreshSonarVisibility()
+    {
+        bool supported = IsSonarSupportedInCurrentLevel();
+        if (sonarButton != null)
+        {
+            sonarButton.gameObject.SetActive(supported);
+        }
+        if (!supported)
         {
             gameObject.SetActive(false);
-            return;
         }
     }
 
@@ -98,11 +129,8 @@ public class DeepOceanSonarHUD : MonoBehaviour
 
     private void Start()
     {
-        if (!IsInDeepOcean)
-        {
-            gameObject.SetActive(false);
-            return;
-        }
+        RefreshSonarVisibility();
+        if (!IsInDeepOcean) return;
 
         SetupReferences();
         SetupButtonListener();
@@ -159,6 +187,17 @@ public class DeepOceanSonarHUD : MonoBehaviour
 
         if (buttonLabel == null && sonarButton != null)
             buttonLabel = sonarButton.transform.Find("ButtonLabel")?.GetComponent<TextMeshProUGUI>();
+        if (buttonLabel != null)
+        {
+            buttonLabel.enableAutoSizing = true;
+            buttonLabel.fontSizeMin = 12;
+            buttonLabel.fontSizeMax = 18;
+            var lblRt = buttonLabel.rectTransform;
+            if (lblRt != null && lblRt.anchoredPosition.y < -8f)
+            {
+                lblRt.anchoredPosition = new Vector2(lblRt.anchoredPosition.x, -8f);
+            }
+        }
 
         if (cooldownText == null && sonarButton != null)
             cooldownText = sonarButton.transform.Find("CooldownText")?.GetComponent<TextMeshProUGUI>();
@@ -283,11 +322,15 @@ public class DeepOceanSonarHUD : MonoBehaviour
             }
         }
 
-        // Idle pulsing animation on icon when ready
-        if (ready && sonarIcon != null)
+        // Idle pulsing animation on icon when ready (preserves designer base scale)
+        if (pulseIconWhenReady && ready && sonarIcon != null)
         {
             float pulse = 1f + 0.08f * Mathf.Sin(Time.time * 3f);
-            sonarIcon.transform.localScale = Vector3.one * pulse;
+            sonarIcon.transform.localScale = _iconBaseScale * pulse;
+        }
+        else if (sonarIcon != null)
+        {
+            sonarIcon.transform.localScale = _iconBaseScale;
         }
     }
 

@@ -11,6 +11,7 @@ public class MainMenuManager : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private ExitConfirmationPopupController exitGamePopup;
 
     [Header("Currency & Energy Display (top bar)")]
     [SerializeField] private TextMeshProUGUI coinText;
@@ -41,20 +42,51 @@ public class MainMenuManager : MonoBehaviour
                 playBtn.gameObject.AddComponent<UIGlowPulse>();
             }
 
-            // Mobile Safe Area Protection for Top Bar Badges
-            var coinPanel = canvas.transform.Find("CoinPanel");
-            if (coinPanel != null && coinPanel.GetComponent<UISafeAreaHandler>() == null)
+            // Mobile Safe Area Protection for Top Bar & Corner Buttons (no duplicates/nesting)
+            var coinPanel = canvas.transform.Find("CoinPanel") ?? canvas.transform.Find("CoinPill");
+            if (coinPanel != null) UISafeAreaHandler.EnsureOnEdge(coinPanel.gameObject, false, true, true, false);
+            var gemPanel = canvas.transform.Find("GemPanel") ?? canvas.transform.Find("GemPill");
+            if (gemPanel != null) UISafeAreaHandler.EnsureOnEdge(gemPanel.gameObject, false, true, true, false);
+            var energyBadge = energyText != null && energyText.transform.parent != null ? energyText.transform.parent.gameObject : null;
+            if (energyBadge != null) UISafeAreaHandler.EnsureOnEdge(energyBadge, false, true, true, false);
+            var settingsBtn = canvas.transform.Find("SettingsButton");
+            if (settingsBtn != null)
             {
-                coinPanel.gameObject.AddComponent<UISafeAreaHandler>();
+                UISafeAreaHandler.EnsureOnEdge(settingsBtn.gameObject, true, false, true, false);
+                EnsureButtonSubLabel(settingsBtn, "Settings");
             }
-            var gemPanel = canvas.transform.Find("GemPanel");
-            if (gemPanel != null && gemPanel.GetComponent<UISafeAreaHandler>() == null)
+            var shopBtn = canvas.transform.Find("ShopButton");
+            if (shopBtn != null)
             {
-                gemPanel.gameObject.AddComponent<UISafeAreaHandler>();
+                UISafeAreaHandler.EnsureOnEdge(shopBtn.gameObject, true, false, false, true);
+                EnsureButtonSubLabel(shopBtn, "Shop");
             }
         }
 
         EnergyManager.OnEnergyChanged += RefreshCurrencyDisplay;
+    }
+
+    private void EnsureButtonSubLabel(Transform btn, string labelText)
+    {
+        if (btn == null || btn.Find("SubLabel") != null) return;
+        if (btn.GetComponentInChildren<TextMeshProUGUI>() != null) return;
+        var go = new GameObject("SubLabel", typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(btn, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.5f, 0f);
+        rt.anchorMax = new Vector2(0.5f, 0f);
+        rt.pivot = new Vector2(0.5f, 1f);
+        rt.anchoredPosition = new Vector2(0f, -4f);
+        rt.sizeDelta = new Vector2(120f, 26f);
+        var tmp = go.GetComponent<TextMeshProUGUI>();
+        tmp.text = labelText;
+        tmp.fontSize = 18f;
+        tmp.fontStyle = FontStyles.Bold;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = Color.white;
+        tmp.outlineWidth = 0.25f;
+        tmp.outlineColor = new Color32(4, 16, 40, 240);
+        tmp.raycastTarget = false;
     }
 
     private void OnDestroy()
@@ -64,38 +96,50 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnEnable() => RefreshCurrencyDisplay();
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (exitGamePopup != null && exitGamePopup.gameObject.activeSelf)
+            {
+                exitGamePopup.HandleCloseOnly();
+            }
+            else if (shopPanel != null && shopPanel.activeSelf)
+            {
+                OnCloseShopClicked();
+            }
+            else if (settingsPanel != null && settingsPanel.activeSelf)
+            {
+                settingsPanel.SetActive(false);
+            }
+            else if (exitGamePopup != null)
+            {
+                exitGamePopup.Open(
+                    onKeepPlaying: () => { },
+                    onConfirmExit: () =>
+                    {
+                        PlayerPrefs.Save();
+                        Application.Quit();
+                    });
+            }
+        }
+    }
+
     private void SetupEnergyDisplay()
     {
-        if (energyText != null) return;
-
         var canvas = FindObjectOfType<Canvas>();
         if (canvas == null) return;
-
-        var existing = canvas.transform.Find("SafeAreaContainer/TopBar/EnergyBadge")
-                    ?? canvas.transform.Find("TopBar/EnergyBadge") 
-                    ?? canvas.transform.Find("EnergyBadge");
-        if (existing != null)
-        {
-            energyText = existing.GetComponentInChildren<TextMeshProUGUI>();
-            if (energyText != null)
-            {
-                energyText.enableAutoSizing = true;
-                energyText.fontSizeMin = 18;
-                energyText.fontSizeMax = 28;
-                energyText.fontStyle = FontStyles.Bold;
-                energyText.alignment = TextAlignmentOptions.Midline;
-            }
-            return;
-        }
+        Transform refPill = canvas.transform.Find("CoinPanel");
+        energyText = EnergyManager.EnsureEnergyBadge(canvas, energyText, refPill, new Vector2(280f, 0f));
     }
 
     public void RefreshCurrencyDisplay()
     {
-        if (coinText != null) coinText.text = SaveManager.GetCoins().ToString();
-        if (gemText  != null) gemText.text  = SaveManager.GetGems().ToString();
+        if (coinText != null) coinText.text = SaveManager.GetCoins().ToString("N0");
+        if (gemText  != null) gemText.text  = SaveManager.GetGems().ToString("N0");
         if (energyText != null && EnergyManager.Instance != null)
         {
-            energyText.text = EnergyManager.Instance.GetFormattedEnergy();
+            energyText.text = EnergyManager.Instance.GetFormattedBadgeLabel();
         }
     }
 

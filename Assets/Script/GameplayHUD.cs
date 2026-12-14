@@ -33,6 +33,7 @@ public class GameplayHUD : MonoBehaviour
     [Header("Pause Button")]
     public Button pauseButton;
     public GameObject pausePanel;
+    public ExitConfirmationPopupController exitConfirmationPopup;
     public Button resumeButton;
     public Button pauseRestartBtn;
     public Button pauseMenuBtn;
@@ -139,8 +140,9 @@ public class GameplayHUD : MonoBehaviour
 
         if (rewardCollectBtn == null && rewardPanel != null)
         {
-            rewardCollectBtn = rewardPanel.transform.Find("RewardCard/CollectButton")?.GetComponent<Button>()
-                            ?? rewardPanel.GetComponentInChildren<Button>();
+            rewardCollectBtn = (rewardPanel.transform.Find("PopupContent/CollectButton")
+                            ?? rewardPanel.transform.Find("RewardCard/CollectButton"))?.GetComponent<Button>()
+                            ?? rewardPanel.GetComponentInChildren<Button>(true);
         }
 
         if (rewardCollectBtn != null)
@@ -201,17 +203,18 @@ public class GameplayHUD : MonoBehaviour
         UIInputGuard.BindButtonSingle(pauseButton,    this, nameof(OnPauseClicked),     OnPauseClicked);
         UIInputGuard.BindButtonSingle(nextLevelBtn,   this, nameof(OnNextLevelClicked), OnNextLevelClicked);
 
-        // Wire Pause Panel internal buttons
+        // Wire Pause Panel internal buttons (supports both direct children and PopupContent/ nesting)
         if (pausePanel != null)
         {
+            Transform contentRoot = pausePanel.transform.Find("PopupContent") ?? pausePanel.transform;
             if (resumeButton == null)
-                resumeButton = pausePanel.transform.Find("ResumeButton")?.GetComponent<Button>();
+                resumeButton = (contentRoot.Find("ResumeButton") ?? pausePanel.transform.Find("ResumeButton"))?.GetComponent<Button>();
             if (pauseRestartBtn == null)
-                pauseRestartBtn = pausePanel.transform.Find("RestartButton")?.GetComponent<Button>();
+                pauseRestartBtn = (contentRoot.Find("RestartButton") ?? pausePanel.transform.Find("RestartButton"))?.GetComponent<Button>();
             if (pauseMenuBtn == null)
-                pauseMenuBtn = pausePanel.transform.Find("MenuButton")?.GetComponent<Button>();
+                pauseMenuBtn = (contentRoot.Find("HomeButton") ?? contentRoot.Find("MenuButton") ?? pausePanel.transform.Find("MenuButton"))?.GetComponent<Button>();
             if (pauseSettingsBtn == null)
-                pauseSettingsBtn = pausePanel.transform.Find("SettingsButton")?.GetComponent<Button>();
+                pauseSettingsBtn = (contentRoot.Find("SettingsButton") ?? pausePanel.transform.Find("SettingsButton"))?.GetComponent<Button>();
 
             UIInputGuard.BindButtonSingle(resumeButton,     this, nameof(OnResumeClicked),        OnResumeClicked);
             UIInputGuard.BindButtonSingle(pauseRestartBtn,  this, nameof(OnRestartClicked),       OnRestartClicked);
@@ -239,7 +242,7 @@ public class GameplayHUD : MonoBehaviour
         LevelData ld = LevelData.LoadLevel(worldIndex, levelIndex);
         string diffTag = ld != null ? $" ({ld.difficulty})" : "";
 
-        if (levelText     != null) levelText.text = $"Level {displayLevel}";
+        if (levelText     != null) levelText.text = $"{displayLevel}";
         if (levelNameText != null) levelNameText.text = $"World {displayWorld} · Level {displayLevel}{diffTag}";
 
         int maxMoves = ld != null && ld.maxMoves > 0 ? ld.maxMoves : GameplayBootstrapper.GetDefaultMaxMoves(levelIndex);
@@ -253,6 +256,7 @@ public class GameplayHUD : MonoBehaviour
         UpdateMoveDisplay(MoveManager.Instance.MoveCount);
         UpdateUndoDisplay();
         UpdateCurrencyDisplay();
+        TypographyStyler.ApplyToActiveScene();
 
         // Switch background music to peaceful gameplay theme
         AudioManager.Instance?.PlayGameplayMusic();
@@ -268,6 +272,28 @@ public class GameplayHUD : MonoBehaviour
                 canvas.gameObject.AddComponent<UIBubbleEffect>();
             }
             UIButtonFeedback.AttachRecursively(canvas.transform);
+
+            // Safe area protection for corner/edge HUD elements (no nested handlers)
+            var topBar = canvas.transform.Find("TopBar") ?? canvas.transform.Find("HUD_TopBar");
+            if (topBar != null && topBar.GetComponentInChildren<UISafeAreaHandler>(true) == null)
+            {
+                UISafeAreaHandler.EnsureOnEdge(topBar.gameObject, true, true, true, false);
+            }
+            var dock = FindObjectOfType<PowerUpDockUI>();
+            if (dock != null) UISafeAreaHandler.EnsureOnEdge(dock.gameObject, true, false, false, true);
+            var sonar = FindObjectOfType<DeepOceanSonarHUD>();
+            if (sonar != null) UISafeAreaHandler.EnsureOnEdge(sonar.gameObject, true, false, false, true);
+            var ability = FindObjectOfType<CreatureAbilityHUD>();
+            if (ability != null) UISafeAreaHandler.EnsureOnEdge(ability.gameObject, false, true, false, true);
+            var pressure = FindObjectOfType<DeepOceanPressureHUD>();
+            if (pressure != null)
+            {
+                UISafeAreaHandler.EnsureOnEdge(pressure.gameObject, false, true, false, true);
+            }
+            if (restartButton != null)
+            {
+                UISafeAreaHandler.EnsureOnEdge(restartButton.gameObject, false, false, false, true);
+            }
         }
 
         EnsurePanelTransition(winPanel);
@@ -278,49 +304,61 @@ public class GameplayHUD : MonoBehaviour
 
     private void EnsurePanelTransition(GameObject panel)
     {
+        // Preserve designer-configured Edit Mode transforms on result, reward & pause panels
+        if (panel == winPanel || panel == failPanel || panel == pausePanel || panel == rewardPanel) return;
         if (panel != null && panel.GetComponent<UIPanelTransition>() == null)
         {
             panel.AddComponent<UIPanelTransition>();
         }
     }
 
+    private TextMeshProUGUI _energyTimerText;
+    private GameplayTopBarController _topBarController;
+
     private void SetupEnergyBadge()
     {
         var canvas = GetComponentInParent<Canvas>() ?? FindObjectOfType<Canvas>();
         if (canvas == null) return;
 
-        if (energyText == null)
+        if (_topBarController == null)
+            _topBarController = canvas.GetComponentInChildren<GameplayTopBarController>(true);
+
+        Transform energyBadge = canvas.transform.Find("SafeArea/TopBar/EnergyPanel")
+                             ?? canvas.transform.Find("TopBar/SafeAreaContent/EnergyPanel")
+                             ?? canvas.transform.Find("TopBar/TopBarContent/EnergyBadge")
+                             ?? canvas.transform.Find("SafeAreaContainer/TopBar/EnergyBadge")
+                             ?? canvas.transform.Find("TopBar/EnergyBadge")
+                             ?? canvas.transform.Find("EnergyBadge");
+
+        if (energyText == null && energyBadge != null)
         {
-            var existing = canvas.transform.Find("SafeAreaContainer/TopBar/EnergyBadge")
-                        ?? canvas.transform.Find("TopBar/EnergyBadge") 
-                        ?? canvas.transform.Find("EnergyBadge") 
-                        ?? canvas.transform.Find("EnergyBadge_Gameplay");
-            if (existing != null) energyText = existing.GetComponentInChildren<TextMeshProUGUI>();
+            var et = energyBadge.Find("ValueText") ?? energyBadge.Find("EnergyText");
+            energyText = et != null ? et.GetComponent<TextMeshProUGUI>() : energyBadge.GetComponentInChildren<TextMeshProUGUI>();
         }
 
-        if (energyText != null)
+        if (energyBadge == null && energyText != null)
+            energyBadge = energyText.transform.parent;
+
+        if (_energyTimerText == null && energyBadge != null)
         {
-            energyText.enableAutoSizing = true;
-            energyText.fontSizeMin = 18;
-            energyText.fontSizeMax = 28;
-            energyText.fontStyle = FontStyles.Bold;
-            energyText.alignment = TextAlignmentOptions.Midline;
+            var timerT = energyBadge.Find("TimerText") ?? energyBadge.Find("EnergyTimerText");
+            if (timerT != null) _energyTimerText = timerT.GetComponent<TextMeshProUGUI>();
         }
 
         if (coinText == null)
         {
-            var ct = canvas.transform.Find("SafeAreaContainer/TopBar/CoinBadge/CoinText")
-                  ?? canvas.transform.Find("TopBar/CoinBadge/CoinText") 
-                  ?? canvas.transform.Find("SafeAreaContainer/CoinPanel/CoinText")
+            var ct = canvas.transform.Find("SafeArea/TopBar/CoinsPanel/ValueText")
+                  ?? canvas.transform.Find("TopBar/SafeAreaContent/CoinsPanel/ValueText")
+                  ?? canvas.transform.Find("TopBar/TopBarContent/CoinPanel/CoinText")
                   ?? canvas.transform.Find("CoinPanel/CoinText");
             if (ct != null) coinText = ct.GetComponent<TextMeshProUGUI>();
         }
 
         if (gemText == null)
         {
-            var gt = canvas.transform.Find("SafeAreaContainer/TopBar/GemBadge/GemText")
-                  ?? canvas.transform.Find("TopBar/GemBadge/GemText") 
-                  ?? canvas.transform.Find("SafeAreaContainer/GemPanel/GemText")
+            var gt = canvas.transform.Find("SafeArea/TopBar/GemsPanel/ValueText")
+                  ?? canvas.transform.Find("TopBar/SafeAreaContent/GemsPanel/ValueText")
+                  ?? canvas.transform.Find("TopBar/TopBarContent/GemPanel/GemText")
                   ?? canvas.transform.Find("GemPanel/GemText");
             if (gt != null) gemText = gt.GetComponent<TextMeshProUGUI>();
         }
@@ -368,12 +406,37 @@ public class GameplayHUD : MonoBehaviour
     {
         int coins = SaveManager.GetCoins();
         int gems  = SaveManager.GetGems();
-        if (coinText != null) coinText.text = coins.ToString();
-        if (gemText  != null) gemText.text  = gems.ToString();
-        if (energyText != null && EnergyManager.Instance != null)
+
+        if (_topBarController != null)
         {
-            // Display clean current/max energy format (e.g., 30/30, 19/30) matching reference design
-            energyText.text = EnergyManager.Instance.GetFormattedEnergy();
+            _topBarController.UpdateCurrencyVisual(coins, gems);
+        }
+        else
+        {
+            if (coinText != null) coinText.text = coins.ToString("N0");
+            if (gemText  != null) gemText.text  = gems.ToString("N0");
+        }
+
+        if (EnergyManager.Instance != null)
+        {
+            if (energyText != null)
+                energyText.text = EnergyManager.Instance.GetFormattedEnergy();
+
+            if (_energyTimerText != null)
+            {
+                string timerStr = EnergyManager.Instance.GetFormattedCompactTimer();
+                bool showTimer = !string.IsNullOrEmpty(timerStr);
+                _energyTimerText.gameObject.SetActive(showTimer);
+                if (showTimer) _energyTimerText.text = timerStr;
+            }
+
+            if (_topBarController != null)
+            {
+                _topBarController.UpdateEnergyVisual(
+                    EnergyManager.Instance.CurrentEnergy,
+                    EnergyManager.MAX_ENERGY,
+                    EnergyManager.Instance.IsUnlimited);
+            }
         }
     }
 
@@ -386,20 +449,19 @@ public class GameplayHUD : MonoBehaviour
             : GameplayBootstrapper.GetDefaultMaxMoves(levelIndex);
 
         int remaining = Mathf.Max(0, max - count);
-        moveCountText.text = $"Moves Left: {remaining}";
+        moveCountText.text = $"{remaining}";
 
-        // Urgency color feedback
-        if (remaining <= 3 && remaining > 0)
+        if (_topBarController != null)
         {
-            moveCountText.color = new Color(1f, 0.40f, 0.30f, 1f); // Urgent soft coral
-        }
-        else if (remaining <= 5)
-        {
-            moveCountText.color = new Color(1f, 0.85f, 0.30f, 1f); // Warning warm yellow
+            _topBarController.UpdateMovesVisual(remaining);
         }
         else
         {
-            moveCountText.color = Color.white;
+            // Fallback urgency color feedback
+            if (remaining <= 3 && remaining > 0)
+                moveCountText.color = new Color(1f, 0.68f, 0.20f, 1f);
+            else
+                moveCountText.color = Color.white;
         }
     }
 
@@ -410,6 +472,7 @@ public class GameplayHUD : MonoBehaviour
         if (undoButton    != null) undoButton.interactable = canUndo;
         if (undoCountText != null)
             undoCountText.text = $"Undo ({MoveManager.Instance.UndosLeft})";
+        PowerUpDockUI.Instance?.GetComponent<PowerUpPanelVisuals>()?.UpdateUndoState(canUndo);
     }
 
     public void ShowWinPanel()
@@ -526,8 +589,11 @@ public class GameplayHUD : MonoBehaviour
             }
         }
 
-        var transition = rewardPanel.GetComponent<UIPanelTransition>() ?? rewardPanel.AddComponent<UIPanelTransition>();
-        transition.PlayOpen();
+        if (rewardPanel.GetComponentInChildren<UIPopupAnimator>(true) == null)
+        {
+            var transition = rewardPanel.GetComponent<UIPanelTransition>() ?? rewardPanel.AddComponent<UIPanelTransition>();
+            transition.PlayOpen();
+        }
 
         if (rewardCoinsText != null)
         {
@@ -556,15 +622,7 @@ public class GameplayHUD : MonoBehaviour
 
         if (rewardPanel != null)
         {
-            var transition = rewardPanel.GetComponent<UIPanelTransition>();
-            if (transition != null)
-            {
-                transition.PlayClose();
-            }
-            else
-            {
-                rewardPanel.SetActive(false);
-            }
+            rewardPanel.SetActive(false);
         }
 
         TriggerFlyingRewards(
@@ -604,16 +662,12 @@ public class GameplayHUD : MonoBehaviour
 
         AudioManager.Instance?.PlayWin();
 
-        var transition = winPanel.GetComponent<UIPanelTransition>() ?? winPanel.AddComponent<UIPanelTransition>();
-        transition.PlayOpen();
-
         if (nextLevelBtn != null && nextLevelBtn.GetComponent<UIGlowPulse>() == null)
         {
             nextLevelBtn.gameObject.AddComponent<UIGlowPulse>();
         }
 
         UpdateStarDisplay(_cachedStars);
-        transition.AnimateStars(starImages, _cachedStars, 0.22f);
 
         // Celebratory particles & bubbles on Win Panel
         RewardPresentationController.Instance?.SpawnCelebratoryConfetti(winPanel.transform, 14);
@@ -741,9 +795,6 @@ public class GameplayHUD : MonoBehaviour
         }
 
         AudioManager.Instance?.PlayFail();
-
-        var transition = failPanel.GetComponent<UIPanelTransition>() ?? failPanel.AddComponent<UIPanelTransition>();
-        transition.PlayOpen();
 
         if (retryBtn != null && retryBtn.GetComponent<UIGlowPulse>() == null)
         {
@@ -890,8 +941,18 @@ public class GameplayHUD : MonoBehaviour
         {
             pausePanel.SetActive(true);
             pausePanel.transform.SetAsLastSibling();
-            var transition = pausePanel.GetComponent<UIPanelTransition>() ?? pausePanel.AddComponent<UIPanelTransition>();
-            transition.PlayOpen();
+            var cg = pausePanel.GetComponent<CanvasGroup>();
+            if (cg != null)
+            {
+                cg.alpha = 1f;
+                cg.interactable = true;
+                cg.blocksRaycasts = true;
+            }
+            if (pausePanel.GetComponentInChildren<UIPopupAnimator>(true) == null)
+            {
+                var transition = pausePanel.GetComponent<UIPanelTransition>() ?? pausePanel.AddComponent<UIPanelTransition>();
+                transition.PlayOpen();
+            }
         }
         Time.timeScale = 0f;
         AudioManager.Instance?.PlayButtonClick();
@@ -939,7 +1000,11 @@ public class GameplayHUD : MonoBehaviour
     public void OnUndoClicked()
     {
         if (Time.timeScale == 0f || IsAnyBlockingPanelOpen()) return;
-        MoveManager.Instance?.Undo();
+        if (MoveManager.Instance != null && MoveManager.Instance.CanUndo)
+        {
+            MoveManager.Instance.Undo();
+            PowerUpDockUI.Instance?.GetComponent<PowerUpPanelVisuals>()?.PlayUndoEffect();
+        }
     }
 
     public void OnRestartClicked()
@@ -976,6 +1041,21 @@ public class GameplayHUD : MonoBehaviour
     }
 
     public void OnMenuClicked()
+    {
+        if (_isTransitioning) return;
+        if (_isPaused && exitConfirmationPopup != null)
+        {
+            AudioManager.Instance?.PlayButtonClick();
+            exitConfirmationPopup.Open(
+                onKeepPlaying: OnResumeClicked,
+                onConfirmExit: ConfirmLeaveToMenu,
+                onCloseOnly: () => { });
+            return;
+        }
+        ConfirmLeaveToMenu();
+    }
+
+    private void ConfirmLeaveToMenu()
     {
         if (_isTransitioning) return;
         _isTransitioning = true;

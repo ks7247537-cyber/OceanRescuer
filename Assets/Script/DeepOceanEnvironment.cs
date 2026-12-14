@@ -53,14 +53,15 @@ public class DeepOceanEnvironment : MonoBehaviour
         var deepSeaSprite = Resources.Load<Sprite>("Backgrounds/DeepSeaBackground");
         if (deepSeaSprite == null) return;
 
-        // In 2D World space (GameplayScene)
+        // In 2D World space (GameplayScene), use shared clean GameplayBackground
+        var gameplaySprite = Resources.Load<Sprite>("Backgrounds/GameplayBackground") ?? deepSeaSprite;
         var bgObj = GameObject.Find("Background");
         if (bgObj != null)
         {
             var sr = bgObj.GetComponent<SpriteRenderer>();
             if (sr != null)
             {
-                sr.sprite = deepSeaSprite;
+                sr.sprite = gameplaySprite;
                 sr.color = Color.white;
             }
         }

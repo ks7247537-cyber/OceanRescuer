@@ -56,14 +56,15 @@ public class LevelButton : MonoBehaviour
 
     private void EnsureStarSprites()
     {
+        // Preserve the Scene/Inspector star sprites and original gold/gray tinting
         if (starFilledSprite == null)
         {
-            starFilledSprite = Resources.Load<Sprite>("Art/UI/Icons/icon_star_gold") 
+            starFilledSprite = Resources.Load<Sprite>("Art/UI/Icons/icon_star_gold")
                             ?? Resources.Load<Sprite>("icon_star_gold");
         }
         if (starEmptySprite == null)
         {
-            starEmptySprite = Resources.Load<Sprite>("Art/UI/Icons/icon_star_silver") 
+            starEmptySprite = Resources.Load<Sprite>("Art/UI/Icons/icon_star_silver")
                            ?? Resources.Load<Sprite>("icon_star_silver");
         }
     }
@@ -149,14 +150,53 @@ public class LevelButton : MonoBehaviour
             }
         }
 
-        // Pulse animation on level buttons
+        // Pulse ONLY the current unlocked next level (never completed or locked levels)
         if (_glowPulse == null)
             _glowPulse = gameObject.GetComponent<UIGlowPulse>() ?? gameObject.AddComponent<UIGlowPulse>();
-        _glowPulse.enabled = true;
+        _glowPulse.enabled = isCurrent && isUnlocked;
 
         // Button interactability
         if (_button != null)
             _button.interactable = isUnlocked;
+    }
+
+    public void SetDifficultyTag(string difficulty, bool isUnlocked)
+    {
+        var tagTr = transform.Find("DifficultyTag");
+        TextMeshProUGUI tagTxt;
+        if (tagTr == null)
+        {
+            var go = new GameObject("DifficultyTag", typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(transform, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 1f);
+            rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.pivot = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = new Vector2(0f, -6f);
+            rt.sizeDelta = new Vector2(110f, 22f);
+            tagTxt = go.GetComponent<TextMeshProUGUI>();
+            tagTxt.fontSize = 13f;
+            tagTxt.fontStyle = FontStyles.Bold;
+            tagTxt.alignment = TextAlignmentOptions.Center;
+            tagTxt.raycastTarget = false;
+        }
+        else
+        {
+            tagTxt = tagTr.GetComponent<TextMeshProUGUI>();
+        }
+
+        if (tagTxt == null) return;
+        tagTxt.gameObject.SetActive(isUnlocked && !string.IsNullOrEmpty(difficulty));
+        if (!isUnlocked || string.IsNullOrEmpty(difficulty)) return;
+
+        string shortTag = difficulty.StartsWith("Easy") ? "EASY"
+                        : difficulty.StartsWith("Mod") ? "MEDIUM"
+                        : difficulty.StartsWith("Very") ? "EXPERT"
+                        : "HARD";
+        tagTxt.text = shortTag;
+        tagTxt.color = shortTag == "EASY" ? new Color(0.45f, 1f, 0.65f, 1f)
+                     : shortTag == "MEDIUM" ? new Color(1f, 0.88f, 0.35f, 1f)
+                     : new Color(1f, 0.50f, 0.45f, 1f);
     }
 
     /// <summary>Register a callback invoked when the button is clicked.</summary>

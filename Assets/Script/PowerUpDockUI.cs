@@ -48,6 +48,7 @@ public class PowerUpDockUI : MonoBehaviour
         public GameObject quantityBadge;
         public CanvasGroup canvasGroup;
         public Image glowOutline;
+        [HideInInspector] public int lastCount = -1;
     }
 
     [Header("Dock Layout References")]
@@ -128,6 +129,8 @@ public class PowerUpDockUI : MonoBehaviour
         WireButtonElements(ref hintButton, "HintButton", PowerUpService.POWERUP_HINT);
         WireButtonElements(ref wrenchButton, "WrenchButton", PowerUpService.POWERUP_WRENCH);
         WireButtonElements(ref extraMovesButton, "ExtraMovesButton", PowerUpService.POWERUP_EXTRA_MOVES);
+        if (extraMovesButton.button == null)
+            WireButtonElements(ref extraMovesButton, "RescueButton", PowerUpService.POWERUP_EXTRA_MOVES);
 
         // Feedback toast
         if (feedbackToastText == null)
@@ -220,6 +223,7 @@ public class PowerUpDockUI : MonoBehaviour
         if (success)
         {
             TriggerButtonPunch(hintButton);
+            GetComponent<PowerUpPanelVisuals>()?.PlayHintEffect();
         }
         else
         {
@@ -250,6 +254,7 @@ public class PowerUpDockUI : MonoBehaviour
         if (success)
         {
             TriggerButtonPunch(wrenchButton);
+            GetComponent<PowerUpPanelVisuals>()?.PlayWrenchEffect();
         }
         else
         {
@@ -280,6 +285,7 @@ public class PowerUpDockUI : MonoBehaviour
         if (success)
         {
             TriggerButtonPunch(extraMovesButton);
+            GetComponent<PowerUpPanelVisuals>()?.PlayExtraMovesEffect();
         }
         else
         {
@@ -332,11 +338,16 @@ public class PowerUpDockUI : MonoBehaviour
     {
         if (elem == null) return;
 
-        // Count Text
+        // Count Text & Pop on increase
         if (elem.countText != null)
         {
             elem.countText.text = count.ToString();
         }
+        if (elem.lastCount >= 0 && count > elem.lastCount && elem.quantityBadge != null && gameObject.activeInHierarchy)
+        {
+            StartCoroutine(PunchScaleRoutine(elem.quantityBadge.transform));
+        }
+        elem.lastCount = count;
 
         // Name Text
         if (elem.nameText != null && string.IsNullOrEmpty(elem.nameText.text))
@@ -397,7 +408,7 @@ public class PowerUpDockUI : MonoBehaviour
 
     private IEnumerator PunchScaleRoutine(Transform target)
     {
-        Vector3 baseScale = Vector3.one;
+        Vector3 baseScale = target.localScale;
         float elapsed = 0f;
         const float duration = 0.22f;
 

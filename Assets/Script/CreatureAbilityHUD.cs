@@ -108,6 +108,16 @@ public class CreatureAbilityHUD : MonoBehaviour
     [SerializeField] private float punchScaleAmount = 0.15f;
     [SerializeField] private bool showFloatingTooltip = false;
 
+    [Header("Idle Portrait Animation")]
+    [SerializeField] private bool enableIdlePortraitBreathing = true;
+    [SerializeField, Min(0.2f)] private float idleBreathSpeed = 2.2f;
+    [SerializeField, Range(0f, 0.12f)] private float idleBreathScale = 0.04f;
+    [SerializeField, Range(0f, 8f)] private float idleBobAmount = 2.2f;
+
+    private Vector2 _iconBasePos;
+    private Vector3 _iconBaseScale = Vector3.one;
+    private bool _hasIconBasePos;
+
     [Header("Companion Sprites (Inspector Configurable)")]
     public Sprite turtleSprite;
     public Sprite octopusSprite;
@@ -190,6 +200,21 @@ public class CreatureAbilityHUD : MonoBehaviour
         if (!_subscribed)
         {
             TrySubscribe();
+        }
+
+        if (enableIdlePortraitBreathing && companionIcon != null && companionIcon.gameObject.activeInHierarchy)
+        {
+            var rt = companionIcon.rectTransform;
+            if (!_hasIconBasePos)
+            {
+                _iconBasePos = rt.anchoredPosition;
+                _iconBaseScale = rt.localScale;
+                _hasIconBasePos = true;
+            }
+            float wave = Mathf.Sin(Time.unscaledTime * idleBreathSpeed);
+            float sc = 1f + wave * idleBreathScale;
+            rt.localScale = _iconBaseScale * sc;
+            rt.anchoredPosition = _iconBasePos + new Vector2(0f, wave * idleBobAmount);
         }
     }
 
@@ -295,6 +320,18 @@ public class CreatureAbilityHUD : MonoBehaviour
         if (abilityNameText == null)
             abilityNameText = transform.Find("AbilityInformation/AbilityNameText")?.GetComponent<TextMeshProUGUI>()
                            ?? FindComponentRecursive<TextMeshProUGUI>("AbilityNameText");
+        if (abilityNameText != null)
+        {
+            abilityNameText.enableAutoSizing = true;
+            abilityNameText.fontSizeMin = 15;
+            abilityNameText.fontSizeMax = 24;
+            abilityNameText.overflowMode = TextOverflowModes.Ellipsis;
+            var nameRt = abilityNameText.rectTransform;
+            if (nameRt != null && nameRt.anchorMax.x >= 0.9f && nameRt.offsetMax.x > -95f)
+            {
+                nameRt.offsetMax = new Vector2(-95f, nameRt.offsetMax.y);
+            }
+        }
 
         if (abilityDescriptionText == null)
             abilityDescriptionText = transform.Find("AbilityInformation/AbilityDescriptionText")?.GetComponent<TextMeshProUGUI>()

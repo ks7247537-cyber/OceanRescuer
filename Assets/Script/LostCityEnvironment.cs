@@ -53,14 +53,15 @@ public class LostCityEnvironment : MonoBehaviour
         var bgSprite = Resources.Load<Sprite>("Backgrounds/LostCityBackground");
         if (bgSprite == null) return;
 
-        // In 2D World space (GameplayScene)
+        // In 2D World space (GameplayScene), use shared clean GameplayBackground
+        var gameplaySprite = Resources.Load<Sprite>("Backgrounds/GameplayBackground") ?? bgSprite;
         var bgObj = GameObject.Find("Background");
         if (bgObj != null)
         {
             var sr = bgObj.GetComponent<SpriteRenderer>();
             if (sr != null)
             {
-                sr.sprite = bgSprite;
+                sr.sprite = gameplaySprite;
                 sr.color = Color.white;
             }
         }

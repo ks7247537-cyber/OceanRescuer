@@ -46,6 +46,7 @@ public class GateComponent : MonoBehaviour
     private Sprite _spriteRocks;
     private Coroutine _animCoroutine;
     private Coroutine _hintCoroutine;
+    private float _lastBlockedPulseTime = -10f;
 
     public bool IsOpen => isOpen;
 
@@ -284,6 +285,44 @@ public class GateComponent : MonoBehaviour
         {
             CreatureAbilityController.Instance.TryUseAbilityOnGate(this);
         }
+    }
+
+    /// <summary>
+    /// Briefly highlights this gate when water reaches it and is blocked.
+    /// </summary>
+    public void ShowBlockedFlowPulse()
+    {
+        if (isOpen || !gameObject.activeInHierarchy) return;
+        if (Time.unscaledTime - _lastBlockedPulseTime < 2.5f) return;
+        _lastBlockedPulseTime = Time.unscaledTime;
+
+        string msg = gateType switch
+        {
+            GateType.PressureGate => $"<color=#FFE66D>Need {requiredPressure} Pipes</color>",
+            GateType.ElectricGate => "<color=#5CE1E6>Tap with Jellyfish</color>",
+            GateType.BreakableRock => "<color=#5CE1E6>Tap with Turtle</color>",
+            GateType.InkedHazard => "<color=#5CE1E6>Tap with Octopus</color>",
+            GateType.LockedGate => "<color=#FF7B7B>Open Linked Valve</color>",
+            GateType.PressureLockGate => "<color=#FFE66D>Match Safe PSI</color>",
+            _ => "<color=#5CE1E6>Route Water to Rune/Seal</color>"
+        };
+        ShowHint(msg);
+        StartCoroutine(BlockedGatePulseRoutine());
+    }
+
+    private IEnumerator BlockedGatePulseRoutine()
+    {
+        Vector3 baseScale = transform.localScale;
+        float elapsed = 0f;
+        const float dur = 0.26f;
+        while (elapsed < dur)
+        {
+            elapsed += Time.deltaTime;
+            float s = 1f + 0.15f * Mathf.Sin((elapsed / dur) * Mathf.PI);
+            transform.localScale = baseScale * s;
+            yield return null;
+        }
+        transform.localScale = baseScale;
     }
 
     public void ShowHint(string message)

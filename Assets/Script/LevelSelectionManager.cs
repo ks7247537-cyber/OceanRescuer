@@ -277,34 +277,22 @@ public class LevelSelectionManager : MonoBehaviour
 
     private void SetupEnergyDisplay()
     {
-        if (energyText != null) return;
-
         var canvas = FindObjectOfType<Canvas>();
         if (canvas == null) return;
-
-        var existing = canvas.transform.Find("SafeAreaContainer/TopBar/EnergyBadge")
-                    ?? canvas.transform.Find("TopBar/EnergyBadge") 
-                    ?? canvas.transform.Find("EnergyBadge");
-        if (existing != null)
-        {
-            energyText = existing.GetComponentInChildren<TextMeshProUGUI>();
-            if (energyText != null)
-            {
-                energyText.enableAutoSizing = true;
-                energyText.fontSizeMin = 18;
-                energyText.fontSizeMax = 28;
-                energyText.fontStyle = FontStyles.Bold;
-                energyText.alignment = TextAlignmentOptions.Midline;
-            }
-            return;
-        }
+        energyText = EnergyManager.EnsureEnergyBadge(canvas, energyText, null);
+        if (energyText != null && energyText.transform.parent != null)
+            UISafeAreaHandler.EnsureOnEdge(energyText.transform.parent.gameObject, false, true, true, false);
+        if (backButton != null)
+            UISafeAreaHandler.EnsureOnEdge(backButton.gameObject, true, false, true, false);
+        if (worldNavigationHeader != null)
+            UISafeAreaHandler.EnsureOnEdge(worldNavigationHeader, true, true, true, false);
     }
 
     private void UpdateEnergyUI()
     {
         if (energyText != null && EnergyManager.Instance != null)
         {
-            energyText.text = EnergyManager.Instance.GetFormattedEnergy();
+            energyText.text = EnergyManager.Instance.GetFormattedBadgeLabel();
         }
     }
 
@@ -632,6 +620,8 @@ public class LevelSelectionManager : MonoBehaviour
             }
         }
 
+        int completedCount = 0;
+        int totalStars = 0;
         for (int i = 0; i < levelButtons.Length; i++)
         {
             if (levelButtons[i] == null) continue;
@@ -640,9 +630,18 @@ public class LevelSelectionManager : MonoBehaviour
             bool  unlocked      = SaveManager.IsLevelUnlocked(worldIndex, i);
             int   capturedIndex = i;
             bool  isCurrent     = (i == currentProgressionIndex);
+            if (stars > 0) completedCount++;
+            totalStars += stars;
 
             levelButtons[i].Setup(levelNum, stars, unlocked, isCurrent);
             levelButtons[i].SetClickCallback(() => OnLevelSelected(capturedIndex));
+        }
+
+        // Show world completion summary in header if worldTitleText exists
+        if (worldTitleText != null)
+        {
+            string wName = WORLD_NAMES[Mathf.Clamp(worldIndex, 0, WORLD_NAMES.Length - 1)];
+            worldTitleText.text = $"{wName}  •  {completedCount}/12 Levels  ({totalStars}/36 ★)";
         }
     }
 }

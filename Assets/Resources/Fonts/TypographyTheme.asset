@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbdef13167f5794f9c82b743fd8892d, type: 3}
+  m_Name: TypographyTheme
+  m_EditorClassIdentifier: 
+  fredokaRegular: {fileID: 11400000, guid: 538c50222d37a29499781115f8cfcb18, type: 2}
+  fredokaSemiBold: {fileID: 11400000, guid: 0d7941b623209124ca07fd335ae051c8, type: 2}
+  fredokaBold: {fileID: 11400000, guid: 2a4a03f9c2447fe42ac867a72f8cbf80, type: 2}
+  nunitoRegular: {fileID: 11400000, guid: d8576eaeaf037d442a2b0106634ce442, type: 2}
+  nunitoSemiBold: {fileID: 11400000, guid: 5ecefc1bddb57354987a74651cc3703e, type: 2}
+  nunitoBold: {fileID: 11400000, guid: 152a4c7e8499cb147b48c3f57b0ee0b0, type: 2}
+  fredokaRegularTTF: {fileID: 12800000, guid: 5fdcc4a7b1dd70040a7cac336d44063a, type: 3}
+  fredokaSemiBoldTTF: {fileID: 12800000, guid: 456b5267965719a468ef5d8b93481fd0, type: 3}
+  fredokaBoldTTF: {fileID: 12800000, guid: f3c7c45b614ab76409c9eb1dce948c71, type: 3}
+  nunitoRegularTTF: {fileID: 12800000, guid: 15edc10b086e25b4aae29a4a4bba192a, type: 3}
+  nunitoSemiBoldTTF: {fileID: 12800000, guid: 626f35005747c0844abc39973552d7fd, type: 3}
+  nunitoBoldTTF: {fileID: 12800000, guid: 3f1e3094a1e36494d9e260a72fcebd25, type: 3}

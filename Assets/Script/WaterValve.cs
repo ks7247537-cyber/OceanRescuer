@@ -39,6 +39,7 @@ public class WaterValve : MonoBehaviour
     private bool _isAnimating = false;
     private Quaternion _targetRotation;
     private int _lastInteractFrame = -1;
+    private float _lastBlockedPulseTime = -10f;
     private Coroutine _floatingHintCoroutine;
 
     public static readonly Vector3[] DIR_VECTORS = {
@@ -65,10 +66,10 @@ public class WaterValve : MonoBehaviour
         _spriteLocked   = Resources.Load<Sprite>("Sprites/icon_locked");
         _spriteUnlocked = Resources.Load<Sprite>("Sprites/icon_unlocked");
 
-        // Touch / click collider
+        // Touch / click collider (~0.35u world radius — comfortable thumb target, no overlap with adjacent 1.0u tiles)
         var circle = GetComponent<CircleCollider2D>();
         if (circle == null) circle = gameObject.AddComponent<CircleCollider2D>();
-        circle.radius = 0.95f; // Touch radius scaled by 0.38 = ~0.36 world units
+        circle.radius = 1.25f;
 
         // 1. Wheel renderer (main rotating valve handle)
         _wheelSr = GetComponent<SpriteRenderer>();
@@ -95,23 +96,8 @@ public class WaterValve : MonoBehaviour
             _badgeSr = badgeObj.GetComponent<SpriteRenderer>();
         }
 
-        // 3. Direction arrow for Directional Valve
-        var arrowObj = transform.Find("DirectionArrow");
-        if (arrowObj == null && valveType == ValveType.Directional)
-        {
-            var go = new GameObject("DirectionArrow");
-            go.transform.SetParent(transform, false);
-            _arrowSr = go.AddComponent<SpriteRenderer>();
-            _arrowSr.sprite = Resources.Load<Sprite>("Sprites/red_valve");
-            _arrowSr.color = Color.cyan;
-            _arrowSr.sortingOrder = 7;
-            go.transform.localScale = new Vector3(0.45f, 0.45f, 1f);
-            go.transform.localPosition = new Vector3(0f, 0f, -0.04f);
-        }
-        else if (arrowObj != null)
-        {
-            _arrowSr = arrowObj.GetComponent<SpriteRenderer>();
-        }
+        // 3. Direction arrow for Directional Valve (created lazily in UpdateVisuals too since valveType may be set after Awake)
+        EnsureDirectionalArrow();
 
         // 4. World Status Label (OPEN / CLOSED badge under the valve, no rectangle box)
         var labelObj = transform.Find("StatusLabel");
@@ -259,6 +245,37 @@ public class WaterValve : MonoBehaviour
     }
 
     /// <summary>
+    /// Briefly highlights this valve when water reaches it and is blocked.
+    /// </summary>
+    public void ShowBlockedFlowPulse()
+    {
+        if (!gameObject.activeInHierarchy) return;
+        if (Time.unscaledTime - _lastBlockedPulseTime < 2.5f) return;
+        _lastBlockedPulseTime = Time.unscaledTime;
+
+        string msg = valveType == ValveType.OnOff
+            ? "<color=#FF7B7B>TAP TO OPEN</color>"
+            : $"<color=#7CFFFF>FLOW: {DIR_NAMES[allowedDirection]} ONLY</color>";
+        ShowFloatingHint(msg, valveType == ValveType.OnOff ? new Color(1f, 0.48f, 0.48f) : Color.cyan);
+        StartCoroutine(BlockedPulseRoutine());
+    }
+
+    private IEnumerator BlockedPulseRoutine()
+    {
+        Vector3 baseScale = new Vector3(0.28f, 0.28f, 1f);
+        float elapsed = 0f;
+        const float dur = 0.26f;
+        while (elapsed < dur)
+        {
+            elapsed += Time.deltaTime;
+            float s = 1f + 0.16f * Mathf.Sin((elapsed / dur) * Mathf.PI);
+            transform.localScale = baseScale * s;
+            yield return null;
+        }
+        transform.localScale = baseScale;
+    }
+
+    /// <summary>
     /// Displays a temporary floating status feedback badge that gently rises and fades.
     /// </summary>
     public void ShowFloatingHint(string message, Color color)
@@ -342,6 +359,65 @@ public class WaterValve : MonoBehaviour
         }
     }
 
+    private static Sprite _cachedArrowSprite;
+    private static Sprite CreateDirectionalArrowSprite()
+    {
+        if (_cachedArrowSprite != null) return _cachedArrowSprite;
+        const int sz = 64;
+        var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Bilinear;
+        Color clear = new Color(0f, 0f, 0f, 0f);
+        Color darkEdge = new Color(0.02f, 0.12f, 0.25f, 0.95f);
+        Color fill = Color.white;
+
+        for (int y = 0; y < sz; y++)
+        {
+            for (int x = 0; x < sz; x++)
+            {
+                float nx = (x - 31.5f) / 31.5f; // -1..1
+                float ny = (y - 31.5f) / 31.5f; // -1..1 (UP = +1)
+                bool inHead = ny >= 0.0f && ny <= 0.78f && Mathf.Abs(nx) <= (0.78f - ny) * 0.92f;
+                bool inShaft = ny >= -0.72f && ny <= 0.05f && Mathf.Abs(nx) <= 0.24f;
+                bool inOutlineHead = ny >= -0.06f && ny <= 0.86f && Mathf.Abs(nx) <= (0.86f - ny) * 0.96f;
+                bool inOutlineShaft = ny >= -0.78f && ny <= 0.08f && Mathf.Abs(nx) <= 0.32f;
+
+                if (inHead || inShaft) tex.SetPixel(x, y, fill);
+                else if (inOutlineHead || inOutlineShaft) tex.SetPixel(x, y, darkEdge);
+                else tex.SetPixel(x, y, clear);
+            }
+        }
+        tex.Apply();
+        _cachedArrowSprite = Sprite.Create(tex, new Rect(0, 0, sz, sz), new Vector2(0.5f, 0.5f), 40f);
+        return _cachedArrowSprite;
+    }
+
+    private void EnsureDirectionalArrow()
+    {
+        if (valveType != ValveType.Directional) return;
+        if (_arrowSr == null)
+        {
+            var arrowObj = transform.Find("DirectionArrow");
+            if (arrowObj == null)
+            {
+                var go = new GameObject("DirectionArrow");
+                go.transform.SetParent(transform, false);
+                _arrowSr = go.AddComponent<SpriteRenderer>();
+            }
+            else
+            {
+                _arrowSr = arrowObj.GetComponent<SpriteRenderer>();
+            }
+        }
+        if (_arrowSr != null)
+        {
+            _arrowSr.sprite = CreateDirectionalArrowSprite();
+            _arrowSr.color = new Color(0.75f, 1f, 1f, 1f);
+            _arrowSr.sortingOrder = 9;
+            _arrowSr.transform.localScale = new Vector3(1.15f, 1.15f, 1f);
+            _arrowSr.transform.localPosition = new Vector3(0f, 0f, -0.06f);
+        }
+    }
+
     /// <summary>
     /// Updates visuals when water connection flow reaches this valve.
     /// </summary>
@@ -355,11 +431,12 @@ public class WaterValve : MonoBehaviour
             }
             else
             {
-                _wheelSr.color = connected ? activeFlowColor : openColor;
+                _wheelSr.color = connected ? activeFlowColor : new Color(0.18f, 0.85f, 1.0f, 1f);
             }
         }
 
-        if (_statusText != null && connected && (isOpen || valveType == ValveType.Directional))
+        // Keep direction label visible even when water connects; only clear OnOff OPEN label
+        if (_statusText != null && connected && valveType == ValveType.OnOff && isOpen)
         {
             _statusText.text = "";
         }
@@ -412,15 +489,18 @@ public class WaterValve : MonoBehaviour
         }
         else // Directional
         {
+            EnsureDirectionalArrow();
             float targetZ = -90f * allowedDirection;
             _targetRotation = Quaternion.Euler(0f, 0f, targetZ);
 
-            if (_wheelSr != null) _wheelSr.color = new Color(0.20f, 0.90f, 1.0f, 1f);
+            if (_wheelSr != null) _wheelSr.color = new Color(0.18f, 0.85f, 1.0f, 1f);
+            if (_badgeSr != null) _badgeSr.enabled = false;
 
             if (_arrowSr != null)
             {
-                _arrowSr.transform.rotation = _targetRotation;
-                _arrowSr.color = activeFlowColor;
+                _arrowSr.enabled = true;
+                _arrowSr.transform.localRotation = Quaternion.identity;
+                _arrowSr.color = new Color(0.85f, 1f, 1f, 1f);
             }
 
             if (_statusText != null)
@@ -443,6 +523,7 @@ public class WaterValve : MonoBehaviour
     {
         _isAnimating = true;
         Quaternion start = transform.rotation;
+        Vector3 baseScale = new Vector3(0.28f, 0.28f, 1f);
         float elapsed = 0f;
         const float duration = 0.22f;
 
@@ -451,8 +532,11 @@ public class WaterValve : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
             transform.rotation = Quaternion.Slerp(start, _targetRotation, t);
+            float bounce = 1f + 0.14f * Mathf.Sin(t * Mathf.PI);
+            transform.localScale = baseScale * bounce;
             yield return null;
         }
+        transform.localScale = baseScale;
 
         transform.rotation = _targetRotation;
         _isAnimating = false;

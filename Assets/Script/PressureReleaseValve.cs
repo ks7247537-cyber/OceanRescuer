@@ -67,10 +67,10 @@ public class PressureReleaseValve : MonoBehaviour
 
     private void SetupComponents()
     {
-        // Touch/click collider
+        // Touch/click collider (~0.35u world radius at 0.28f scale, stays inside 1.0u tile)
         var circle = GetComponent<CircleCollider2D>();
         if (circle == null) circle = gameObject.AddComponent<CircleCollider2D>();
-        circle.radius = 1.05f;
+        circle.radius = 1.25f;
 
         // 1. ValveBase (Heavy Bronze Housing)
         if (valveBase == null)
@@ -183,6 +183,34 @@ public class PressureReleaseValve : MonoBehaviour
         feedbackText.alignment = TextAlignmentOptions.Center;
         feedbackText.sortingOrder = 16;
         feedbackText.gameObject.SetActive(false);
+
+        // 6. Crisp VENT label below PressureReleaseValve so it is distinct from On/Off & Directional valves
+        var ventObj = transform.Find("VentLabel");
+        TextMeshPro ventLabel;
+        if (ventObj == null)
+        {
+            var go = new GameObject("VentLabel");
+            go.transform.SetParent(transform, false);
+            ventLabel = go.AddComponent<TextMeshPro>();
+        }
+        else
+        {
+            ventLabel = ventObj.GetComponent<TextMeshPro>();
+        }
+        if (ventLabel != null)
+        {
+            ventLabel.transform.localScale = Vector3.one / 0.28f;
+            ventLabel.transform.localPosition = new Vector3(0f, -0.34f / 0.28f, -0.1f);
+            ventLabel.fontSize = 1.55f;
+            ventLabel.fontStyle = FontStyles.Bold;
+            ventLabel.alignment = TextAlignmentOptions.Center;
+            ventLabel.enableWordWrapping = false;
+            ventLabel.overflowMode = TextOverflowModes.Overflow;
+            ventLabel.outlineWidth = 0.28f;
+            ventLabel.outlineColor = new Color32(4, 16, 40, 245);
+            ventLabel.sortingOrder = 15;
+            ventLabel.text = "<color=#FFD166>VENT</color>";
+        }
     }
 
     private void Update()

@@ -15,7 +15,7 @@ MonoBehaviour:
   levelNumber: 2
   levelName: Rune of the Tides
   worldName: Lost City
-  difficulty: Very Hard
+  difficulty: Easy
   activeCreature: 1
   abilityUses: 1
   cols: 9
@@ -165,7 +165,7 @@ MonoBehaviour:
   valves:
   - gridPos: {x: 1, y: 2}
     valveType: 0
-    isInitiallyOpen: 0
+    isInitiallyOpen: 1
     allowedDirection: 2
   - gridPos: {x: 6, y: 1}
     valveType: 1

@@ -119,6 +119,9 @@ public class FlowManager : MonoBehaviour
         }
     }
 
+    private bool _hasRunInitialFlow = false;
+    private readonly HashSet<Vector2Int> _prevBlockedPositions = new HashSet<Vector2Int>();
+
     /// <summary>
     /// Source se BFS flood-fill chalao.
     /// Evaluates pipe orientations, ON/OFF valves, directional valves, locked gates, and pressure gates.
@@ -165,6 +168,8 @@ public class FlowManager : MonoBehaviour
         bool reachedSink = false;
         var parent = new Dictionary<Vector2Int, Vector2Int>();
         int prevConnectedCount = 0;
+        var currentBlockedValves = new Dictionary<Vector2Int, WaterValve>();
+        var currentBlockedGates = new Dictionary<Vector2Int, GateComponent>();
 
         // Multi-pass BFS: Allows water reaching a Rune/Seal/PressureGate to unlock
         // and immediately continue flowing through in the next evaluation pass!
@@ -176,6 +181,8 @@ public class FlowManager : MonoBehaviour
             var pendingPressureGates = new List<GateComponent>();
             int connectedCount = 1;
             parent.Clear();
+            currentBlockedValves.Clear();
+            currentBlockedGates.Clear();
 
             queue.Enqueue(sourceCell);
             visited[sourceCell.x, sourceCell.y] = true;
@@ -195,7 +202,11 @@ public class FlowManager : MonoBehaviour
                     if (!currTile.HasOpening(dir)) continue;
 
                     // Valve check on current tile
-                    if (currValve != null && !currValve.CanPassFlow(dir)) continue;
+                    if (currValve != null && !currValve.CanPassFlow(dir))
+                    {
+                        currentBlockedValves[curr] = currValve;
+                        continue;
+                    }
 
                     // Route Diversion check on current tile (cannot exit towards restricted hazard)
                     if (Diversions.TryGetValue(curr, out var currDiv) && !currDiv.CanExitFlow(dir)) continue;
@@ -216,7 +227,10 @@ public class FlowManager : MonoBehaviour
                     // Check valve on neighbor tile (if OnOff, must be open to enter)
                     var neighborValve = GetValveAt(nextPos);
                     if (neighborValve != null && neighborValve.valveType == ValveType.OnOff && !neighborValve.isOpen)
+                    {
+                        currentBlockedValves[nextPos] = neighborValve;
                         continue;
+                    }
 
                     // Route Diversion check on neighbor tile (cannot enter from restricted hazard)
                     if (Diversions.TryGetValue(nextPos, out var nextDiv) && !nextDiv.CanEnterFlow(Opposite[dir]))
@@ -233,12 +247,17 @@ public class FlowManager : MonoBehaviour
                             {
                                 if (!pendingPressureGates.Contains(neighborGate))
                                     pendingPressureGates.Add(neighborGate);
+                                currentBlockedGates[nextPos] = neighborGate;
                                 continue; // Insufficient pressure blocks water for now!
                             }
                         }
                         else
                         {
-                            if (!neighborGate.IsOpen) continue; // Locked, electric gate or obstacle blocks water!
+                            if (!neighborGate.IsOpen)
+                            {
+                                currentBlockedGates[nextPos] = neighborGate;
+                                continue; // Locked, electric gate or obstacle blocks water!
+                            }
                         }
                     }
 
@@ -296,6 +315,25 @@ public class FlowManager : MonoBehaviour
             bool isOnPath = CurrentPath.Contains(kvp.Key);
             kvp.Value?.SetConnectedVisual(isOnPath);
         }
+
+        // Highlight newly reached blocking valves/gates (never on initial level load, never when solved)
+        if (_hasRunInitialFlow && !reachedSink)
+        {
+            foreach (var kvp in currentBlockedGates)
+            {
+                if (!_prevBlockedPositions.Contains(kvp.Key) && kvp.Value != null)
+                    kvp.Value.ShowBlockedFlowPulse();
+            }
+            foreach (var kvp in currentBlockedValves)
+            {
+                if (!_prevBlockedPositions.Contains(kvp.Key) && kvp.Value != null)
+                    kvp.Value.ShowBlockedFlowPulse();
+            }
+        }
+        _prevBlockedPositions.Clear();
+        foreach (var k in currentBlockedGates.Keys) _prevBlockedPositions.Add(k);
+        foreach (var k in currentBlockedValves.Keys) _prevBlockedPositions.Add(k);
+        _hasRunInitialFlow = true;
 
         return reachedSink;
     }

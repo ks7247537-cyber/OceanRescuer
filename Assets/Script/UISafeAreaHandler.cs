@@ -100,6 +100,25 @@ public class UISafeAreaHandler : MonoBehaviour
     [Tooltip("If true, shifts edge-anchored elements. Default false to preserve Scene/Inspector placed layout.")]
     [SerializeField] private bool allowPositionOverride = false;
 
+    private Vector2 _baseAnchoredPos;
+    private bool _hasBasePos = false;
+
+    public static UISafeAreaHandler EnsureOnEdge(GameObject target, bool left, bool right, bool top, bool bottom)
+    {
+        if (target == null) return null;
+        // Avoid nested UISafeAreaHandler on parent/children
+        if (target.GetComponentInParent<UISafeAreaHandler>() != null) return target.GetComponent<UISafeAreaHandler>();
+        var existing = target.GetComponent<UISafeAreaHandler>();
+        if (existing == null) existing = target.AddComponent<UISafeAreaHandler>();
+        existing.applyLeft = left;
+        existing.applyRight = right;
+        existing.applyTop = top;
+        existing.applyBottom = bottom;
+        existing.allowPositionOverride = true;
+        existing.ApplySafeArea();
+        return existing;
+    }
+
     /// <summary>
     /// Computes and applies safe area bounds to this RectTransform.
     /// Preserves internal UI layout while protecting edges from cutouts.
@@ -143,20 +162,26 @@ public class UISafeAreaHandler : MonoBehaviour
         }
         else if (allowPositionOverride)
         {
-            // Only modify edge-anchored position if explicitly enabled
+            if (!_hasBasePos)
+            {
+                _baseAnchoredPos = _rectTransform.anchoredPosition;
+                _hasBasePos = true;
+            }
+
+            // Shift edge-anchored elements inward from cutouts while preserving their designed offset
             float insetLeft   = applyLeft   ? safeArea.xMin : 0f;
             float insetRight  = applyRight  ? (screenW - safeArea.xMax) : 0f;
+            float insetBottom = applyBottom ? safeArea.yMin : 0f;
+            float insetTop    = applyTop    ? (screenH - safeArea.yMax) : 0f;
 
-            if (_rectTransform.anchorMin.x < 0.2f && insetLeft > 0f)
-            {
-                var curPos = _rectTransform.anchoredPosition;
-                _rectTransform.anchoredPosition = new Vector2(insetLeft, curPos.y);
-            }
-            else if (_rectTransform.anchorMax.x > 0.8f && insetRight > 0f)
-            {
-                var curPos = _rectTransform.anchoredPosition;
-                _rectTransform.anchoredPosition = new Vector2(-insetRight, curPos.y);
-            }
+            Vector2 pos = _baseAnchoredPos;
+            if (_rectTransform.anchorMax.x <= 0.35f)      pos.x += insetLeft;
+            else if (_rectTransform.anchorMin.x >= 0.65f) pos.x -= insetRight;
+
+            if (_rectTransform.anchorMax.y <= 0.35f)      pos.y += insetBottom;
+            else if (_rectTransform.anchorMin.y >= 0.65f) pos.y -= insetTop;
+
+            _rectTransform.anchoredPosition = pos;
         }
     }
 }

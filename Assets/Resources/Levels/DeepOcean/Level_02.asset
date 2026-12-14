@@ -15,15 +15,15 @@ MonoBehaviour:
   levelNumber: 2
   levelName: Hydrostatic Branch
   worldName: Deep Ocean
-  difficulty: Moderate
+  difficulty: Easy
   activeCreature: 2
   abilityUses: 2
   cols: 9
   rows: 5
   sourceCell: {x: 0, y: 1}
   sinkCell: {x: 8, y: 3}
-  maxMoves: 20
-  targetMovesFor3Stars: 18
+  maxMoves: 21
+  targetMovesFor3Stars: 19
   pipeTypes:
   - -1
   - -1
@@ -171,7 +171,7 @@ MonoBehaviour:
   - gridPos: {x: 6, y: 2}
     gateType: 1
     isInitiallyOpen: 0
-    requiredPressure: 11
+    requiredPressure: 7
     linkedValvePos: {x: -1, y: -1}
     isConcealed: 0
     minPressure: 40
@@ -199,9 +199,9 @@ MonoBehaviour:
   oxygenLeaks:
   - gridPos: {x: 4, y: 3}
     pressureLoss: 15.0
-    tapsToRepair: 2
+    tapsToRepair: 1
     isConcealed: 0
-  abyssalDarkness: 0.2
+  abyssalDarkness: 0.15
   tremors: []
   diversions: []
   beacons: []

@@ -15,7 +15,7 @@ MonoBehaviour:
   levelNumber: 1
   levelName: Abyssal Conduit
   worldName: Deep Ocean
-  difficulty: Hard
+  difficulty: Easy
   activeCreature: 0
   abilityUses: 0
   cols: 9
@@ -171,7 +171,7 @@ MonoBehaviour:
   - gridPos: {x: 5, y: 2}
     gateType: 1
     isInitiallyOpen: 0
-    requiredPressure: 10
+    requiredPressure: 6
     linkedValvePos: {x: -1, y: -1}
     isConcealed: 0
     minPressure: 40
@@ -179,7 +179,7 @@ MonoBehaviour:
     requiredRuneId: 0
   boosters: []
   oxygenLeaks: []
-  abyssalDarkness: 0.15
+  abyssalDarkness: 0.1
   tremors: []
   diversions: []
   beacons: []

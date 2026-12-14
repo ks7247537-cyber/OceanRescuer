@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 /// <summary>
 /// EnergyManager — complete energy capacity, consumption, offline/online
@@ -299,5 +301,160 @@ public class EnergyManager : MonoBehaviour
         int m = sec / 60;
         int s = sec % 60;
         return $"+1 in {m:D2}:{s:D2}";
+    }
+
+    public string GetFormattedCompactTimer()
+    {
+        UpdateRegeneration();
+        if (IsUnlimited)
+        {
+            TimeSpan rem = UnlimitedRemaining;
+            return rem.TotalHours >= 1
+                ? $"{(int)rem.TotalHours}h {rem.Minutes:D2}m"
+                : $"{rem.Minutes:D2}:{rem.Seconds:D2}";
+        }
+
+        if (_currentEnergy >= MAX_ENERGY)
+            return string.Empty;
+
+        int sec = SecondsUntilNextEnergy;
+        return $"{sec / 60:D2}:{sec % 60:D2}";
+    }
+
+    public string GetFormattedBadgeLabel()
+    {
+        UpdateRegeneration();
+        if (IsUnlimited)
+        {
+            TimeSpan rem = UnlimitedRemaining;
+            string t = rem.TotalHours >= 1
+                ? $"{(int)rem.TotalHours}h {rem.Minutes:D2}m"
+                : $"{rem.Minutes:D2}:{rem.Seconds:D2}";
+            return $"Energy \u221e ({t})";
+        }
+
+        if (_currentEnergy >= MAX_ENERGY)
+            return $"Energy {_currentEnergy}/{MAX_ENERGY}";
+
+        int sec = SecondsUntilNextEnergy;
+        return $"Energy {_currentEnergy}/{MAX_ENERGY} ({sec / 60:D2}:{sec % 60:D2})";
+    }
+
+    /// <summary>
+    /// Binds an existing Energy badge (or clones a native UI pill if provided) without creating ugly fallback boxes.
+    /// </summary>
+    public static TextMeshProUGUI EnsureEnergyBadge(
+        Canvas canvas,
+        TextMeshProUGUI existingText,
+        Transform referencePill = null,
+        Vector2 offsetFromReference = default)
+    {
+        if (canvas == null) return existingText;
+
+        TextMeshProUGUI label = existingText;
+        GameObject badgeGo = null;
+
+        if (label == null)
+        {
+            var found = canvas.transform.Find("SafeAreaContainer/TopBar/EnergyBadge")
+                     ?? canvas.transform.Find("TopBar/EnergyBadge")
+                     ?? canvas.transform.Find("EnergyBadge")
+                     ?? canvas.transform.Find("EnergyPill");
+            if (found != null)
+            {
+                badgeGo = found.gameObject;
+                label = found.GetComponentInChildren<TextMeshProUGUI>();
+            }
+        }
+        else
+        {
+            badgeGo = label.transform.parent != null ? label.transform.parent.gameObject : label.gameObject;
+        }
+
+        if (label == null && referencePill != null)
+        {
+            badgeGo = Instantiate(referencePill.gameObject, referencePill.parent);
+            badgeGo.name = "EnergyBadge";
+            var refRt = referencePill.GetComponent<RectTransform>();
+            var rt = badgeGo.GetComponent<RectTransform>();
+            if (refRt != null && rt != null)
+            {
+                Vector2 off = offsetFromReference == default ? new Vector2(refRt.rect.width + 24f, 0f) : offsetFromReference;
+                rt.anchoredPosition = refRt.anchoredPosition + off;
+            }
+            var imgs = badgeGo.GetComponentsInChildren<Image>(true);
+            Sprite bolt = Resources.Load<Sprite>("Sprites/powerup_lightning");
+            for (int i = 0; i < imgs.Length; i++)
+            {
+                if (imgs[i].gameObject != badgeGo && bolt != null)
+                {
+                    imgs[i].sprite = bolt;
+                    imgs[i].color = Color.white;
+                    break;
+                }
+            }
+            label = badgeGo.GetComponentInChildren<TextMeshProUGUI>(true);
+        }
+
+        if (label != null)
+        {
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 10;
+            label.fontSizeMax = 18;
+            label.alignment = TextAlignmentOptions.Midline;
+            label.enableWordWrapping = false;
+            label.margin = new Vector4(30f, 2f, 10f, 2f);
+        }
+
+        if (badgeGo != null)
+        {
+            var ticker = badgeGo.GetComponent<EnergyBadgeTicker>() ?? badgeGo.AddComponent<EnergyBadgeTicker>();
+            ticker.Bind(label);
+        }
+
+        return label;
+    }
+}
+
+/// <summary>
+/// Keeps an Energy badge label live-updated every second and across EnergyManager events.
+/// </summary>
+public class EnergyBadgeTicker : MonoBehaviour
+{
+    private TextMeshProUGUI _label;
+    private float _nextTick;
+
+    public void Bind(TextMeshProUGUI label)
+    {
+        _label = label;
+        RefreshNow();
+    }
+
+    private void OnEnable()
+    {
+        EnergyManager.OnEnergyChanged += RefreshNow;
+        RefreshNow();
+    }
+
+    private void OnDisable()
+    {
+        EnergyManager.OnEnergyChanged -= RefreshNow;
+    }
+
+    private void Update()
+    {
+        if (Time.unscaledTime >= _nextTick)
+        {
+            _nextTick = Time.unscaledTime + 1f;
+            RefreshNow();
+        }
+    }
+
+    public void RefreshNow()
+    {
+        if (_label != null && EnergyManager.Instance != null)
+        {
+            _label.text = EnergyManager.Instance.GetFormattedBadgeLabel();
+        }
     }
 }
