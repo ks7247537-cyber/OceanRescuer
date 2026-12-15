@@ -31,12 +31,18 @@ public class InteractiveTutorialController : MonoBehaviour
 
     private int _step = 0;
     private bool _waitingForMove = false;
+    private float _lastClickTime = -1f;
     private PipeTile _trackedTile;
     private Camera _cam;
 
     private void Awake()
     {
         if (tutorialRoot == null) tutorialRoot = gameObject;
+        if (dialoguePanel != null) dialoguePanel.SetActive(false);
+        if (mechanicPopup != null) mechanicPopup.SetActive(false);
+        if (targetHighlight != null) targetHighlight.gameObject.SetActive(false);
+        if (handPointer != null) handPointer.gameObject.SetActive(false);
+
         if (nextButton != null)
         {
             nextButton.onClick.RemoveAllListeners();
@@ -93,11 +99,18 @@ public class InteractiveTutorialController : MonoBehaviour
         if (titleText != null) titleText.text = "LET'S RESCUE OUR FRIEND!";
         if (instructionText != null) instructionText.text = "Connect the pipes from the fish to the exit!";
         if (stepIndicator != null) stepIndicator.text = "1 / 3";
-        if (nextButton != null) nextButton.gameObject.SetActive(true);
+        if (nextButton != null)
+        {
+            nextButton.gameObject.SetActive(true);
+            nextButton.interactable = true;
+        }
     }
 
-    private void OnNextClicked()
+    public void OnNextClicked()
     {
+        if (Time.unscaledTime - _lastClickTime < 0.2f) return;
+        _lastClickTime = Time.unscaledTime;
+
         AudioManager.Instance?.PlayButtonClick();
         if (_step == 1)
         {
@@ -135,11 +148,18 @@ public class InteractiveTutorialController : MonoBehaviour
         if (titleText != null) titleText.text = "WATCH YOUR MOVES!";
         if (instructionText != null) instructionText.text = "Each rotation uses 1 move. Complete the path before moves run out!";
         if (stepIndicator != null) stepIndicator.text = "3 / 3";
-        if (nextButton != null) nextButton.gameObject.SetActive(true);
+        if (nextButton != null)
+        {
+            nextButton.gameObject.SetActive(true);
+            nextButton.interactable = true;
+        }
     }
 
     public void OnSkipClicked()
     {
+        if (Time.unscaledTime - _lastClickTime < 0.2f) return;
+        _lastClickTime = Time.unscaledTime;
+
         AudioManager.Instance?.PlayButtonClick();
         CompleteBasicTutorial();
     }
@@ -197,8 +217,11 @@ public class InteractiveTutorialController : MonoBehaviour
         if (mechanicDescriptionText != null) mechanicDescriptionText.text = mDesc;
     }
 
-    private void OnGotItClicked()
+    public void OnGotItClicked()
     {
+        if (Time.unscaledTime - _lastClickTime < 0.2f) return;
+        _lastClickTime = Time.unscaledTime;
+
         AudioManager.Instance?.PlayButtonClick();
         if (mechanicPopup != null) mechanicPopup.SetActive(false);
         tutorialRoot.SetActive(false);
