@@ -77,7 +77,14 @@ public class SceneLoader : MonoBehaviour
     public static void GoToLevelSelect() => LoadScene(LEVEL_SELECT);
     public static void GoToGameplay()    => LoadScene(GAMEPLAY);
 
-    private IEnumerator FadeAndLoad(string sceneName, float delay)
+    public static void LoadPreloadedScene(string sceneName, AsyncOperation operation)
+    {
+        if (_inst != null) _inst.StartCoroutine(_inst.FadeAndLoad(sceneName, 0f, operation));
+        else if (operation != null) operation.allowSceneActivation = true;
+        else SceneManager.LoadScene(sceneName);
+    }
+
+    private IEnumerator FadeAndLoad(string sceneName, float delay, AsyncOperation operation = null)
     {
         if (_isLoading) yield break;
         _isLoading = true;
@@ -98,7 +105,12 @@ public class SceneLoader : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(0.1f);
         Time.timeScale = 1f;
-        SceneManager.LoadScene(sceneName);
+        if (operation != null)
+        {
+            operation.allowSceneActivation = true;
+            yield return operation;
+        }
+        else SceneManager.LoadScene(sceneName);
         _isLoading = false;
 
         yield return new WaitForSecondsRealtime(0.1f);

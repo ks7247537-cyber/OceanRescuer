@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200001}
   - component: {fileID: 200002}
+  - component: {fileID: 1989310000}
   m_Layer: 5
   m_Name: RewardPopupPanel_Premium
   m_TagString: Untagged
@@ -106,7 +107,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 960, y: 860}
+  m_SizeDelta: {x: 870, y: 760}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &200012
 MonoBehaviour:
@@ -136,6 +137,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200021}
   - component: {fileID: 200022}
+  - component: {fileID: 1989310001}
   m_Layer: 5
   m_Name: PanelBackground
   m_TagString: Untagged
@@ -182,7 +184,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b0cbcef038c040429ecfca6ba0e120f2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c32bab60317457ceb20a8861aa11d36d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -191,7 +193,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.0
 --- !u!1 &200030
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,6 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200031}
   - component: {fileID: 200032}
+  - component: {fileID: 1989310002}
   m_Layer: 5
   m_Name: TitleText
   m_TagString: Untagged
@@ -282,6 +285,7 @@ GameObject:
   - component: {fileID: 200041}
   - component: {fileID: 200042}
   - component: {fileID: 200043}
+  - component: {fileID: 1989310003}
   m_Layer: 5
   m_Name: TreasureChest
   m_TagString: Untagged
@@ -365,6 +369,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200051}
   - component: {fileID: 200052}
+  - component: {fileID: 1989310004}
   m_Layer: 5
   m_Name: RewardAmountContainer
   m_TagString: Untagged
@@ -433,6 +438,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200061}
   - component: {fileID: 200062}
+  - component: {fileID: 1989310005}
   m_Layer: 5
   m_Name: CoinIcon
   m_TagString: Untagged
@@ -499,6 +505,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200071}
   - component: {fileID: 200072}
+  - component: {fileID: 1989310006}
   m_Layer: 5
   m_Name: RewardCoinsText
   m_TagString: Untagged
@@ -581,6 +588,7 @@ GameObject:
   - component: {fileID: 200081}
   - component: {fileID: 200082}
   - component: {fileID: 200083}
+  - component: {fileID: 1989310007}
   m_Layer: 5
   m_Name: CollectButton
   m_TagString: Untagged
@@ -628,8 +636,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2674774105910015051, guid: 4c57dc607b7cb2340a6f7d597ab50efa, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: bdbad6cadacc56f196a7e30446d32e3b, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -692,6 +700,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200091}
   - component: {fileID: 200092}
+  - component: {fileID: 1989310008}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -747,8 +756,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4294965993
+  m_fontColor: {r: 0.913725, g: 0.980392, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_fontSize: 42
   m_fontSizeBase: 42
@@ -761,3 +770,75 @@ MonoBehaviour:
   m_enableWordWrapping: 0
   m_overflowMode: 0
   m_isTextTruncated: 0
+--- !u!222 &1989310000
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200000}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310001
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200020}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310002
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200030}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310003
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200040}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310004
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200050}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310005
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200060}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310006
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200070}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310007
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200080}
+  m_CullTransparentMesh: 1
+--- !u!222 &1989310008
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200090}
+  m_CullTransparentMesh: 1

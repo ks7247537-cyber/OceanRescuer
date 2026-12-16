@@ -243,26 +243,34 @@ public class LevelSelectionManager : MonoBehaviour
 
         if (worldSwitchBtn != null)
         {
-            if (hideWorldSwitchButton || nextUnlockedWorld == -1)
+            if (hideWorldSwitchButton)
             {
                 worldSwitchBtn.gameObject.SetActive(false);
             }
             else
             {
                 worldSwitchBtn.gameObject.SetActive(true);
-                // Update button text to display target destination world
-                if (worldSwitchBtnText != null)
-                {
-                    worldSwitchBtnText.text = $"{WorldConfig.GetConfig(nextUnlockedWorld).displayName} >";
-                }
-
-                int targetWorld = nextUnlockedWorld;
                 worldSwitchBtn.onClick.RemoveAllListeners();
-                worldSwitchBtn.onClick.AddListener(() =>
+
+                if (nextUnlockedWorld != -1)
                 {
-                    SaveManager.SetSelectedWorld(targetWorld);
-                    SceneLoader.LoadScene(SceneLoader.LEVEL_SELECT);
-                });
+                    // Update button text to display target destination world
+                    if (worldSwitchBtnText != null)
+                    {
+                        worldSwitchBtnText.text = $"{WorldConfig.GetConfig(nextUnlockedWorld).displayName} >";
+                    }
+
+                    int targetWorld = nextUnlockedWorld;
+                    worldSwitchBtn.onClick.AddListener(() =>
+                    {
+                        SaveManager.SetSelectedWorld(targetWorld);
+                        SceneLoader.LoadScene(SceneLoader.LEVEL_SELECT);
+                    });
+                }
+                else
+                {
+                    worldSwitchBtn.onClick.AddListener(OnBackClicked);
+                }
             }
         }
     }

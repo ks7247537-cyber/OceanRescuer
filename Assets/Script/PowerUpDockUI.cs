@@ -84,6 +84,7 @@ public class PowerUpDockUI : MonoBehaviour
 
     private float _lastActionTime = -10f;
     private Coroutine _toastCoroutine;
+    private PowerUpService _subscribedPowerUpService;
 
     private void Awake()
     {
@@ -100,10 +101,11 @@ public class PowerUpDockUI : MonoBehaviour
 
     private void OnEnable()
     {
-        if (PowerUpService.Instance != null)
+        _subscribedPowerUpService = PowerUpService.Instance;
+        if (_subscribedPowerUpService != null)
         {
-            PowerUpService.Instance.OnInventoryUpdated += HandleInventoryUpdated;
-            PowerUpService.Instance.OnPowerUpActivated += HandlePowerUpActivated;
+            _subscribedPowerUpService.OnInventoryUpdated += HandleInventoryUpdated;
+            _subscribedPowerUpService.OnPowerUpActivated += HandlePowerUpActivated;
         }
 
         RefreshAll();
@@ -111,11 +113,12 @@ public class PowerUpDockUI : MonoBehaviour
 
     private void OnDisable()
     {
-        if (PowerUpService.Instance != null)
+        if (_subscribedPowerUpService != null)
         {
-            PowerUpService.Instance.OnInventoryUpdated -= HandleInventoryUpdated;
-            PowerUpService.Instance.OnPowerUpActivated -= HandlePowerUpActivated;
+            _subscribedPowerUpService.OnInventoryUpdated -= HandleInventoryUpdated;
+            _subscribedPowerUpService.OnPowerUpActivated -= HandlePowerUpActivated;
         }
+        _subscribedPowerUpService = null;
     }
 
     /// <summary>
@@ -201,6 +204,11 @@ public class PowerUpDockUI : MonoBehaviour
     // ─────────────────────────────────────────────────────────────────────────
     // Button Click Handlers
     // ─────────────────────────────────────────────────────────────────────────
+
+    public void OnSonarClicked()
+    {
+        DeepOceanSonarHUD.Instance?.OnSonarButtonClicked();
+    }
 
     public void OnHintClicked()
     {

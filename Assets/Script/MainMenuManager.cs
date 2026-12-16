@@ -44,7 +44,7 @@ public class MainMenuManager : MonoBehaviour
 
             // Mobile Safe Area Protection for Top Bar & Corner Buttons (no duplicates/nesting)
             var coinPanel = canvas.transform.Find("CoinPanel") ?? canvas.transform.Find("CoinPill");
-            if (coinPanel != null) UISafeAreaHandler.EnsureOnEdge(coinPanel.gameObject, false, true, true, false);
+            if (coinPanel != null) UISafeAreaHandler.EnsureOnEdge(coinPanel.gameObject, true, false, true, false);
             var gemPanel = canvas.transform.Find("GemPanel") ?? canvas.transform.Find("GemPill");
             if (gemPanel != null) UISafeAreaHandler.EnsureOnEdge(gemPanel.gameObject, false, true, true, false);
             var energyBadge = energyText != null && energyText.transform.parent != null ? energyText.transform.parent.gameObject : null;

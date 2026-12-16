@@ -55,6 +55,7 @@ public class HintManager : MonoBehaviour
     private PipeTile _hintedTile;
     private Sprite _glowSprite;
     private Sprite _starSprite;
+    private MoveManager _subscribedMoveManager;
 
     public bool IsHintActive => _activeHintObject != null;
 
@@ -66,19 +67,22 @@ public class HintManager : MonoBehaviour
 
     private void Start()
     {
-        if (autoDismissOnMove && MoveManager.Instance != null)
+        if (autoDismissOnMove)
         {
-            MoveManager.Instance.OnMoveCountChanged += OnMoveCountChanged;
+            _subscribedMoveManager = MoveManager.Instance;
+            if (_subscribedMoveManager != null)
+                _subscribedMoveManager.OnMoveCountChanged += OnMoveCountChanged;
         }
     }
 
     private void OnDisable()
     {
         ClearActiveHint();
-        if (MoveManager.Instance != null)
+        if (_subscribedMoveManager != null)
         {
-            MoveManager.Instance.OnMoveCountChanged -= OnMoveCountChanged;
+            _subscribedMoveManager.OnMoveCountChanged -= OnMoveCountChanged;
         }
+        _subscribedMoveManager = null;
     }
 
     private void OnDestroy()

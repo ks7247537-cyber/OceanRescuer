@@ -96,7 +96,6 @@ public class LevelButton : MonoBehaviour
         {
             levelNumberTMP.text = levelNum.ToString();
             levelNumberTMP.gameObject.SetActive(isUnlocked);
-            levelNumberTMP.color = isUnlocked ? Color.white : new Color(0.7f, 0.7f, 0.7f, 0.5f);
         }
 
         // Stars (0-3 filled)

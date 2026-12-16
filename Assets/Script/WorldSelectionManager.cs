@@ -20,6 +20,8 @@ public class WorldSelectionManager : MonoBehaviour
 
     [Header("World Cards (index 0=Coral Reef, 1=Deep Ocean, 2=Lost City)")]
     [SerializeField] private WorldCardData[] worldCards;
+    [SerializeField] private Sprite[] unlockedWorldFrames;
+    [SerializeField] private Sprite[] lockedWorldFrames;
 
     [Header("Navigation")]
     [SerializeField] private Button backButton;
@@ -85,18 +87,22 @@ public class WorldSelectionManager : MonoBehaviour
             if (card.button != null) card.button.interactable = true;
             if (card.worldNameText != null)
                 card.worldNameText.text = config.displayName;
-            if (card.worldBannerImage != null && card.worldBannerImage.sprite == null && config.worldCardSprite != null)
-                card.worldBannerImage.sprite = config.worldCardSprite;
+            if (card.worldBannerImage != null && card.worldBannerImage.sprite == null)
+            {
+                var frames = unlocked ? unlockedWorldFrames : lockedWorldFrames;
+                if (frames != null && i < frames.Length && frames[i] != null)
+                    card.worldBannerImage.sprite = frames[i];
+                else if (config.worldCardSprite != null)
+                    card.worldBannerImage.sprite = config.worldCardSprite;
+            }
 
-            int completed = 0;
             int totalStars = 0;
             for (int l = 0; l < SaveManager.LEVELS_PER_WORLD; l++)
             {
                 int s = SaveManager.GetLevelStars(i, l);
-                if (s > 0) completed++;
                 totalStars += s;
             }
-            EnsureWorldProgressLabel(card, i, unlocked, completed, totalStars);
+            UpdateWorldProgress(card, unlocked, totalStars);
 
             int capturedIndex = i;
             if (card.button != null)
@@ -107,41 +113,12 @@ public class WorldSelectionManager : MonoBehaviour
         }
     }
 
-    private void EnsureWorldProgressLabel(WorldCardData card, int worldIndex, bool unlocked, int completed, int totalStars)
+    private void UpdateWorldProgress(WorldCardData card, bool unlocked, int totalStars)
     {
         if (card.button == null) return;
         var root = card.button.transform;
         var container = root.Find("ProgressContainer");
-        if (container != null)
-        {
-            var txt = container.Find("ProgressText")?.GetComponent<TextMeshProUGUI>();
-            var barBg = container.Find("ProgressBarBg");
-            var barFill = barBg != null ? barBg.Find("ProgressBarFill")?.GetComponent<RectTransform>() : null;
-            if (txt != null)
-            {
-                if (unlocked)
-                {
-                    txt.rectTransform.anchorMin = new Vector2(0.04f, 0.35f);
-                    txt.rectTransform.anchorMax = new Vector2(0.96f, 0.94f);
-                    txt.text = $"<color=#FFD65A>{completed}</color> / 12 Levels";
-                }
-                else
-                {
-                    txt.rectTransform.anchorMin = new Vector2(0.04f, 0.08f);
-                    txt.rectTransform.anchorMax = new Vector2(0.96f, 0.92f);
-                    string prevName = worldIndex > 0 ? WORLD_NAMES[worldIndex - 1] : "Previous World";
-                    txt.text = $"<size=105%><color=#FFD65A>LOCKED</color></size>\n<size=76%><color=#D6F4FF>Complete {prevName}</color></size>";
-                }
-            }
-            if (barBg != null) barBg.gameObject.SetActive(unlocked);
-            if (unlocked && barFill != null)
-            {
-                float ratio = Mathf.Clamp01(completed / 12f);
-                barFill.gameObject.SetActive(completed > 0);
-                barFill.anchorMax = new Vector2(ratio, 1f);
-            }
-            return;
-        }
+        if (container != null) container.gameObject.SetActive(false);
     }
 
     public void OnWorldSelected(int worldIndex)

@@ -9,6 +9,8 @@ using TMPro;
 /// </summary>
 public class GameplayHUD : MonoBehaviour
 {
+    private MoveManager _subscribedMoveManager;
+
     [Header("Top Bar")]
     public TextMeshProUGUI levelText;
     public TextMeshProUGUI moveCountText;
@@ -223,12 +225,13 @@ public class GameplayHUD : MonoBehaviour
         }
 
         // Subscribe to MoveManager events
-        if (MoveManager.Instance != null)
+        _subscribedMoveManager = MoveManager.Instance;
+        if (_subscribedMoveManager != null)
         {
-            MoveManager.Instance.OnMoveCountChanged += UpdateMoveDisplay;
-            MoveManager.Instance.OnMoveLimitChanged += UpdateMoveLimitDisplay;
-            MoveManager.Instance.OnUndoStackChanged += UpdateUndoDisplay;
-            MoveManager.Instance.OnMoveLimitReached += ShowFailPanel;
+            _subscribedMoveManager.OnMoveCountChanged += UpdateMoveDisplay;
+            _subscribedMoveManager.OnMoveLimitChanged += UpdateMoveLimitDisplay;
+            _subscribedMoveManager.OnUndoStackChanged += UpdateUndoDisplay;
+            _subscribedMoveManager.OnMoveLimitReached += ShowFailPanel;
         }
 
         EnergyManager.OnEnergyChanged += UpdateCurrencyDisplay;
@@ -386,12 +389,12 @@ public class GameplayHUD : MonoBehaviour
     {
         if (_activeInstance == this) _activeInstance = null;
 
-        if (MoveManager.Instance != null)
+        if (_subscribedMoveManager != null)
         {
-            MoveManager.Instance.OnMoveCountChanged -= UpdateMoveDisplay;
-            MoveManager.Instance.OnMoveLimitChanged -= UpdateMoveLimitDisplay;
-            MoveManager.Instance.OnUndoStackChanged -= UpdateUndoDisplay;
-            MoveManager.Instance.OnMoveLimitReached -= ShowFailPanel;
+            _subscribedMoveManager.OnMoveCountChanged -= UpdateMoveDisplay;
+            _subscribedMoveManager.OnMoveLimitChanged -= UpdateMoveLimitDisplay;
+            _subscribedMoveManager.OnUndoStackChanged -= UpdateUndoDisplay;
+            _subscribedMoveManager.OnMoveLimitReached -= ShowFailPanel;
         }
 
         EnergyManager.OnEnergyChanged -= UpdateCurrencyDisplay;
@@ -1046,10 +1049,14 @@ public class GameplayHUD : MonoBehaviour
         if (_isPaused && exitConfirmationPopup != null)
         {
             AudioManager.Instance?.PlayButtonClick();
+            if (pausePanel != null) pausePanel.SetActive(false);
             exitConfirmationPopup.Open(
                 onKeepPlaying: OnResumeClicked,
                 onConfirmExit: ConfirmLeaveToMenu,
-                onCloseOnly: () => { });
+                onCloseOnly: () =>
+                {
+                    if (pausePanel != null) pausePanel.SetActive(true);
+                });
             return;
         }
         ConfirmLeaveToMenu();

@@ -34,6 +34,7 @@ public class InteractiveTutorialController : MonoBehaviour
     private float _lastClickTime = -1f;
     private PipeTile _trackedTile;
     private Camera _cam;
+    private MoveManager _subscribedMoveManager;
 
     private void Awake()
     {
@@ -124,10 +125,11 @@ public class InteractiveTutorialController : MonoBehaviour
             if (targetHighlight != null) targetHighlight.gameObject.SetActive(_trackedTile != null);
             if (handPointer != null) handPointer.gameObject.SetActive(_trackedTile != null);
 
-            if (MoveManager.Instance != null)
+            StopListeningForMove();
+            _subscribedMoveManager = MoveManager.Instance;
+            if (_subscribedMoveManager != null)
             {
-                MoveManager.Instance.OnMoveCountChanged -= HandleMoveUsed;
-                MoveManager.Instance.OnMoveCountChanged += HandleMoveUsed;
+                _subscribedMoveManager.OnMoveCountChanged += HandleMoveUsed;
             }
         }
         else if (_step == 3)
@@ -140,7 +142,7 @@ public class InteractiveTutorialController : MonoBehaviour
     {
         if (!_waitingForMove) return;
         _waitingForMove = false;
-        if (MoveManager.Instance != null) MoveManager.Instance.OnMoveCountChanged -= HandleMoveUsed;
+        StopListeningForMove();
 
         _step = 3;
         if (targetHighlight != null) targetHighlight.gameObject.SetActive(false);
@@ -167,7 +169,7 @@ public class InteractiveTutorialController : MonoBehaviour
     private void CompleteBasicTutorial()
     {
         _waitingForMove = false;
-        if (MoveManager.Instance != null) MoveManager.Instance.OnMoveCountChanged -= HandleMoveUsed;
+        StopListeningForMove();
         PlayerPrefs.SetInt(KEY_BASIC_DONE, 1);
         PlayerPrefs.Save();
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
@@ -249,6 +251,15 @@ public class InteractiveTutorialController : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (MoveManager.Instance != null) MoveManager.Instance.OnMoveCountChanged -= HandleMoveUsed;
+        StopListeningForMove();
+    }
+
+    private void StopListeningForMove()
+    {
+        if (_subscribedMoveManager != null)
+        {
+            _subscribedMoveManager.OnMoveCountChanged -= HandleMoveUsed;
+        }
+        _subscribedMoveManager = null;
     }
 }
