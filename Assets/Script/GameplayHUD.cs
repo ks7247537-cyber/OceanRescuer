@@ -9,6 +9,10 @@ using TMPro;
 /// </summary>
 public class GameplayHUD : MonoBehaviour
 {
+    [Header("Rescue celebration")]
+    [SerializeField] private Sprite rescueBubbleSprite;
+    [SerializeField] private Sprite rescueSparkleSprite;
+
     private MoveManager _subscribedMoveManager;
 
     [Header("Top Bar")]
@@ -660,8 +664,16 @@ public class GameplayHUD : MonoBehaviour
     public void OpenLevelCompletePanelDirectly()
     {
         if (winPanel == null) return;
+        bool opening = !winPanel.activeSelf;
         winPanel.SetActive(true);
         winPanel.transform.SetAsLastSibling();
+        if (opening && winPanel.transform is RectTransform celebrationOrigin)
+        {
+            StartCoroutine(OceanSpriteBurst.Play(celebrationOrigin, rescueBubbleSprite, 116f, .64f,
+                .42f, .9f, new Vector2(-182f, 150f), new Color(1f, 1f, 1f, .7f)));
+            StartCoroutine(OceanSpriteBurst.Play(celebrationOrigin, rescueSparkleSprite, 134f, .54f,
+                .25f, .84f, new Vector2(199f, 135f), Color.white));
+        }
 
         AudioManager.Instance?.PlayWin();
 

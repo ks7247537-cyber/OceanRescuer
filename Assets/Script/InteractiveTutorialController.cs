@@ -29,6 +29,9 @@ public class InteractiveTutorialController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI mechanicDescriptionText;
     [SerializeField] private Button gotItButton;
 
+    [Header("Tutorial Behavior")]
+    [SerializeField] private bool alwaysShowOnLevel1 = true;
+
     private int _step = 0;
     private bool _waitingForMove = false;
     private float _lastClickTime = -1f;
@@ -78,7 +81,7 @@ public class InteractiveTutorialController : MonoBehaviour
         int world = SaveManager.GetSelectedWorld();
         int level = SaveManager.GetSelectedLevel();
 
-        if (world == 0 && level == 0 && PlayerPrefs.GetInt(KEY_BASIC_DONE, 0) == 0)
+        if (world == 0 && level == 0 && (alwaysShowOnLevel1 || PlayerPrefs.GetInt(KEY_BASIC_DONE, 0) == 0))
         {
             StartBasicTutorial();
             yield break;
@@ -105,12 +108,19 @@ public class InteractiveTutorialController : MonoBehaviour
             nextButton.gameObject.SetActive(true);
             nextButton.interactable = true;
         }
+        if (skipButton != null)
+        {
+            skipButton.gameObject.SetActive(true);
+            skipButton.interactable = true;
+        }
+        Debug.Log("[InteractiveTutorialController] StartBasicTutorial started (step 1).");
     }
 
     public void OnNextClicked()
     {
         if (Time.unscaledTime - _lastClickTime < 0.2f) return;
         _lastClickTime = Time.unscaledTime;
+        Debug.Log($"[InteractiveTutorialController] OnNextClicked at step {_step}");
 
         AudioManager.Instance?.PlayButtonClick();
         if (_step == 1)
@@ -161,6 +171,7 @@ public class InteractiveTutorialController : MonoBehaviour
     {
         if (Time.unscaledTime - _lastClickTime < 0.2f) return;
         _lastClickTime = Time.unscaledTime;
+        Debug.Log("[InteractiveTutorialController] OnSkipClicked");
 
         AudioManager.Instance?.PlayButtonClick();
         CompleteBasicTutorial();

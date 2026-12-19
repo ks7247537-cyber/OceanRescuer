@@ -619,8 +619,9 @@ public class GameplayBootstrapper : MonoBehaviour
 
         GetLevelConfig(levelIndex, out int[,] layout, out int[,] rotations);
 
+        tileSize *= 0.86f;
         float ox = -(cols - 1) * tileSize * 0.5f;
-        float oy = -(rows - 1) * tileSize * 0.5f;
+        float oy = -(rows - 1) * tileSize * 0.5f + 0.15f;
 
         // Clean hierarchy containers
         Transform pipeRoot = GameObject.Find("PipeContainer")?.transform;

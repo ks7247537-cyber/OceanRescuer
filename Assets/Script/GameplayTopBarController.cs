@@ -44,6 +44,7 @@ public class GameplayTopBarController : MonoBehaviour
     [SerializeField] private Color energyNormalColor = new Color(0.282f, 0.902f, 0.698f, 1f); // #48E6B2
     [SerializeField] private Color energyLowColor = new Color(1f, 0.72f, 0.30f, 1f);
     [SerializeField, Range(0f, 0.5f)] private float lowEnergyRatioThreshold = 0.25f;
+    [SerializeField, Range(0.08f, 0.5f)] private float energyFillDuration = 0.22f;
 
     [Header("Low Moves Warning")]
     [SerializeField] private bool enableLowMovesWarning = true;
@@ -65,6 +66,9 @@ public class GameplayTopBarController : MonoBehaviour
     private int _lastGems = -1;
     private Coroutine _coinAnimCoroutine;
     private Coroutine _gemAnimCoroutine;
+    private float _energyTarget = -1f;
+    private float _energyStart;
+    private float _energyElapsed;
     private Vector3 _movesBaseScale = Vector3.one;
     private Vector3 _coinsBaseScale = Vector3.one;
     private Vector3 _gemsBaseScale = Vector3.one;
@@ -96,6 +100,12 @@ public class GameplayTopBarController : MonoBehaviour
 
     private void Update()
     {
+        if (energyProgressFill != null && _energyTarget >= 0f && _energyElapsed < energyFillDuration)
+        {
+            _energyElapsed += Time.unscaledDeltaTime;
+            energyProgressFill.fillAmount = Mathf.SmoothStep(_energyStart, _energyTarget, _energyElapsed / energyFillDuration);
+        }
+
         if (enableLowMovesWarning && enableLowMovesPulse && _isLowMovesActive && movesValueText != null)
         {
             float t = (Mathf.Sin(Time.unscaledTime * lowMovesPulseSpeed) + 1f) * 0.5f;
@@ -127,7 +137,17 @@ public class GameplayTopBarController : MonoBehaviour
         if (energyProgressFill == null) return;
 
         float ratio = isUnlimited ? 1f : (maxEnergy > 0 ? Mathf.Clamp01((float)currentEnergy / maxEnergy) : 0f);
-        energyProgressFill.fillAmount = ratio;
+        if (_energyTarget < 0f || !isActiveAndEnabled)
+        {
+            energyProgressFill.fillAmount = ratio;
+            _energyElapsed = energyFillDuration;
+        }
+        else if (!Mathf.Approximately(_energyTarget, ratio))
+        {
+            _energyStart = energyProgressFill.fillAmount;
+            _energyElapsed = 0f;
+        }
+        _energyTarget = ratio;
         energyProgressFill.color = (!isUnlimited && ratio <= lowEnergyRatioThreshold) ? energyLowColor : energyNormalColor;
     }
 

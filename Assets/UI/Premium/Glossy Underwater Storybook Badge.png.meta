@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: 8dff8a0189f0b8746bfb3115baf6f54f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6146752264748446862
+    second: Glossy Underwater Storybook Badge_0
+  - first:
+      213: 2226726713002403044
+    second: Glossy Underwater Storybook Badge_1
+  - first:
+      213: -1673855393556247190
+    second: Glossy Underwater Storybook Badge_2
+  - first:
+      213: -1067815874891604541
+    second: Glossy Underwater Storybook Badge_3
+  - first:
+      213: -7774165647869031700
+    second: Glossy Underwater Storybook Badge_4
+  - first:
+      213: 7147185686199362749
+    second: Glossy Underwater Storybook Badge_5
+  - first:
+      213: 6530343369908430998
+    second: Glossy Underwater Storybook Badge_6
+  - first:
+      213: 3673965968417296783
+    second: Glossy Underwater Storybook Badge_7
+  - first:
+      213: -8764783857838302622
+    second: Glossy Underwater Storybook Badge_8
+  - first:
+      213: 8595904364799481037
+    second: Glossy Underwater Storybook Badge_9
+  - first:
+      213: 618321631741378605
+    second: Glossy Underwater Storybook Badge_10
+  - first:
+      213: -3352093247863822862
+    second: Glossy Underwater Storybook Badge_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84b8ae2e96ad4550800000000000000
+      internalID: 6146752264748446862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_1
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 1239
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4a164d52ce6ee10800000000000000
+      internalID: 2226726713002403044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_2
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 1244
+        width: 42
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d45b5536545c8e0800000000000000
+      internalID: -1673855393556247190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_3
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 1239
+        width: 54
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd109b8e1b5e21f0800000000000000
+      internalID: -1067815874891604541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_4
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 841
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceac8b5588d9c1490800000000000000
+      internalID: -7774165647869031700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 729
+        width: 5
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db46ba1a387ef2360800000000000000
+      internalID: 7147185686199362749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_6
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 341
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69828b812b070aa50800000000000000
+      internalID: 6530343369908430998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_7
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 335
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f811360359c8cf230800000000000000
+      internalID: 3673965968417296783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_8
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 250
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a5874e48b3d5680800000000000000
+      internalID: -8764783857838302622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_9
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 303
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc45a1b0a79ca4770800000000000000
+      internalID: 8595904364799481037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_10
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 53
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2082e08f38b49800800000000000000
+      internalID: 618321631741378605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Underwater Storybook Badge_11
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 21
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5671383f8fa71d0800000000000000
+      internalID: -3352093247863822862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glossy Underwater Storybook Badge_0: 6146752264748446862
+      Glossy Underwater Storybook Badge_1: 2226726713002403044
+      Glossy Underwater Storybook Badge_10: 618321631741378605
+      Glossy Underwater Storybook Badge_11: -3352093247863822862
+      Glossy Underwater Storybook Badge_2: -1673855393556247190
+      Glossy Underwater Storybook Badge_3: -1067815874891604541
+      Glossy Underwater Storybook Badge_4: -7774165647869031700
+      Glossy Underwater Storybook Badge_5: 7147185686199362749
+      Glossy Underwater Storybook Badge_6: 6530343369908430998
+      Glossy Underwater Storybook Badge_7: 3673965968417296783
+      Glossy Underwater Storybook Badge_8: -8764783857838302622
+      Glossy Underwater Storybook Badge_9: 8595904364799481037
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
